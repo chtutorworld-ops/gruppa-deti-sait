@@ -308,3 +308,20 @@ section.ch > p, section.ch > h3, section.ch > ul:not(.cards), .mhead p{max-width
 .ref-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font:700 15px var(--sans);padding:12px 18px;border-radius:30px;box-shadow:0 10px 24px -8px rgba(60,40,110,.55),0 2px 4px rgba(60,40,110,.2)}
 .ref-fab:hover{background:var(--accent-deep,#4e4470)}
 .ref-fab b{font-size:20px;line-height:1;font-weight:500}
+
+/* Конспект */
+.kn-btn{font:600 13px var(--sans);color:var(--accent);background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:4px 12px;cursor:pointer;white-space:nowrap;vertical-align:middle}
+.kn-btn:hover{background:var(--accent-soft)}
+.kn-btn.done{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.kn-ch{margin:-4px 0 14px}
+h3 .kn-btn{margin-left:12px;font-size:12px;padding:3px 10px;opacity:.55}
+h3:hover .kn-btn,h3 .kn-btn.done{opacity:1}
+.blk>.bh .kn-btn{margin-left:10px;font-size:12px;padding:3px 10px}
+.blk>.bh em+.kn-btn{margin-left:10px}
+.blk>.bh:not(:has(em)) .kn-btn{margin-left:auto}
+.kn-sel{position:absolute;z-index:70;font:700 14px var(--sans);color:#fff;background:var(--accent);border:0;border-radius:20px;padding:8px 16px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(60,40,110,.6)}
+.kn-sel:hover{background:var(--accent-deep,#4e4470)}
+.kn-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;background:#2b2540;color:#fff;font:500 15px var(--sans);padding:12px 20px;border-radius:12px;transition:.25s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.kn-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.kn-toast a{color:#d9cffb;margin-left:8px}
+.top nav a.kn-nav{color:var(--accent);font-weight:600}

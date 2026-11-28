@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой конспект · Курс дизайнера</title>
+<link rel="stylesheet" href="../obshchee/kurs.css">
+<style>
+.kn-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.kn-tools input[type=search]{flex:1 1 320px;font:16px var(--sans);padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)}
+.kn-tools button,.kn-tools label{font:600 14px var(--sans);padding:9px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer}
+.kn-tools button:hover,.kn-tools label:hover{background:var(--accent-soft)}
+.kn-mod{margin:34px 0 0}
+.kn-mod>h2{font-size:30px;margin:0 0 6px;scroll-margin-top:20px}
+.kn-e{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+.kn-eh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.kn-eh .kd{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:20px;padding:3px 9px}
+.kn-eh .pl{font-size:13.5px;color:var(--muted)}
+.kn-eh h3{flex:1 1 100%;margin:2px 0 0;font:500 22px var(--serif);color:var(--ink)}
+.kn-eh .act{margin-left:auto;display:flex;gap:6px}
+.kn-eh .act a,.kn-eh .act button{font:600 13px var(--sans);padding:5px 11px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer;text-decoration:none}
+.kn-eh .act button.del.sure{background:#c2456b;color:#fff;border-color:#c2456b}
+.kn-eh .act button:hover,.kn-eh .act a:hover{background:#fff}
+.kn-e iframe{display:block;width:100%;border:0;min-height:60px}
+.kn-note{display:flex;gap:10px;align-items:flex-start;padding:12px 18px;border-top:1px dashed var(--line2);background:#fbfaf8}
+.kn-note b{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:9px;white-space:nowrap}
+.kn-note textarea{flex:1;font:15px/1.5 var(--sans);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;resize:vertical;background:#fff;color:var(--ink)}
+.kn-empty{background:var(--card);border:1px dashed var(--line2);border-radius:16px;padding:22px 26px;margin:24px 0}
+.kn-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0}
+.kn-how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink2)}
+.kn-how b{display:block;font:500 19px var(--serif);color:var(--ink);margin-bottom:6px}
+.kn-how .kn-btn{pointer-events:none}
+.kn-warn{font-size:14px;color:var(--muted);margin:10px 0 0}
+.side ol a .c{margin-left:auto;font-size:12px;color:var(--muted)}
+@media print{.top,.side,.kn-tools,.kn-eh .act,.kn-how,.ref-fab,.foot,.kn-warn{display:none!important}.layout{display:block}.kn-e{break-inside:avoid}}
+</style>
+</head>
+<body data-mod="konspekt">
+<header class="top"><div class="in"><a class="brand" href="../">Курс <b>молодого дизайнера</b></a>
+<nav><a href="../start/">Старт</a><a href="../nasmotrennost/">Насмотренность</a><a href="../glaz/">Глаз</a><a href="../anatomiya/">Анатомия</a><a href="../ux/">UX</a><a href="../prototip/">Прототип</a><a href="../dizajn-sistema/">Система</a><a href="../prilozheniya/">Приложения</a><a href="../sajt/">Сайт</a><a href="../prezentacii/">Презентации</a><a href="../animaciya/">Анимации</a><a href="../kartinki/">Картинки</a></nav></div></header>
+<div class="layout">
+<aside class="side"><p class="mod">Мой конспект</p><ol id="toc"></ol></aside>
+<main>
+<div class="mhead">
+  <p class="k">Только для тебя</p>
+  <h1>Мой конспект</h1>
+  <p>Сюда складываются куски курса, которые ты считаешь важными: сочетания клавиш, правила, таблицы, формулы для Claude. Порядок как в курсе, по модулям. К каждому куску можно дописать свою заметку.</p>
+</div>
+<div class="kn-how">
+  <div><b>1. Целый раздел</b>У каждого заголовка главы и подраздела есть кнопка <span class="kn-btn">☆ В конспект</span>. Нажми, и весь раздел до следующего заголовка окажется здесь.</div>
+  <div><b>2. Кусок текста</b>Выдели мышкой нужное место: пару строк, строчки таблицы, пункт списка. Над выделением появится кнопка <span class="kn-btn">☆ Выделенное в конспект</span>.</div>
+  <div><b>3. Открыть конспект</b>Ссылка <b style="display:inline;font:600 15px var(--sans);color:var(--accent)">★ Конспект</b> есть в верхнем меню на каждой странице курса.</div>
+</div>
+<div class="kn-tools">
+  <input type="search" id="q" placeholder="Найти в конспекте, например «⌘» или «отступ»">
+  <button type="button" id="print">Распечатать или PDF</button>
+  <button type="button" id="exp">Скачать копию</button>
+  <label>Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label>
+</div>
+<p class="kn-warn">Конспект хранится в браузере на этом компьютере. Раз в неделю нажимай «Скачать копию»: если браузер очистят, конспект можно будет вернуть кнопкой «Загрузить копию».</p>
+<div id="list"></div>
+</main></div>
+<footer class="foot">Курс молодого дизайнера · мой конспект.</footer>
+<script src="../obshchee/kurs.js"></script>
+<script src="../obshchee/konspekt.js"></script>
+<script>
+(function(){
+const {load,store}=window.KONSPEKT;
+const ORDER=['start','nasmotrennost','nashi-ekrany','glaz','anatomiya','ux','prototip','dizajn-sistema','prilozheniya','sajt','prezentacii','animaciya','kartinki'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KURS=new URL('../obshchee/kurs.css',location.href).href;
+const styleCache={};
+function modStyles(mod){
+  if(!styleCache[mod]) styleCache[mod]=fetch('../'+mod+'/').then(r=>r.ok?r.text():'').then(t=>{
+    const d=new DOMParser().parseFromString(t,'text/html');return [...d.querySelectorAll('style')].map(s=>s.textContent).join('\n');}).catch(()=>'');
+  return styleCache[mod];
+}
+function fit(f){try{const d=f.contentDocument;if(!d)return;f.style.height=(d.documentElement.scrollHeight+2)+'px';}catch(e){}}
+async function fill(f,e){
+  const css=await modStyles(e.mod);
+  const base=new URL('../'+e.mod+'/',location.href).href;
+  f.srcdoc=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><base href="${base}" target="_blank"><link rel="stylesheet" href="${KURS}"><style>${css}</style><style>
+html,body{background:var(--card);margin:0}body{padding:6px 22px 14px}main{display:block;max-width:none;padding:0;margin:0}section.ch{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.donebtn,.kn-btn,.plan,.ref-fab,.kn-nav{display:none!important}${e.kind==='Раздел'?'section.ch>h3:first-child{display:none}':''}.sh-in{max-height:none}</style></head>
+<body data-mod="${esc(e.mod)}"><main><section class="ch">${e.html}</section></main></body></html>`;
+  f.onload=()=>{fit(f);try{new ResizeObserver(()=>fit(f)).observe(f.contentDocument.body);
+    f.contentDocument.querySelectorAll('img').forEach(i=>i.addEventListener('load',()=>fit(f)));}catch(x){}};
+}
+let q='';
+function render(){
+  const all=load();const list=document.getElementById('list');const toc=document.getElementById('toc');
+  if(!all.length){list.innerHTML='<div class="kn-empty"><b>Пока пусто.</b> Открой любой модуль, например <a href="../start/#">«Старт»</a>, и нажми <b>☆ В конспект</b> у раздела, который хочешь держать под рукой. Например, «Сочетания клавиш: как их нажимать».</div>';toc.innerHTML='';return;}
+  const groups={};all.forEach((e,i)=>{e._i=i;(groups[e.mod]=groups[e.mod]||[]).push(e);});
+  const mods=Object.keys(groups).sort((a,b)=>(ORDER.indexOf(a)+99*(ORDER.indexOf(a)<0))-(ORDER.indexOf(b)+99*(ORDER.indexOf(b)<0)));
+  const ql=q.toLowerCase();
+  const match=e=>!ql||(e.title+' '+e.chTitle+' '+e.note+' '+e.html.replace(/<[^>]+>/g,' ')).toLowerCase().includes(ql);
+  let html='',tc='';
+  mods.forEach(m=>{const es=groups[m].filter(match);if(!es.length)return;const nm=es[0].modName||m;
+    tc+=`<li><a href="#m-${m}"><span>${esc(nm)}</span><span class="c">${es.length}</span></a></li>`;
+    html+=`<section class="kn-mod" id="m-${m}"><h2>${esc(nm)}</h2>`+es.map(e=>`<article class="kn-e" data-i="${e._i}">
+      <div class="kn-eh"><span class="kd">${esc(e.kind||'Кусок')}</span><span class="pl">${esc(e.chTitle||'')}</span>
+      <span class="act"><a href="../${esc(e.mod)}/${e.chId?'#'+esc(e.chId):''}">Открыть в курсе ↗</a><button data-mv="-1" title="Выше">↑</button><button data-mv="1" title="Ниже">↓</button><button class="del">Удалить</button></span>
+      <h3>${esc(e.title)}</h3></div><iframe title="${esc(e.title)}" loading="lazy"></iframe>
+      <div class="kn-note"><b>Моя заметка</b><textarea rows="1" placeholder="Что здесь важно для тебя, своими словами">${esc(e.note||'')}</textarea></div></article>`).join('')+'</section>';});
+  list.innerHTML=html||'<div class="kn-empty">Ничего не нашлось по этим словам.</div>';toc.innerHTML=tc;
+  list.querySelectorAll('.kn-e').forEach(a=>fill(a.querySelector('iframe'),all[+a.dataset.i]));
+}
+document.getElementById('list').addEventListener('click',ev=>{
+  const art=ev.target.closest('.kn-e');if(!art)return;const i=+art.dataset.i;let a=load();
+  const del=ev.target.closest('.del');
+  if(del){if(!del.classList.contains('sure')){del.classList.add('sure');del.textContent='Точно удалить?';setTimeout(()=>{del.classList.remove('sure');del.textContent='Удалить';},3000);return;}
+    a.splice(i,1);store(a);render();return;}
+  const mv=ev.target.closest('[data-mv]');if(mv){const d=+mv.dataset.mv;const mod=a[i].mod;
+    let j=i+d;while(j>=0&&j<a.length&&a[j].mod!==mod)j+=d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];store(a);render();
+    const n=document.querySelector(`.kn-e[data-i="${j}"]`);if(n)n.scrollIntoView({block:'center'});}
+});
+let nt;document.getElementById('list').addEventListener('input',ev=>{const t=ev.target.closest('textarea');if(!t)return;
+  const i=+t.closest('.kn-e').dataset.i;clearTimeout(nt);nt=setTimeout(()=>{const a=load();if(a[i]){a[i].note=t.value;store(a);}},400);
+  t.style.height='auto';t.style.height=t.scrollHeight+'px';});
+let st;document.getElementById('q').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{q=e.target.value.trim();render();},250);});
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('exp').onclick=()=>{const b=new Blob([JSON.stringify(load(),null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='konspekt-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+document.getElementById('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const got=JSON.parse(await f.text());if(!Array.isArray(got))throw 0;const a=load();const ids=new Set(a.map(x=>x.id));
+    got.forEach(x=>{if(x&&x.id&&x.html&&!ids.has(x.id))a.push(x);});store(a);render();}catch(x){alert('Это не файл конспекта.');}
+  e.target.value='';};
+render();
+})();
+</script>
+</body>
+</html>
