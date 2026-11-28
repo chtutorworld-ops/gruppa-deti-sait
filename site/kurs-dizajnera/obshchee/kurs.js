@@ -107,3 +107,20 @@ document.querySelectorAll('.real').forEach(f=>{
   f.addEventListener('click',e=>{const x=e.target.closest('[data-n]'); if(!x) return; const n=x.dataset.n; f.querySelectorAll('.on').forEach(y=>y.classList.remove('on')); on(n,true);});
 });
 })();
+/* шаблон главы v3: план-оглавление из блоков .blk */
+(function(){
+const NM={teo:'Теория',gde:'Где нажать',dem:'Попробуй здесь',prak:'Практика',slova:'Термины',osh:'Частые ошибки',test:'Проверь себя'};
+document.querySelectorAll('section.ch').forEach(sec=>{
+  const bl=[...sec.querySelectorAll(':scope > .blk')]; if(!bl.length) return;
+  const ul=document.createElement('ul'); ul.className='plan';
+  bl.forEach((b,i)=>{ const kind=Object.keys(NM).find(k=>b.classList.contains(k))||'teo';
+    if(!b.id) b.id=sec.id+'-'+(i+1);
+    const h=b.querySelector('.bh'); if(h&&!h.querySelector('b')){ h.insertAdjacentHTML('afterbegin','<b>'+(i+1)+'</b>'); }
+    const li=document.createElement('li'); li.innerHTML='<a href="#'+b.id+'" style="--k:'+getComputedStyle(b).getPropertyValue('--k')+'"><b>'+(i+1)+'</b>'+(b.dataset.t||NM[kind])+'</a>'; ul.appendChild(li); });
+  const h2=sec.querySelector('h2'); h2.after(ul);
+  /* «смотри №» в шагах подсвечивает номер на скриншоте */
+  sec.querySelectorAll('.see[data-n]').forEach(s=>{ const f=s.dataset.f?sec.querySelector('.real[data-real="'+s.dataset.f+'"]'):s.closest('.blk').querySelector('.real'); if(!f) return;
+    const on=v=>f.querySelectorAll('.sh-in i').forEach(i=>i.classList.toggle('on',v&&i.dataset.n===s.dataset.n));
+    s.addEventListener('mouseenter',()=>on(1)); s.addEventListener('mouseleave',()=>on(0)); s.addEventListener('click',()=>{ on(1); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>on(0),1800); }); });
+});
+})();

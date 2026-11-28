@@ -251,35 +251,58 @@ const kb=document.getElementById('kbd'); if(kb){ kb.tabIndex=0; const big=docume
 })();
 </script>
 
-<section class="ch" id="figma" data-t="Figma: открываем и кладём лист">
-  <h2>Figma: открываем и кладём первый лист</h2>
-  <p><span class="term">Figma</span> это программа, в которой рисуют экраны приложений и сайтов. Представь большой пустой стол, на который ты раскладываешь листы бумаги и рисуешь на них. Стол это холст Figma, листы это будущие экраны. Всё, что ниже, делай сразу руками, по одному шагу.</p>
+<section class="ch" id="figma" data-t="Figma: файл, экран и слои">
+  <h2>Figma: первый файл, первый экран и слои</h2>
 
-  <h3>Шаг 1. Заходим и создаём файл</h3>
-  <ol>
-    <li>Открой <b>figma.com</b> и войди (через Google проще всего). Бесплатного тарифа хватает. Если сайт не открывается, включи VPN.</li>
-    <li>Ты попадёшь на <b>главную страницу со списком файлов</b>. Там пока пусто, это нормально.</li>
-    <li>Справа вверху есть кнопка <b>«+ Create»</b> (создать). Нажми её и выбери <b>«Design»</b> (дизайн). Не «FigJam» (это доска для стикеров), не «Slides» (презентации) и не «Make» (там чат с ИИ). Нам нужен именно Design.</li>
-    <li>Откроется новый файл. Слева вверху написано «Untitled» (без названия). Нажми на это слово два раза и назови файл «Курс AIKITAY».</li>
-  </ol>
-  <p>Интерфейс Figma только на английском. Ниже рядом с каждой кнопкой есть перевод.</p>
+  <div class="blk teo"><div class="bh"><span>Теория</span><em>3 минуты</em></div><div class="bb">
+    <p><span class="term">Figma</span> это программа для макетов: в ней рисуют экраны приложений и сайтов. Работает прямо в браузере, сохраняет всё сама, кнопки «Сохранить» нет. Интерфейс только на английском, русского языка в Figma нет.</p>
+    <p><b>Из чего состоит работа в Figma, от большого к маленькому:</b></p>
+    <ol>
+      <li><b>Файл</b>: один проект, например «Курс AIKITAY».</li>
+      <li><b>Страницы</b> <span class="en">(Pages)</span>: разделы файла. Для начала хватит одной.</li>
+      <li><b>Фрейм</b> <span class="en">(Frame)</span>: один экран нужного размера, например iPhone 16 (393 × 852 точек). Всё рисуют внутри фрейма.</li>
+      <li><b>Слои</b> <span class="en">(Layers)</span>: всё, что лежит на экране: прямоугольники, надписи, картинки. Каждая вещь это отдельный слой.</li>
+    </ol>
+    <p><b>Два правила слоёв.</b> Что выше в списке слоёв, то лежит сверху на экране и может закрыть нижнее. Строчка, сдвинутая вправо, лежит <i>внутри</i> строчки над ней.</p>
+    <p><b>Режимы.</b> У Figma три режима: <b>Design</b> (макеты, нужен нам), <b>Draw</b> (рисование кистями) и <b>Dev Mode</b> (для программистов). Режим видно справа вверху.</p>
+  </div></div>
 
-  <h3>Шаг 2. Пустое серое окно, и это правильно</h3>
-  <p>Новый файл выглядит как большое серое поле, и на нём ничего нет. Ничего не сломалось: это пустой стол, на котором ещё не лежит ни одного листа. Лист ты положишь сама в шаге 3.</p>
-  <div class="ex"><div class="stage">
-    <div class="fw">
-      <div class="fw-l"><b>Untitled</b><span class="fw-h">Pages</span><span>Page 1</span><span class="fw-h">Layers</span><span class="fw-e">пусто</span></div>
-      <div class="fw-c"><span class="fw-hint">пустой холст</span>
-        <div class="fw-bar"><span>↖</span><span class="on">#</span><span>□</span><span>✎</span><span>T</span><span>💬</span></div></div>
-      <div class="fw-r"><span class="fw-tabs"><b>Design</b> Prototype</span><span class="fw-h">Page</span><span>Background</span></div>
-      <i class="fw-m m1">1</i><i class="fw-m m2">2</i><i class="fw-m m3">3</i><i class="fw-m m4">4</i>
+  <div class="blk gde"><div class="bh"><span>Где нажать</span><em>настоящие скриншоты Figma</em></div><div class="bb">
+    <figure class="real" data-real="figma-ui"><div class="real-shots"><div class="shot d" style="width:min(870px,100%)"><div class="sh-in"><div class="sh-c"><img src="../img/ref/fig-panels.webp" alt="Окно Figma: слои слева, холст, свойства справа" loading="lazy">
+      <i style="left:10%;top:7%" data-n="1">1</i><i style="left:7%;top:16%" data-n="2">2</i><i style="left:8%;top:24%" data-n="3">3</i><i style="left:25%;top:88%" data-n="4">4</i><i style="left:88%;top:14%" data-n="5">5</i><i style="left:90%;top:45%" data-n="6">6</i><i style="left:91.5%;top:61%" data-n="7">7</i><i style="left:89%;top:80%" data-n="8">8</i></div></div><span>Окно Figma Design · скриншот из <a href="https://help.figma.com/hc/en-us/articles/360040451373" target="_blank" rel="noopener">справки Figma ↗</a></span></div></div>
+    <ol>
+      <li data-n="1"><b>File / Assets</b>: вкладки левой панели. File это слои и страницы, Assets это готовые детали (компоненты).</li>
+      <li data-n="2"><b>Pages</b>: список страниц. Плюс справа добавляет страницу.</li>
+      <li data-n="3"><b>Layers</b>: список слоёв. Нажми строчку, и эта вещь выделится на холсте.</li>
+      <li data-n="4"><b>Холст</b> <span class="en">(canvas)</span>: серое поле, где лежат экраны. Над экраном мелко написано его имя (здесь trendCard).</li>
+      <li data-n="5"><b>Position</b>: где лежит выделенная вещь (X и Y) и её поворот.</li>
+      <li data-n="6"><b>Layout</b>: размер, W ширина и H высота.</li>
+      <li data-n="7"><b>Appearance</b>: прозрачность (100%) и скругление углов.</li>
+      <li data-n="8"><b>Fill</b>: цвет заливки. Ниже Stroke, обводка.</li>
+    </ol></figure>
+    <div class="two">
+      <figure class="real" data-real="figma-top"><div class="real-shots"><div class="shot d" style="width:330px"><div class="sh-in"><div class="sh-c"><img src="../img/ref/fig-top-right.webp" alt="Правый верхний угол Figma" loading="lazy">
+        <i style="left:97%;top:5%" data-n="1">1</i><i style="left:62%;top:4%" data-n="2">2</i><i style="left:31%;top:24%" data-n="3">3</i><i style="left:71%;top:24%" data-n="4">4</i></div></div><span>Правый верхний угол · справка Figma</span></div></div>
+      <ol><li data-n="1"><b>Share</b>: поделиться ссылкой на файл.</li><li data-n="2"><b>▷</b>: показать экран как на телефоне (Present).</li><li data-n="3"><b>Design / Prototype</b>: вкладки правой панели. Design это вид, Prototype это переходы между экранами. Если здесь написано Draw, ты в режиме рисования.</li><li data-n="4"><b>100%</b>: масштаб холста.</li></ol></figure>
+      <figure class="real" data-real="figma-new"><div class="real-shots"><div class="shot d" style="width:250px"><div class="sh-in"><div class="sh-c"><img src="../img/ref/fig-newnav.webp" alt="Новая левая полоска Figma" loading="lazy">
+        <i style="left:22%;top:19%" data-n="1">1</i><i style="left:55%;top:27%" data-n="2">2</i><i style="left:55%;top:78%" data-n="3">3</i></div></div><span>Новая версия левой панели (2026) · справка Figma</span></div></div>
+      <ol><li data-n="1"><b>Вертикальная полоска</b> File, Agents, Assets, Tools. Она есть в новой версии Figma. Если у тебя её нет, ничего страшного: это та же левая панель.</li><li data-n="2"><b>Pages</b>, страницы.</li><li data-n="3"><b>Layers</b>, слои.</li></ol></figure>
     </div>
-  </div><div class="cap"><b>1</b> Левая панель: название файла и список <b>слоёв</b> (всего, что лежит на холсте). Пока пусто. <b>2</b> Серое поле по центру это <b>холст</b>, тот самый стол. <b>3</b> Внизу по центру <b>панель инструментов</b>: стрелка, решётка # (фрейм), квадрат, перо, буква T (текст). <b>4</b> Правая панель: <b>свойства</b> того, что выделено. Пока ничего не выделено, там почти пусто.</div></div>
-  <div class="why-box"><b>Не видишь панелей слева и справа?</b> Значит, они спрятаны. Нажми <kbd>Ctrl</kbd> + <kbd>\</kbd> (на Mac <kbd>Cmd</kbd> + <kbd>\</kbd>), и они появятся. Это же сочетание прячет их обратно.</div>
+    <h3>По шагам</h3>
+    <ol class="steps">
+      <li>Открой <b>figma.com</b> и войди. На главной справа вверху нажми <b>+ Create</b>, потом <b>Design</b>.<small>Не FigJam (доска со стикерами), не Slides (презентации), не Make (чат с ИИ).</small></li>
+      <li>Посмотри в правый верхний угол <span class="see" data-f="figma-top" data-n="3">№3 на скриншоте угла</span>. Там должно быть <b>Design</b>. Если написано Draw, нажми на это слово и выбери Design.</li>
+      <li>Щёлкни по серому холсту и нажми <kbd>F</kbd> в английской раскладке. Справа появится список размеров. В разделе <b>Phone</b> выбери <b>iPhone 16</b>.<small>Не видно белого экрана? Нажми <kbd>Shift</kbd> + <kbd>1</kbd>, Figma покажет всё, что есть на холсте.</small></li>
+      <li>Нажми <kbd>R</kbd> (прямоугольник), зажми мышь на белом экране и протяни. Получится прямоугольник.</li>
+      <li>Нажми <kbd>T</kbd> (текст), щёлкни по экрану и напиши слово. Закончить: <kbd>Esc</kbd>.</li>
+      <li>Посмотри в Layers: под строчкой «iPhone 16» появились Rectangle и текст, сдвинутые вправо. Значит, они лежат внутри экрана.</li>
+      <li>Чтобы удалить вещь, выдели её (на холсте или строчкой в Layers) и нажми <kbd>Delete</kbd> (на Mac <kbd>⌫</kbd>). Отменить последний шаг: <kbd>Ctrl</kbd> + <kbd>Z</kbd> (на Mac <kbd>⌘</kbd> + <kbd>Z</kbd>).</li>
+    </ol>
+  </div></div>
 
-  <h3>Шаг 3. Кладём лист: фрейм</h3>
-  <p><span class="term">Фрейм</span> <span class="en">(frame)</span> это лист, положенный на стол. На холсте можно рисовать и без листа, но тогда рисунок висит в воздухе. Экран телефона всегда рисуют на фрейме нужного размера. Попробуй здесь, а потом в Figma.</p>
-  <div class="ex"><div class="stage">
+  <div class="blk dem"><div class="bh"><span>Попробуй здесь</span><em>учебная копия, не настоящая Figma</em></div><div class="bb">
+    <p>Здесь можно безопасно повторить шаги 3 и 6: положить экран и посмотреть, как работает порядок слоёв.</p>
+    <div class="ex"><div class="stage">
     <div class="fw small" id="fdemo">
       <div class="fw-l"><b>Курс AIKITAY</b><span class="fw-h">Layers</span><span class="fw-e" id="fd-lay">пусто</span></div>
       <div class="fw-c"><span class="fw-hint" id="fd-hint">пустой холст</span><div class="fw-frame" id="fd-frame"><s>iPhone 16</s></div>
@@ -289,100 +312,193 @@ const kb=document.getElementById('kbd'); if(kb){ kb.tabIndex=0; const big=docume
   </div>
   <div class="ctl"><button id="fd-key">1. Нажать F на клавиатуре</button><button id="fd-pick" disabled>2. Выбрать iPhone 16</button><button id="fd-reset">Сначала</button></div>
   <div class="cap">Нажала F, и справа появился список готовых размеров: телефоны, планшеты, компьютеры. Выбрала <b>iPhone 16</b>, и на холсте появился белый лист с подписью. Слева в слоях тоже появилась строчка «iPhone 16».</div></div>
-  <ol>
-    <li>В Figma щёлкни мышкой по серому полю, чтобы окно было активным.</li>
-    <li>Нажми на клавиатуре букву <kbd>F</kbd> (в английской раскладке). Или нажми значок <b>#</b> на нижней панели.</li>
-    <li>Справа появится список размеров. Открой раздел <b>Phone</b> (телефон) и нажми <b>iPhone 16</b>.</li>
-    <li>Готово: на холсте белый прямоугольник 393 на 852. Если его не видно, нажми <kbd>Shift</kbd> + <kbd>1</kbd>, Figma покажет всё, что есть на холсте.</li>
-  </ol>
-
-  <h3>Шаг 4. Слои: бумажки на листе</h3>
-  <p>Всё, что ты кладёшь на лист, называется <span class="term">слой</span> <span class="en">(layer)</span>. Прямоугольник это слой, надпись это слой, картинка это слой. Представь, что ты вырезаешь бумажки и кладёшь их на лист одну на другую. Та, что положена позже, лежит сверху и может закрыть нижнюю.</p>
-  <p>Левая панель <b>Layers</b> показывает стопку бумажек списком. Что выше в списке, то выше и в стопке. Строчки со сдвигом вправо лежат <i>внутри</i> листа над ними.</p>
-  <div class="ex"><div class="stage">
+    <div class="ex"><div class="stage">
     <div class="lay-demo" id="ldemo">
       <div class="ld-list"><b>Layers</b><div data-l="0">▭ iPhone 16</div><div data-l="3" class="in">T Урок 8. Семья</div><div data-l="2" class="in">□ Жёлтая плашка</div><div data-l="1" class="in">□ Сиреневая карточка</div></div>
       <div class="ld-phone"><i class="p1"></i><i class="p2"></i><i class="p3">Урок 8. Семья</i></div>
     </div>
   </div>
   <div class="ctl"><button id="ld-swap">Переложить жёлтую плашку под карточку</button></div>
-  <div class="cap">Нажми строчку в списке слева, и на телефоне подсветится эта бумажка. Кнопка меняет порядок: плашка уходит под карточку и прячется. В Figma порядок меняют, перетаскивая строчку в списке мышкой.</div></div>
-  <div class="task">В своём фрейме iPhone 16 нажми <kbd>R</kbd> (прямоугольник) и нарисуй мышкой карточку. Потом нажми <kbd>T</kbd>, щёлкни по карточке и напиши «Урок 8. Семья». Посмотри в левую панель: обе строчки появились внутри «iPhone 16». Перетащи строчку текста ниже прямоугольника и посмотри, как текст спрятался.</div>
-  <figure class="real" data-real="figma"><h4>Как это в жизни: Figma Community</h4><p class="lead-r">Figma это не только программа, но и огромная библиотека чужих файлов. Открыть чужой макет и посмотреть, как он собран, очень полезно.</p><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/figcomm-d.webp" alt="Figma Community, бесплатные файлы" loading="lazy"><i style="left:50%;top:31.5%" data-n="1">1</i><i style="left:27%;top:5%" data-n="2">2</i><i style="left:3%;top:52%" data-n="3">3</i></div></div><span>Figma Community, бесплатные файлы · <a href="https://www.figma.com/community" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Поиск по готовым файлам.</b> Введи «wireframe kit», «mobile UI kit» или «icons», и получишь бесплатные наборы, которые можно открыть у себя одной кнопкой.</li><li data-n="2"><b>Меню разделов</b>: ресурсы для дизайна, сайты, презентации, расширения (плагины).</li><li data-n="3"><b>Чужие работы</b> можно открыть и разобрать по слоям: как сделано, какие отступы, какие компоненты. Лучший учебник.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
-<div class="quiz"><h4>Мини-тест</h4>
+  <div class="cap">Нажми строчку в списке слева, и на телефоне подсветится этот слой. Кнопка меняет порядок: плашка уходит под карточку и прячется. В Figma порядок меняют, перетаскивая строчку в списке мышкой.</div></div>
+  </div></div>
+
+  <div class="blk prak"><div class="bh"><span>Практика в Figma</span><em>10 минут</em></div><div class="bb">
+    <ol class="steps">
+      <li>Создай файл и назови его «Курс AIKITAY»: нажми два раза на «Untitled» слева вверху и впиши название.</li>
+      <li>Положи экран iPhone 16 (<kbd>F</kbd> → Phone → iPhone 16).</li>
+      <li>Нарисуй на нём прямоугольник (<kbd>R</kbd>), это будет карточка урока.</li>
+      <li>Напиши на карточке «Урок 8. Семья» (<kbd>T</kbd>).</li>
+      <li>В списке Layers перетащи строчку текста ниже строчки прямоугольника. Текст спрячется под карточку. Верни его обратно наверх.</li>
+      <li>Сделай скриншот и пришли мне.</li>
+    </ol>
+  </div></div>
+
+  <div class="blk slova"><div class="bh"><span>Термины главы</span></div><div class="bb">
+    <dl class="terms">
+      <div><dt>Фрейм<code>Frame</code></dt><dd>Экран нужного размера. Клавиша F.</dd></div>
+      <div><dt>Слой<code>Layer</code></dt><dd>Любая вещь на экране: прямоугольник, текст, картинка.</dd></div>
+      <div><dt>Страница<code>Page</code></dt><dd>Раздел файла со своим холстом.</dd></div>
+      <div><dt>Холст<code>Canvas</code></dt><dd>Серое поле в центре, где лежат экраны.</dd></div>
+      <div><dt>Панель инструментов<code>Toolbar</code></dt><dd>Полоска внизу: стрелка, # (фрейм), фигуры, перо, T (текст).</dd></div>
+      <div><dt>Панель свойств<code>Design</code></dt><dd>Правая панель: размер, цвет, скругление выделенной вещи.</dd></div>
+      <div><dt>Режим рисования<code>Draw</code></dt><dd>Кисти и ручки. Для макетов переключайся на Design.</dd></div>
+      <div><dt>Показать всё<code>Shift + 1</code></dt><dd>Figma приближает холст так, чтобы было видно все экраны.</dd></div>
+    </dl>
+  </div></div>
+
+  <div class="blk osh"><div class="bh"><span>Частые ошибки</span></div><div class="bb">
+    <div class="errs">
+      <div><b>Нажимаю F, ничего не происходит</b>Включена русская раскладка. Переключи на английскую и нажми ещё раз.</div>
+      <div><b>Исчезли панели слева и справа</b>Нажми <kbd>Ctrl</kbd> + <kbd>\</kbd> (на Mac <kbd>⌘</kbd> + <kbd>\</kbd>). Это сочетание прячет и возвращает панели.</div>
+      <div><b>Прямоугольник не внутри экрана</b>Его нарисовали на сером холсте, а не на белом экране. В Layers он стоит без сдвига. Перетащи строчку на строчку «iPhone 16».</div>
+      <div><b>Внизу кисти вместо инструментов</b>Включён режим Draw. Справа вверху нажми Draw и выбери Design.</div>
+    </div>
+  </div></div>
+
+  <div class="blk test"><div class="bh"><span>Проверь себя</span><em>3 вопроса</em></div><div class="bb">
+    <div class="quiz"><h4>Мини-тест</h4>
     <div class="q" data-a="1"><p>Ты открыла новый файл, а там только серое поле. Что делать?</p><div class="opts"><button>Переустановить Figma</button><button>Положить лист: нажать F и выбрать iPhone 16</button><button>Открыть FigJam</button></div><p class="why">Пустой холст в новом файле это норма. Лист (фрейм) кладёшь сама.</p></div>
     <div class="q" data-a="0"><p>Текст не видно, хотя в списке слоёв он есть. Скорее всего…</p><div class="opts"><button>его закрывает прямоугольник, который лежит выше в списке</button><button>Figma удалила текст</button><button>текст нельзя класть на фрейм</button></div><p class="why">Что выше в списке слоёв, то лежит сверху. Перетащи текст выше.</p></div>
   </div>
+  </div></div>
 </section>
 
-<section class="ch" id="figma2" data-t="Figma: автолейаут, компонент, стили">
-  <h2>Figma: три умных приёма</h2>
-  <p>Фрейм и слои у тебя уже есть. Теперь три приёма, ради которых дизайнеры и любят Figma. Каждый экономит часы работы.</p>
+<section class="ch" id="figma2" data-t="Figma: автолейаут, компоненты, стили">
+  <h2>Figma: автолейаут, компоненты и стили</h2>
 
-  <h3>Автолейаут: полка, которая сама держит промежутки</h3>
-  <p>Представь книжную полку, где между книгами всегда ровно палец. Ставишь новую книгу, и остальные сами сдвигаются, чтобы промежутки остались одинаковыми. Убираешь книгу, и полка сама сжимается. Это и есть <span class="term">автолейаут</span> <span class="en">(auto layout)</span>, по-русски «авто-расстановка».</p>
-  <p>Без него ты двигаешь каждую кнопку мышкой и на глаз ловишь одинаковые расстояния. С ним Figma делает это за тебя. Попробуй:</p>
-  <div class="ex"><div class="stage" style="min-height:300px">
+  <div class="blk teo"><div class="bh"><span>Теория</span><em>4 минуты</em></div><div class="bb">
+    <p>Три инструмента, без которых не обходится ни один настоящий макет.</p>
+    <p><span class="term">Автолейаут</span> <span class="en">(Auto layout)</span> это настройка рамки: Figma сама ставит всё, что внутри, в столбик или в строку с одинаковым промежутком. Добавила кнопку, и остальные сдвинулись. Удалила, и они сомкнулись. Без автолейаута каждую вещь двигают мышкой на глаз.</p>
+    <p>Включается клавишами <kbd>Shift</kbd> + <kbd>A</kbd>. <b>Важно:</b> каждое нажатие заворачивает выделенное в <i>новую</i> рамку. Нажала три раза, получила три рамки одна в другой.</p>
+    <p><span class="term">Компонент</span> <span class="en">(Component)</span> это вещь-образец, например кнопка. Его копии <span class="en">(Instance)</span> повторяют всё, что ты меняешь в образце. Кнопка стоит на 30 экранах, а поправить её нужно один раз.</p>
+    <p><span class="term">Стиль цвета</span> <span class="en">(Color style)</span> это цвет с названием, например «Цвет кнопки». Если поменять цвет в стиле, перекрасится всё, что этим стилем покрашено. <span class="term">Переменные</span> <span class="en">(Variables)</span> умеют то же и ещё хранят числа и две темы сразу (светлую и тёмную), о них в модуле «Дизайн-система».</p>
+    
+  </div></div>
+
+  <div class="blk gde"><div class="bh"><span>Где нажать</span><em>настоящие скриншоты Figma</em></div><div class="bb">
+    <div class="two">
+      <figure class="real" data-real="figma-al"><div class="real-shots"><div class="shot d" style="width:400px"><div class="sh-in"><div class="sh-c"><img src="../img/ref/fig-autolayout-darya.webp" alt="Раздел Auto layout в правой панели" loading="lazy">
+        <i style="left:42%;top:7%" data-n="1">1</i><i style="left:20%;top:17%" data-n="2">2</i><i style="left:50%;top:40%" data-n="3">3</i><i style="left:30%;top:49%" data-n="4">4</i><i style="left:62%;top:49%" data-n="5">5</i><i style="left:26%;top:76%" data-n="6">6</i><i style="left:50%;top:94%" data-n="7">7</i></div></div><span>Раздел Auto layout · твой файл</span></div></div>
+      <ol>
+        <li data-n="1"><b>Auto layout</b>: раздел появляется справа, когда у рамки включён автолейаут.</li>
+        <li data-n="2"><b>Flow</b>: направление. Столбиком, строкой или сеткой.</li>
+        <li data-n="3"><b>Resizing</b>: размер рамки. <b>Hug</b> значит «по содержимому», <b>Fixed</b> «заданный цифрами», <b>Fill</b> «на всё свободное место».</li>
+        <li data-n="4"><b>Alignment</b>: выравнивание вещей внутри (по левому краю, по центру).</li>
+        <li data-n="5"><b>Gap</b>: промежуток между вещами, в точках.</li>
+        <li data-n="6"><b>Padding</b>: поля от края рамки до вещей.</li>
+        <li data-n="7"><b>Clip content</b>: обрезать то, что вылезает за рамку.</li>
+      </ol></figure>
+      <figure class="real" data-real="figma-fill"><div class="real-shots"><div class="shot d" style="width:328px"><div class="sh-in"><div class="sh-c"><img src="../img/ref/fig-fill.webp" alt="Раздел Fill со стилем neutral/70" loading="lazy"><i style="left:5%;top:61%" data-n="1">1</i></div></div><span>Appearance и Fill · справка Figma, увеличено</span></div></div>
+      <ol><li data-n="1"><b>Fill «neutral/70»</b>: вместо кода цвета стоит название. Значит, вещь покрашена <b>стилем</b>.</li></ol><p style="font-size:14.5px;color:var(--ink2)">Список стилей открывает значок из четырёх точек. Он появляется справа от Fill, когда наводишь мышку.</p><ol style="display:none"></ol></figure>
+    </div>
+    <h3>Автолейаут по шагам</h3>
+    <ol class="steps">
+      <li>Выдели вещи, которые нужно выстроить: зажми <kbd>Shift</kbd> и щёлкни по каждой.</li>
+      <li>Нажми <kbd>Shift</kbd> + <kbd>A</kbd> <b>один раз</b>. Вокруг появится рамка, справа раздел Auto layout <span class="see" data-n="1">№1</span>.</li>
+      <li>Выбери направление в <b>Flow</b> <span class="see" data-n="2">№2</span>, впиши промежуток в <b>Gap</b> <span class="see" data-n="5">№5</span> и поля в <b>Padding</b> <span class="see" data-n="6">№6</span>.</li>
+      <li>Чтобы выключить автолейаут: выдели рамку и нажми <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd> (на Mac <kbd>⇧</kbd> + <kbd>⌥</kbd> + <kbd>A</kbd>).</li>
+    </ol>
+    <h3>Компонент по шагам</h3>
+    <ol class="steps">
+      <li>Выдели готовую кнопку.</li>
+      <li>Правая кнопка мыши → <b>Create component</b>. Или <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd> (на Mac <kbd>⌘</kbd> + <kbd>⌥</kbd> + <kbd>K</kbd>). В Layers у строчки появится фиолетовый ромбик ◆.</li>
+      <li>Сделай копии: <kbd>Ctrl</kbd> + <kbd>D</kbd>. У копий в Layers пустой ромбик ◇.</li>
+      <li>Поменяй цвет у образца (◆). Копии поменяются сами.</li>
+    </ol>
+    <h3>Стиль цвета по шагам</h3>
+    <ol class="steps">
+      <li>Выдели кнопку. Справа найди раздел <b>Fill</b>.</li>
+      <li>Нажми значок из четырёх точек справа от Fill, потом <b>+</b>. Назови стиль «Цвет кнопки».</li>
+      <li>Покрась этим стилем ещё пару вещей: выдели, нажми четыре точки у Fill и выбери «Цвет кнопки».</li>
+      <li>Поменяй цвет в самом стиле: всё, что им покрашено, перекрасится.</li>
+    </ol>
+  </div></div>
+
+  <div class="blk dem"><div class="bh"><span>Попробуй здесь</span><em>учебная копия, не настоящая Figma</em></div><div class="bb">
+    <h3>Автолейаут</h3>
+    <div class="ex"><div class="stage" style="min-height:300px">
     <div class="al" id="al"><span>Продолжить</span><span>Словарь</span><span>Домашка</span></div>
   </div>
   <div class="ctl"><button id="al-on">Нажать Shift A</button><button id="al-add">+ добавить кнопку</button><button id="al-del">− убрать</button><button id="al-dir" disabled>Повернуть в строку</button><button id="al-reset">Сначала</button></div>
   <div class="ctl"><span>Промежуток между кнопками</span><input type="range" id="al-gap" min="0" max="32" value="12" disabled><output id="al-go">12</output></div>
   <div class="cap">Сначала три кнопки разбросаны вручную, расстояния разные. После <b>Shift A</b> они встают в столбик с одинаковым промежутком, а вокруг появляется рамка. Добавь кнопку: остальные подвинутся сами. Подвигай ползунок: меняется промежуток сразу у всех.</div></div>
-  <ol>
-    <li>В Figma нарисуй три кнопки внутри фрейма (прямоугольник <kbd>R</kbd> плюс текст <kbd>T</kbd>, или просто три надписи).</li>
-    <li>Выдели их все: зажми <kbd>Shift</kbd> и щёлкни по каждой.</li>
-    <li>Нажми <kbd>Shift</kbd> + <kbd>A</kbd>. Вокруг появится рамка, кнопки выстроятся ровно.</li>
-    <li>Справа в разделе <b>Auto layout</b> есть стрелки (столбик или строка), поле <b>gap</b> (промежуток между вещами) и <b>padding</b> (поля от рамки до вещей). Поменяй цифры и посмотри.</li>
-    <li>Выдели одну кнопку и нажми <kbd>Ctrl</kbd> + <kbd>D</kbd> (на Mac <kbd>Cmd</kbd> + <kbd>D</kbd>): появится копия, и все сдвинутся.</li>
-  </ol>
-
-  <h3>Компонент: образец и его копии</h3>
-  <p>Вспомни шаблон письма в почте. Ты правишь шаблон, и все новые письма уже с правкой. <span class="term">Компонент</span> <span class="en">(component)</span> работает так же, только мгновенно и для уже сделанных копий. Сделала кнопку образцом, расставила 20 копий по экранам, потом решила скруглить углы. Правишь образец, и меняются все 20 копий.</p>
-  <div class="ex"><div class="stage">
+    <h3>Компонент</h3>
+    <div class="ex"><div class="stage">
     <div class="cmp" id="cmp"><div class="cmp-main"><s>◆ образец</s><span>Продолжить</span></div><div class="cmp-copies"><span>Продолжить</span><span>Продолжить</span><span>Продолжить</span><span>Продолжить</span></div></div>
   </div>
   <div class="ctl"><span>Правим образец:</span><button data-cr="0">острые углы</button><button data-cr="8" aria-pressed="true">мягкие</button><button data-cr="99">круглые</button><button id="cmp-c">другой цвет</button></div>
   <div class="cap">Слева образец (в Figma его значок это ромбик ◆), справа копии на разных экранах. Меняешь образец, и копии повторяют за ним.</div></div>
-  <ol>
-    <li>Выдели готовую кнопку.</li>
-    <li>Нажми <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd> (на Mac <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>K</kbd>). Или правая кнопка мыши и <b>Create component</b>. В слоях у кнопки появится фиолетовый ромбик.</li>
-    <li>Скопируй её <kbd>Ctrl</kbd> + <kbd>D</kbd> несколько раз. Копии отмечены пустым ромбиком ◇.</li>
-    <li>Поменяй цвет у образца и посмотри на копии.</li>
-  </ol>
-
-  <h3>Стили и переменные: краски с именами</h3>
-  <p>Представь коробку красок, где на каждой баночке написано, зачем она: «Цвет кнопки», «Цвет текста», «Фон». Ты красишь кнопки из баночки «Цвет кнопки». Если потом в баночку налить другой оттенок, все кнопки перекрасятся сами. Это <span class="term">стиль</span> <span class="en">(style)</span> или <span class="term">переменная</span> <span class="en">(variable)</span>. Так же сохраняют шрифты («Заголовок», «Обычный текст») и размеры отступов.</p>
-  <div class="ex"><div class="stage">
+    <h3>Стиль цвета</h3>
+    <div class="ex"><div class="stage">
     <div class="sty" id="sty"><div class="sty-jar"><i></i><b>Цвет кнопки</b></div><div class="sty-use"><span>Начать урок</span><span>Сдать ДЗ</span><span>Открыть словарь</span></div></div>
   </div>
-  <div class="ctl"><span>Наливаем в баночку:</span><button data-sc="#6b5f8a" aria-pressed="true">сиреневый</button><button data-sc="#2f5fb3">синий</button><button data-sc="#c2694f">лососевый</button></div>
-  <div class="cap">Три кнопки покрашены из одной баночки. Меняешь содержимое баночки, и перекрашиваются все сразу. Цвета здесь просто для примера, палитру AIKITAY ты выберешь сама.</div></div>
-  <ol>
-    <li>Выдели кнопку. Справа найди раздел <b>Fill</b> (заливка).</li>
-    <li>Нажми значок из четырёх точек рядом с цветом, потом <b>+</b>. Назови стиль «Цвет кнопки».</li>
-    <li>Покрась этим стилем ещё пару вещей. Потом поменяй цвет самого стиля и посмотри, что всё перекрасилось.</li>
-  </ol>
-  <p>Переменные это то же самое, только умнее: в них можно хранить и цвета, и числа, и держать два набора сразу (светлая и тёмная тема). Подробно они будут в модуле «Дизайн-система».</p>
+  <div class="ctl"><span>Меняем цвет в стиле:</span><button data-sc="#6b5f8a" aria-pressed="true">сиреневый</button><button data-sc="#2f5fb3">синий</button><button data-sc="#c2694f">лососевый</button></div>
+  <div class="cap">Три кнопки покрашены стилем «Цвет кнопки». Меняешь цвет в стиле, и перекрашиваются все три. Цвета здесь просто для примера, палитру AIKITAY ты выберешь сама.</div></div>
+  <figure class="real" data-real="figma2"><h4 style="display:block">Как это в жизни: компоненты у Google</h4><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/m3comp-d.webp" alt="Material Design 3, список компонентов" loading="lazy"><i style="left:26%;top:31%" data-n="1">1</i><i style="left:22%;top:22.5%" data-n="2">2</i><i style="left:95%;top:17%" data-n="3">3</i></div></div><span>Material Design 3, список компонентов · <a href="https://m3.material.io/components" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Каждая строка меню это компонент</b>: кнопки, карточки, чипы, диалоги, меню. Google один раз нарисовал их, и тысячи приложений собирают экраны из этих деталей.</li><li data-n="2"><b>Стрелка у «Buttons»</b>: у компонента есть варианты (кнопка залитая, контурная, текстовая). В Figma это называется variants.</li><li data-n="3"><b>«Interactive building blocks»</b>, «строительные кубики интерфейса»: так сам Google объясняет, что такое компонент.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
+  </div></div>
 
-  <h3>Горячие клавиши первого дня</h3>
-  <div class="keys">
-    <div><kbd>F</kbd>фрейм (лист)</div><div><kbd>R</kbd>прямоугольник</div><div><kbd>T</kbd>текст</div><div><kbd>Shift A</kbd>автолейаут</div><div><kbd>Ctrl/Cmd D</kbd>копия</div><div><kbd>Ctrl/Cmd Z</kbd>отменить</div><div><kbd>Shift 1</kbd>показать всё</div><div><kbd>Ctrl/Cmd \</kbd>спрятать или показать панели</div><div><kbd>Alt</kbd> + наведение: расстояния</div><div><kbd>Пробел</kbd> + мышь: двигать холст</div>
-  </div>
-  <div class="task">Итоговое упражнение на 10 минут. В фрейме iPhone 16 сделай карточку урока: заголовок «Урок 8. Семья», подпись «40 минут», кнопка «Продолжить». Выдели все три и нажми <kbd>Shift</kbd> + <kbd>A</kbd>. Поставь промежуток (gap) 12 и поля (padding) 16. Кнопку сделай компонентом, а её цвет сохрани стилем «Цвет кнопки». Скопируй карточку два раза и поменяй цвет стиля: все три кнопки перекрасятся.</div>
-  <figure class="real" data-real="figma2"><h4>Как это в жизни: компоненты у Google</h4><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/m3comp-d.webp" alt="Material Design 3, список компонентов" loading="lazy"><i style="left:26%;top:31%" data-n="1">1</i><i style="left:22%;top:22.5%" data-n="2">2</i><i style="left:95%;top:17%" data-n="3">3</i></div></div><span>Material Design 3, список компонентов · <a href="https://m3.material.io/components" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Каждая строка меню это компонент</b>: кнопки, карточки, чипы, диалоги, меню. Google один раз нарисовал их, и тысячи приложений собирают экраны из этих деталей.</li><li data-n="2"><b>Стрелка у «Buttons»</b>: у компонента есть варианты (кнопка залитая, контурная, текстовая). В Figma это называется variants.</li><li data-n="3"><b>«Interactive building blocks»</b>, «строительные кубики интерфейса»: так сам Google объясняет, что такое компонент.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
-<div class="quiz"><h4>Мини-тест</h4>
+  <div class="blk prak"><div class="bh"><span>Практика в Figma</span><em>10 минут</em></div><div class="bb">
+    <ol class="steps">
+      <li>В экране iPhone 16 сделай три надписи: «Урок 8. Семья», «40 минут» и «Продолжить».</li>
+      <li>Выдели все три и нажми <kbd>Shift</kbd> + <kbd>A</kbd> один раз. Поставь Gap 12 и Padding 16.</li>
+      <li>Надпись «Продолжить» сделай компонентом (правая кнопка → Create component).</li>
+      <li>Покрась её стилем «Цвет кнопки».</li>
+      <li>Скопируй всю карточку два раза (<kbd>Ctrl</kbd> + <kbd>D</kbd>), потом поменяй цвет в стиле. Должны перекраситься все три кнопки.</li>
+      <li>Пришли скриншот вместе со списком Layers.</li>
+    </ol>
+  </div></div>
+
+  <div class="blk slova"><div class="bh"><span>Термины главы</span></div><div class="bb">
+    <dl class="terms">
+      <div><dt>Автолейаут<code>Auto layout</code></dt><dd>Рамка сама выстраивает вещи внутри с одинаковым промежутком. Shift + A.</dd></div>
+      <div><dt>Промежуток<code>Gap</code></dt><dd>Расстояние между вещами внутри автолейаута.</dd></div>
+      <div><dt>Поля<code>Padding</code></dt><dd>Расстояние от края рамки до вещей внутри.</dd></div>
+      <div><dt>По содержимому<code>Hug</code></dt><dd>Рамка подстраивает размер под то, что внутри.</dd></div>
+      <div><dt>Компонент<code>Component ◆</code></dt><dd>Вещь-образец. Правишь его, меняются все копии.</dd></div>
+      <div><dt>Копия компонента<code>Instance ◇</code></dt><dd>Копия, которая следует за образцом.</dd></div>
+      <div><dt>Стиль цвета<code>Color style</code></dt><dd>Цвет с названием. Меняешь стиль, перекрашивается всё.</dd></div>
+      <div><dt>Переменная<code>Variable</code></dt><dd>Как стиль, но ещё хранит числа и две темы сразу.</dd></div>
+    </dl>
+    <h3>Горячие клавиши</h3>
+    <div class="keys">
+      <div><kbd>F</kbd>фрейм</div><div><kbd>R</kbd>прямоугольник</div><div><kbd>T</kbd>текст</div><div><kbd>Shift A</kbd>автолейаут</div><div><kbd>Ctrl/⌘ D</kbd>копия</div><div><kbd>Ctrl/⌘ Z</kbd>отменить</div><div><kbd>Shift 1</kbd>показать всё</div><div><kbd>Ctrl/⌘ Alt K</kbd>компонент</div><div><kbd>Ctrl/⌘ Shift G</kbd>разгруппировать</div><div><kbd>Esc</kbd>снять выделение</div>
+    </div>
+  </div></div>
+
+  <div class="blk osh"><div class="bh"><span>Частые ошибки</span></div><div class="bb">
+    <div class="errs">
+      <div><b>В Layers «Frame 5 → 4 → 3 → 2»</b>Shift + A нажали несколько раз, и вещи завернулись в несколько рамок. Выдели лишнюю рамку и нажми Ctrl + Shift + G (Ungroup).</div>
+      <div><b>Вещь не двигается мышкой</b>Она внутри автолейаута, её место решает Figma. Меняй порядок перетаскиванием строчки в Layers или выключи автолейаут.</div>
+      <div><b>Поменяла кнопку, а другие не поменялись</b>Правили копию (◇), а не образец (◆). Найди образец и правь его.</div>
+      <div><b>Цвет не меняется вместе со стилем</b>Вещь покрашена просто цветом, не стилем. В Fill должно стоять название стиля, а не код цвета.</div>
+    </div>
+  </div></div>
+
+  <div class="blk test"><div class="bh"><span>Проверь себя</span><em>3 вопроса</em></div><div class="bb">
+    <div class="quiz"><h4>Мини-тест</h4>
     <div class="q" data-a="2"><p>Что делает автолейаут?</p><div class="opts"><button>Красит слои в один цвет</button><button>Сохраняет файл автоматически</button><button>Сам держит одинаковые промежутки, как полка с книгами</button></div><p class="why">Добавила кнопку, и остальные сами подвинулись. Промежутки задаёшь цифрой, а не на глаз.</p></div>
     <div class="q" data-a="0"><p>Ты поменяла цвет у кнопки-образца, и он поменялся на всех 20 экранах. Значит, кнопка была…</p><div class="opts"><button>компонентом</button><button>группой</button><button>картинкой</button></div><p class="why">Компонент это образец с копиями. Группа просто скрепляет слои, связи между копиями у неё нет.</p></div>
     <div class="q" data-a="1"><p>Зачем давать цвету имя «Цвет кнопки», а не просто выбирать его каждый раз?</p><div class="opts"><button>Так красивее в списке</button><button>Чтобы потом поменять цвет в одном месте, и он сменился везде</button><button>Иначе Figma не сохранит файл</button></div><p class="why">Баночка с именем: меняешь содержимое один раз, и перекрашивается всё.</p></div>
   </div>
-  <p class="src">Официальная справка и бесплатные видеоуроки: <a href="https://help.figma.com/" target="_blank" rel="noopener">help.figma.com</a> (на английском, в браузере можно включить перевод страницы).</p>
+  </div></div>
 </section>
 
 <section class="ch" id="figma3" data-t="Figma: разбор живого экрана и словарь">
   <h2>Figma: разбираем настоящий экран и все английские слова</h2>
-  <p>Это скриншот твоего файла после упражнений из прошлых глав. Ничего не сломано: всё, что там лежит, ты сделала сама, просто Figma не говорит об этом по-русски. Русского языка в Figma нет вообще, поэтому ниже словарь каждого слова с этого экрана. Наведи на пункт или нажми его, и номер на картинке подсветится.</p>
 
-  <figure class="real" data-real="figma3"><h4>Твой экран, по номерам</h4><div class="real-shots"><div class="shot d" style="width:100%"><div class="sh-in"><div class="sh-c"><img src="../img/ref/figma-darya.webp" alt="Файл «Курс AIKITAY» в Figma" loading="lazy">
+  <div class="blk teo"><div class="bh"><span>Теория</span><em>2 минуты</em></div><div class="bb">
+    <p>Это скриншот твоего файла после упражнений из прошлых глав. Ничего не сломано, просто Figma не объясняет, что сделала.</p>
+    <p><b>Откуда берутся «непонятные слои».</b> Figma добавляет слой на каждое действие и сама даёт ему имя: Rectangle 4, Frame 5. Цифра это просто счётчик. Три действия создают новые рамки, и их часто нажимают случайно:</p>
+    <ul>
+      <li><kbd>Shift</kbd> + <kbd>A</kbd>: завернуть выделенное в рамку с автолейаутом. Нажала 4 раза, получила Frame 5 → 4 → 3 → 2.</li>
+      <li><kbd>Ctrl</kbd> + <kbd>G</kbd>: сгруппировать (появится слой Group).</li>
+      <li><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd>: завернуть в рамку (Frame).</li>
+    </ul>
+    <p><b>Вещи «поверх», а не «внутри».</b> Frame 6, Rectangle 3, «Урок 8. Семья» и Rectangle 2 стоят в списке без сдвига, на одном уровне с Frame 1. Значит, они лежат не внутри экрана, а поверх него. Сдвинешь экран, и они останутся на месте.</p>
+  </div></div>
+
+  <div class="blk gde"><div class="bh"><span>Где нажать</span><em>твой экран по номерам</em></div><div class="bb">
+    <figure class="real" data-real="figma3"><div class="real-shots"><div class="shot d" style="width:100%"><div class="sh-in"><div class="sh-c"><img src="../img/ref/figma-darya.webp" alt="Файл «Курс AIKITAY» в Figma" loading="lazy">
     <i style="left:8%;top:10.2%" data-n="1">1</i><i style="left:8%;top:24.8%" data-n="2">2</i><i style="left:11%;top:29.9%" data-n="3">3</i><i style="left:15%;top:85.6%" data-n="4">4</i><i style="left:42%;top:7%" data-n="5">5</i><i style="left:88.5%;top:7%" data-n="6">6</i><i style="left:93%;top:25%" data-n="7">7</i><i style="left:92%;top:38%" data-n="8">8</i><i style="left:90%;top:93.5%" data-n="9">9</i><i style="left:30%;top:96%" data-n="10">10</i></div></div><span>Файл «Курс AIKITAY», ноябрь 2026</span></div></div>
   <ol>
     <li data-n="1"><b>Pages</b> (страницы). Как вкладки в тетради: Page 1, Page 2. На каждой свой холст. Для начала хватит одной.</li>
@@ -396,23 +512,32 @@ const kb=document.getElementById('kbd'); if(kb){ kb.tabIndex=0; const big=docume
     <li data-n="9"><b>Fill</b> (заливка, цвет внутри) и <b>Stroke</b> (обводка, контур). Плюсик справа добавляет цвет или контур.</li>
     <li data-n="10"><b>Панель инструментов.</b> Сейчас в ней кисти, потому что режим Draw. В режиме Design там стрелка, # (фрейм), квадрат, перо, T (текст).</li>
   </ol></figure>
+  </div></div>
 
-  <h3>Откуда взялись «непонятные слои»</h3>
-  <p>Каждый раз, когда ты нажимаешь <kbd>Shift</kbd> + <kbd>A</kbd> (автолейаут), Figma берёт выделенное и <b>заворачивает в новую рамку</b>. Нажала один раз, получилась Frame 2. Нажала ещё раз, когда выделена уже Frame 2, и её завернуло в Frame 3. И так до Frame 5. Это как положить коробку в коробку: каждая новая коробка честно появляется в списке слоёв. То же делают <kbd>Ctrl</kbd> + <kbd>G</kbd> (сгруппировать, слой Group) и <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd> (завернуть в рамку).</p>
-  <p>Ещё одна мелочь: Frame 6, Rectangle 3, надпись «Урок 8. Семья» и Rectangle 2 в списке стоят без сдвига, на одном уровне с Frame 1. Значит, они лежат не внутри телефона, а <b>поверх него</b>, как бумажки, брошенные на лист сверху, но не приклеенные. Сдвинешь телефон, и они останутся на месте.</p>
+  <div class="blk osh"><div class="bh"><span>Если что-то пошло не так</span></div><div class="bb">
+    <ol class="steps">
+      <li><b>Удалить вещь.</b> Выдели (на холсте или строчкой в Layers) и нажми <kbd>Delete</kbd>, на Mac <kbd>⌫</kbd>. Или правая кнопка мыши → Delete.</li>
+      <li><b>Убрать лишнюю рамку, не трогая содержимое.</b> Выдели рамку и нажми <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> (на Mac <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>G</kbd>). Это Ungroup.</li>
+      <li><b>Положить вещь внутрь экрана.</b> В Layers перетащи её строчку на строчку экрана (Frame 1). Когда Frame 1 подсветится, отпусти.</li>
+      <li><b>Выключить автолейаут.</b> Выдели рамку и нажми <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd>. Вещи снова можно двигать мышкой.</li>
+      <li><b>Отменить.</b> <kbd>Ctrl</kbd> + <kbd>Z</kbd> отменяет шаг назад, сколько угодно раз. <kbd>Esc</kbd> снимает выделение. <kbd>Shift</kbd> + <kbd>1</kbd> показывает всё.</li>
+      <li><b>Вернуть файл, каким он был вчера.</b> Нажми на название файла слева вверху → <b>Show version history</b> и выбери нужное время.</li>
+    </ol>
+  </div></div>
 
-  <div class="keys">
-    <div><b>Удалить вещь</b><br>Выдели (щелчок на холсте или строчка в Layers) и нажми <kbd>Delete</kbd>, на Mac <kbd>⌫</kbd>. Или правая кнопка мыши → Delete.</div>
-    <div><b>Убрать лишнюю коробку, не трогая содержимое</b><br>Выдели Frame 5 и нажми <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> (на Mac <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>), это Ungroup, «распаковать». Повтори для 4, 3, 2.</div>
-    <div><b>Положить бумажку внутрь телефона</b><br>В списке Layers перетащи строчку мышкой на строчку Frame 1. Когда Frame 1 подсветится, отпусти.</div>
-    <div><b>Выключить «полку»</b><br>Выдели рамку, справа у Auto layout нажми значок с минусом, или <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd>. Вещи снова можно двигать мышкой.</div>
-    <div><b>Что-то пошло не так</b><br><kbd>Ctrl</kbd> + <kbd>Z</kbd> отменяет шаг назад, сколько угодно раз. <kbd>Esc</kbd> снимает выделение. <kbd>Shift</kbd> + <kbd>1</kbd> показывает всё.</div>
-    <div><b>Совсем всё сломала</b><br>Меню файла (стрелочка у названия «Курс AIKITAY») → <b>Show version history</b>. Там можно вернуть файл, каким он был час или день назад.</div>
-  </div>
+  <div class="blk prak"><div class="bh"><span>Практика в Figma</span><em>10 минут, уборка</em></div><div class="bb">
+    <ol class="steps">
+      <li>Переключи режим с Draw на Design (справа вверху).</li>
+      <li>Распакуй Frame 5, 4, 3 и 2: выдели каждую и нажми <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>. Должна остаться только Frame 1.</li>
+      <li>Перетащи в Layers строчки Frame 6, Rectangle 3, «Урок 8. Семья» и Rectangle 2 на строчку Frame 1. Они сдвинутся вправо.</li>
+      <li>Переименуй (двойной щелчок по строчке): Frame 1 → «Главная ДЗ», Frame 6 → «Кнопки заданий», Rectangle 2 → «Шапка».</li>
+      <li>Пришли скриншот, посмотрю.</li>
+    </ol>
+  </div></div>
 
-  <h3>Словарь Figma: всё, что видно на экране</h3>
-  <p>Слова сгруппированы по тому, где они на экране. Английский тут не школьный, а «программный», поэтому даже со знанием языка слова непонятны. Это нормально у всех.</p>
-  <div class="books dictg">
+  <div class="blk slova" data-t="Словарь Figma"><div class="bh"><span>Словарь Figma: все слова с экрана</span></div><div class="bb">
+    <p>Слова сгруппированы по тому, где они на экране.</p>
+    <div class="books dictg">
     <div class="dict"><b>Левая панель</b><span class="dw"><code>Drafts</code> черновики, папка твоих файлов</span><span class="dw"><code>Free</code> бесплатный тариф</span><span class="dw"><code>Pages</code> страницы</span><span class="dw"><code>Layers</code> слои</span><span class="dw"><code>Assets</code> детали (твои компоненты и библиотеки)</span><span class="dw"><code>Frame</code> рамка, лист</span><span class="dw"><code>Group</code> группа</span><span class="dw"><code>Rectangle</code> прямоугольник</span><span class="dw"><code>Ellipse</code> круг, овал</span><span class="dw"><code>Text</code> надпись</span><span class="dw"><code>Vector</code> линия пером</span><span class="dw"><code>Component ◆</code> образец</span><span class="dw"><code>Instance ◇</code> копия образца</span></div>
     <div class="dict"><b>Правая панель, верх</b><span class="dw"><code>Design</code> настройки вида</span><span class="dw"><code>Prototype</code> переходы между экранами (куда ведёт кнопка)</span><span class="dw"><code>Dev Mode</code> режим для программиста</span><span class="dw"><code>Draw</code> режим рисования</span><span class="dw"><code>Share</code> поделиться ссылкой</span><span class="dw"><code>▷ Present</code> показать как на телефоне</span><span class="dw"><code>100%</code> масштаб</span></div>
     <div class="dict"><b>Размер и место</b><span class="dw"><code>Position</code> где лежит</span><span class="dw"><code>X, Y</code> расстояние от левого и верхнего края</span><span class="dw"><code>W, H</code> ширина и высота</span><span class="dw"><code>Rotation</code> поворот</span><span class="dw"><code>Constraints</code> как вещь ведёт себя, если лист растянуть</span><span class="dw"><code>Resizing</code> как меняется размер</span></div>
@@ -420,10 +545,10 @@ const kb=document.getElementById('kbd'); if(kb){ kb.tabIndex=0; const big=docume
     <div class="dict"><b>Внешний вид</b><span class="dw"><code>Appearance</code> внешний вид</span><span class="dw"><code>Opacity</code> непрозрачность (100% совсем видно, 0% невидимо)</span><span class="dw"><code>Corner radius</code> скругление углов</span><span class="dw"><code>Blend mode</code> смешивание с тем, что ниже (Pass through: «как есть», не трогай)</span><span class="dw"><code>Fill</code> заливка</span><span class="dw"><code>Stroke</code> обводка</span><span class="dw"><code>Effects</code> тень (Drop shadow) и размытие (Blur)</span><span class="dw"><code>Export</code> сохранить картинкой PNG или JPG</span></div>
     <div class="dict"><b>Правая кнопка мыши</b><span class="dw"><code>Copy / Paste</code> копировать / вставить</span><span class="dw"><code>Duplicate</code> копия рядом</span><span class="dw"><code>Delete</code> удалить</span><span class="dw"><code>Group selection</code> сгруппировать</span><span class="dw"><code>Ungroup</code> разгруппировать</span><span class="dw"><code>Frame selection</code> завернуть в рамку</span><span class="dw"><code>Bring to front / Send to back</code> наверх стопки / вниз</span><span class="dw"><code>Create component</code> сделать образцом</span><span class="dw"><code>Rename</code> переименовать</span></div>
   </div>
-  <div class="why-box"><b>Совет: переименовывай слои.</b> Нажми на строчку в Layers два раза и напиши по-русски: «Шапка», «Карточка урока», «Кнопки». Через неделю «Frame 6» уже ничего не скажет, а «Кнопки заданий» скажет сразу. Так делают все профессионалы.</div>
-
-  <div class="task">Уборка за 10 минут. 1) Переключи режим с Draw на Design. 2) Распакуй Frame 5, 4, 3, 2 через <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>, пока не останется только Frame 1. 3) Перетащи в списке Layers строчки Frame 6, Rectangle 3, «Урок 8. Семья» и Rectangle 2 внутрь Frame 1: они должны сдвинуться вправо. 4) Переименуй: Frame 1 → «Главная ДЗ», Frame 6 → «Кнопки заданий», Rectangle 2 → «Шапка». Пришли скриншот, посмотрю.</div>
+    <p><b>Совет:</b> переименовывай слои по-русски («Шапка», «Карточка урока»). Через неделю «Frame 6» уже ничего не скажет.</p>
+  </div></div>
 </section>
+
 
 <section class="ch" id="razbor" data-t="Как присылать работы на разбор">
   <h2>Как присылать работы на разбор</h2>
@@ -439,16 +564,43 @@ const kb=document.getElementById('kbd'); if(kb){ kb.tabIndex=0; const big=docume
 
 <section class="ch" id="dnevnik" data-t="Насмотренность каждый день">
   <h2>Насмотренность каждый день</h2>
-  <p><span class="term">Насмотренность</span> это как вкус у повара. Повар пробует много блюд и со временем может сказать не просто «вкусно», а «тут не хватает кислоты». Дизайнер смотрит много экранов и учится говорить не «красиво», а «красиво, потому что много свободного места вокруг заголовка». Растёт насмотренность от маленькой ежедневной привычки.</p>
-  <h3>Правило 10 минут</h3>
-  <ol>
-    <li>Открой один источник: <a href="https://mobbin.com/" target="_blank" rel="noopener">Mobbin</a> (экраны приложений), <a href="https://www.siteinspire.com/" target="_blank" rel="noopener">Siteinspire</a> (сайты) или любой из <a href="../../referensy/">виджета референсов</a>.</li>
-    <li>Найди 1–3 экрана, которые цепляют, или, наоборот, раздражают.</li>
-    <li>Сохрани в референсы и отметь кнопками-метками, что именно: «Заголовок», «Сетка и отступы», «Кнопки». Метки названы так же, как главы курса.</li>
-    <li>Одной строкой напиши почему. Не «красиво», а «крупный заголовок и много воздуха вокруг».</li>
-  </ol>
-  <div class="task look">Сегодня: три экрана из любых приложений, которыми пользуешься сама. Для каждого одна строка: что первым бросается в глаза и почему.</div>
-<figure class="real" data-real="dnevnik"><h4>Как это в жизни: где смотреть каждый день</h4><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/recent-d.webp" alt="Recent (раньше Godly), сборник лучших сайтов" loading="lazy"><i style="left:5%;top:12%" data-n="1">1</i><i style="left:45%;top:55%" data-n="2">2</i></div></div><span>Recent (раньше Godly), сборник лучших сайтов · <a href="https://recent.design" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/siteinspire-d.webp" alt="Siteinspire, витрина сайтов" loading="lazy"><i style="left:55%;top:30%" data-n="3">3</i><i style="left:20%;top:70%" data-n="4">4</i></div></div><span>Siteinspire, витрина сайтов · <a href="https://www.siteinspire.com" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Разделы</b>: сайты, экраны приложений, иконки. Выбираешь один на сегодня.</li><li data-n="2"><b>Лента свежих работ.</b> Листаешь 10 минут, одну лучшую сохраняешь в копилку с подписью «почему».</li><li data-n="3"><b>Фильтр по стилю</b>: Minimal, Typographic, Portfolio. Удобно искать что-то конкретное, например «спокойные сайты с крупным шрифтом».</li><li data-n="4"><b>Карточка сайта.</b> Нажми и открой сам сайт: смотри его живьём, с движением и прокруткой, а не только картинку.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
+
+  <div class="blk teo"><div class="bh"><span>Теория</span><em>2 минуты</em></div><div class="bb">
+    <p><span class="term">Насмотренность</span> это привычка каждый день смотреть чужие экраны и замечать, что в них работает, а что нет. Чем больше экранов видела, тем точнее можешь объяснить, почему один экран лучше другого.</p>
+    <p>Объяснять ты будешь всё точнее по мере курса. Поэтому у насмотренности три ступени:</p>
+    <div class="errs">
+      <div><b>Ступень 1. Сейчас, модуль «Старт»</b>Без терминов. «Нравится» или «не нравится» и одна фраза своими словами о том, что видишь: «крупная картинка сверху», «мало текста», «всё мелкое и серое».</div>
+      <div><b>Ступень 2. После модуля «Глаз»</b>Называешь приём: иерархия, отступы, контраст, шрифт, цвет. «Заголовок крупный, а подписи бледные: сразу понятно, что главное».</div>
+      <div><b>Ступень 3. После модуля «Анатомия»</b>Называешь детали экрана: нижняя навигация, карточка, вкладки, кнопка действия. «Нижняя навигация из 4 вкладок, главная кнопка внизу под большим пальцем».</div>
+    </div>
+    <p>Слова, которых ты ещё не знаешь, искать не нужно. Пиши так, как видишь.</p>
+  </div></div>
+
+  <div class="blk gde"><div class="bh"><span>Где смотреть и куда сохранять</span></div><div class="bb">
+    <ol class="steps">
+      <li>Открой один источник: <a href="https://mobbin.com/" target="_blank" rel="noopener">Mobbin</a> (экраны приложений), <a href="https://www.siteinspire.com/" target="_blank" rel="noopener">Siteinspire</a> (сайты) или любой из <a href="../../referensy/">виджета референсов</a>. Можно и приложения в своём телефоне.</li>
+      <li>Найди 1–3 экрана, которые цепляют или, наоборот, раздражают.</li>
+      <li>Сохрани ссылку или скриншот в <a href="../../referensy/">виджет референсов</a> и отметь «нравится» или «не нравится».<small>Метки вроде «Сетка и отступы» пока можно не ставить, они пригодятся со ступени 2.</small></li>
+      <li>Одной фразой напиши, что видишь. Своими словами, без терминов.</li>
+    </ol>
+    <figure class="real" data-real="dnevnik"><h4>Как это в жизни: где смотреть каждый день</h4><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/recent-d.webp" alt="Recent (раньше Godly), сборник лучших сайтов" loading="lazy"><i style="left:5%;top:12%" data-n="1">1</i><i style="left:45%;top:55%" data-n="2">2</i></div></div><span>Recent (раньше Godly), сборник лучших сайтов · <a href="https://recent.design" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/siteinspire-d.webp" alt="Siteinspire, витрина сайтов" loading="lazy"><i style="left:55%;top:30%" data-n="3">3</i><i style="left:20%;top:70%" data-n="4">4</i></div></div><span>Siteinspire, витрина сайтов · <a href="https://www.siteinspire.com" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Разделы</b>: сайты, экраны приложений, иконки. Выбираешь один на сегодня.</li><li data-n="2"><b>Лента свежих работ.</b> Листаешь 10 минут, одну лучшую сохраняешь в копилку с подписью «почему».</li><li data-n="3"><b>Фильтр по стилю</b>: Minimal, Typographic, Portfolio. Удобно искать что-то конкретное, например «спокойные сайты с крупным шрифтом».</li><li data-n="4"><b>Карточка сайта.</b> Нажми и открой сам сайт: смотри его живьём, с движением и прокруткой, а не только картинку.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
+  </div></div>
+
+  <div class="blk prak"><div class="bh"><span>Практика</span><em>10 минут, смотрим</em></div><div class="bb">
+    <ol class="steps">
+      <li>Возьми три экрана из приложений, которыми пользуешься сама (банк, почта, музыка).</li>
+      <li>Для каждого одна строка: что первым бросилось в глаза и нравится ли тебе это.</li>
+      <li>Пришли мне три строки и скриншоты.</li>
+    </ol>
+  </div></div>
+
+  <div class="blk osh"><div class="bh"><span>Частые ошибки</span></div><div class="bb">
+    <div class="errs">
+      <div><b>«Красиво» без причины</b>Через неделю не вспомнишь, что понравилось. Всегда одна фраза: что именно видишь.</div>
+      <div><b>50 экранов за вечер без подписей</b>Лучше 3 с подписью каждый день, чем 50 раз в месяц.</div>
+      <div><b>Искать термины заранее</b>Не нужно. Названия придут в модулях «Глаз» и «Анатомия», тогда и начнёшь ими пользоваться.</div>
+    </div>
+  </div></div>
 </section>
 
 <section class="ch" id="proekt" data-t="Проект: Кабинет ученика">

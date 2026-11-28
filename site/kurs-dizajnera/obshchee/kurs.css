@@ -262,3 +262,42 @@ section.ch > ol:not(:has(>li:nth-child(7)))>li::before{content:counter(st);displ
 section.ch,.next{max-width:none}
 section.ch > p, section.ch > h3, section.ch > ul:not(.cards), .mhead p{max-width:none}
 @media (min-width:1100px){body{font-size:17.5px}}
+/* ===== шаблон главы v3 (28.11): блоки с понятными подписями ===== */
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px;padding:0;list-style:none}
+.plan a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px}
+.plan a:hover{border-color:var(--accent)}
+.plan a b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11.5px var(--sans);color:#fff;background:var(--k)}
+.blk{--k:#6b5f8a;--kb:#f3f1f8;border:1px solid var(--line);border-radius:16px;margin:20px 0;background:var(--card);overflow:hidden;scroll-margin-top:80px}
+.blk>.bh{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--kb);border-bottom:1px solid var(--line)}
+.blk>.bh b{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:#fff;background:var(--k)}
+.blk>.bh span{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.blk>.bh em{font-style:normal;font-size:13.5px;color:var(--muted);margin-left:auto}
+.blk>.bb{padding:16px 20px}
+.blk>.bb>:first-child{margin-top:0}.blk>.bb>:last-child{margin-bottom:0}
+.blk.teo{--k:#3f5e9c;--kb:#eef2fa}
+.blk.gde{--k:#6b5f8a;--kb:#f3f1f8}
+.blk.dem{--k:#2f7d86;--kb:#edf6f7}
+.blk.prak{--k:#a0612a;--kb:#fbf3ea}
+.blk.slova{--k:#5c5866;--kb:#f4f3f6}
+.blk.osh{--k:#a64a4a;--kb:#fbefef}
+.blk.test{--k:#4f6b3a;--kb:#f1f5ec}
+.blk .quiz,.blk .real,.blk .ex{margin:14px 0}
+.blk .quiz{border:0;padding:0;background:none}.blk .quiz>h4{display:none}
+.blk .real{border:0;padding:0;background:none}
+/* шаги «куда нажать» */
+.steps{counter-reset:s;list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps>li{counter-increment:s;position:relative;padding:10px 14px 10px 52px;background:var(--card2);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:8px;background:var(--k,var(--accent));color:#fff;font:700 13px/26px var(--sans);text-align:center}
+.steps>li small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.steps .see{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-left:4px;cursor:pointer}
+/* термины главы */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0}
+.terms>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card2)}
+.terms dt{font:600 15.5px var(--sans);margin:0}
+.terms dt code{font:600 12.5px var(--mono);background:var(--accent-soft);color:var(--accent-ink);border-radius:5px;padding:1px 6px;margin-left:6px}
+.terms dd{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.errs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.errs>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card2);font-size:14.5px}
+.errs b{display:block;font-size:15px;margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
