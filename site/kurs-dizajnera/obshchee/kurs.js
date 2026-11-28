@@ -124,3 +124,5 @@ document.querySelectorAll('section.ch').forEach(sec=>{
     s.addEventListener('mouseenter',()=>on(1)); s.addEventListener('mouseleave',()=>on(0)); s.addEventListener('click',()=>{ on(1); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>on(0),1800); }); });
 });
 })();
+/* плавающая кнопка «+ Референс» на всех страницах курса */
+(function(){if(document.querySelector('.ref-fab'))return;const inMod=!!document.body.dataset.mod;const a=document.createElement('a');a.className='ref-fab';a.href=(inMod?'../../':'../')+'referensy/';a.target='_blank';a.rel='noopener';a.title='Сохранить референс в копилку (откроется в новой вкладке)';a.innerHTML='<b>+</b> Референс';document.body.appendChild(a);})();

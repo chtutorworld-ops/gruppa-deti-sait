@@ -46,7 +46,7 @@ textarea.copy{width:100%;min-height:130px;font:13px var(--mono);border:1px solid
 </head>
 <body data-mod="diagnostika">
 <header class="top"><div class="in"><a class="brand" href="../">Курс <b>молодого дизайнера</b></a>
-<nav><a href="../start/">Старт</a><a href="../">Все модули</a><a href="../test/">Тест по словам</a></nav></div></header>
+<nav><a href="../start/">Старт</a><a href="../nasmotrennost/">Насмотренность</a><a href="../glaz/">Глаз</a><a href="../anatomiya/">Анатомия</a><a href="../ux/">UX</a><a href="../prototip/">Прототип</a><a href="../dizajn-sistema/">Система</a><a href="../prilozheniya/">Приложения</a><a href="../sajt/">Сайт</a><a href="../prezentacii/">Презентации</a><a href="../animaciya/">Анимации</a><a href="../kartinki/">Картинки</a></nav></div></header>
 <div class="dg" id="app"></div>
 <footer class="foot">Курс молодого дизайнера · большой входной тест. Ответы хранятся только в этом браузере.</footer>
 <script src="dannye.js"></script>
@@ -109,8 +109,8 @@ function stats(){
 }
 const LV=['Пока пусто','Плаваю','Уверенно'];
 const PACE=['притормози: тут пока пусто','читай внимательно','можно быстрее, упор на практику'];
-const MODS=[['start/','Старт'],['glaz/','Глаз дизайнера'],['anatomiya/','Анатомия интерфейса'],['ux/','Задача и пользователь'],['prototip/','Структура, наброски, прототип'],['dizajn-sistema/','Дизайн-система'],['prilozheniya/','Приложения'],['sajt/','Сайт'],['prezentacii/','Презентации и виджеты'],['horosho-ploho/','Хорошо, плохо, ИИ-слоп'],['animaciya/','Анимации'],['kartinki/','Картинки']];
-function chName(l){ const [m,h]=l.split('#'); const map={'start/':'Старт','glaz/':'Глаз','anatomiya/':'Анатомия','ux/':'UX','prototip/':'Прототип','dizajn-sistema/':'Система','prilozheniya/':'Приложения','sajt/':'Сайт','prezentacii/':'Презентации','horosho-ploho/':'Хорошо и плохо','animaciya/':'Анимации','kartinki/':'Картинки'}; const ch=(window.DIAG_CH||{})[l]; return (map[m]||m)+(h?' · '+(ch||h):''); }
+const MODS=[['start/','Старт'],['glaz/','Глаз дизайнера'],['anatomiya/','Анатомия интерфейса'],['ux/','Задача и пользователь'],['prototip/','Структура, наброски, прототип'],['dizajn-sistema/','Дизайн-система'],['prilozheniya/','Приложения'],['sajt/','Сайт'],['prezentacii/','Презентации и виджеты'],['nasmotrennost/','Насмотренность: хорошо, плохо, стили'],['animaciya/','Анимации'],['kartinki/','Картинки']];
+function chName(l){ const [m,h]=l.split('#'); const map={'start/':'Старт','glaz/':'Глаз','anatomiya/':'Анатомия','ux/':'UX','prototip/':'Прототип','dizajn-sistema/':'Система','prilozheniya/':'Приложения','sajt/':'Сайт','prezentacii/':'Презентации','nasmotrennost/':'Насмотренность','animaciya/':'Анимации','kartinki/':'Картинки'}; const ch=(window.DIAG_CH||{})[l]; return (map[m]||m)+(h?' · '+(ch||h):''); }
 
 function answersText(){
   return 'Мои ответы на большой входной тест ('+(S.date||'')+'). Проверь, пожалуйста.\n\n'+

@@ -54,7 +54,7 @@ textarea.copy{width:100%;min-height:130px;font:13px var(--mono);border:1px solid
 const W=window.SLOVAR||[], app=document.getElementById('app'), N=20, LS='kurs2-slovar';
 let K={};try{K=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MN={start:'Старт',glaz:'Глаз дизайнера',anatomiya:'Анатомия',ux:'UX',prototip:'Прототип','dizajn-sistema':'Дизайн-система',prilozheniya:'Приложения',sajt:'Сайт',prezentacii:'Презентации','horosho-ploho':'Хорошо и плохо',animaciya:'Анимации',kartinki:'Картинки'};
+const MN={start:'Старт',glaz:'Глаз дизайнера',anatomiya:'Анатомия',ux:'UX',prototip:'Прототип','dizajn-sistema':'Дизайн-система',prilozheniya:'Приложения',sajt:'Сайт',prezentacii:'Презентации','nasmotrennost':'Насмотренность',animaciya:'Анимации',kartinki:'Картинки'};
 const rnd=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function mask(t){ let d=t.d; t.n.split(/[\s,()/]+/).filter(w=>w.length>3).forEach(w=>{ const r=new RegExp(w.slice(0,Math.max(4,w.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-яёa-z]*','gi'); d=d.replace(r,'…'); }); return d; }
 let set=[],i=0,res=[];

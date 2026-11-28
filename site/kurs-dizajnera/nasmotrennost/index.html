@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Насмотренность · Курс дизайнера</title>
+<link rel="stylesheet" href="../obshchee/kurs.css">
+<style>
+.crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:16px 0}
+.crit div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink2)}
+.crit b{display:block;font:500 18px var(--serif);color:var(--ink);margin-bottom:2px}
+.crit b em{font-style:normal;color:var(--accent);margin-right:6px}
+.slop{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;align-items:center}
+.sl .v{height:92px;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;font-size:12px}
+.sl h4{margin:0 0 3px;font-size:18px}
+.sl p{margin:0;font-size:14.5px;color:var(--ink2)}
+.sl p b{color:var(--accent-ink)}
+.era{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.er{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.er .y{font:500 22px var(--serif);color:var(--accent)}
+.er h4{margin:0 0 3px;font-size:18px}
+.er p{margin:0;font-size:14.5px;color:var(--ink2)}
+.trend{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:16px 0}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14.5px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.tr h4{margin:0;font-size:18px;color:var(--ink)}
+.tr .take{font-size:13.5px;border-left:2px solid var(--accent);padding-left:9px}
+.tr .take::before{content:"Брать: ";font-weight:700;color:var(--accent-ink)}
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fb div{border-radius:12px;padding:12px 14px;font-size:14.5px}
+.fb .no{background:var(--bad-soft);color:#6b2b2b}
+.fb .yes{background:var(--ok-soft);color:#1f5a3d}
+.fb b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+/* мини-макеты пар */
+.kk{width:220px;border-radius:14px;padding:16px;text-align:left;font-family:var(--sans)}
+.kk h5{margin:0 0 4px;font-size:17px}.k p{margin:0 0 10px;font-size:12px}
+.kk .b{display:inline-block;padding:7px 13px;border-radius:9px;font-size:12px;font-weight:600}
+@media (max-width:640px){.sl{grid-template-columns:1fr}.er{grid-template-columns:1fr}.fb{grid-template-columns:1fr}}
+
+/* карточка референса */
+.rc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;align-items:start}
+.rc.wide{grid-template-columns:1fr}
+.rc.wide .rc-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 22px}
+.rc.wide .rc-h{grid-column:1/-1}.rc.wide .say{align-self:start;margin-top:0}
+.rc-img{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#fff}
+.rc-img img{display:block;width:100%;height:auto}
+.rc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}
+.rc-h b{font:500 22px var(--serif);color:var(--ink)}.rc-h small{color:var(--muted);font-size:13px}
+.vd{font:700 12px var(--sans);padding:4px 10px;border-radius:20px;color:#fff}.vd.like{background:#2f8f5b}.vd.dislike{background:#c2456b}
+.rc.dislike{border-color:#e8c3cf}
+.rc-f{margin:0;display:grid;grid-template-columns:118px 1fr;gap:7px 12px;font-size:14.5px;color:var(--ink2)}
+.rc-f dt{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.rc-f dd{margin:0}
+.tgs{display:flex;flex-wrap:wrap;gap:5px}.tg{font-size:12.5px;background:var(--accent-soft);color:var(--accent-ink);border-radius:20px;padding:2px 9px}
+.say{margin-top:10px;background:#f6f4fb;border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14.5px;color:var(--ink)}
+.say b{display:block;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.rc-n{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* шпаргалка компонентов */
+.cmpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.cmpg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--ink2)}
+.cmpg b{display:block;color:var(--ink);font-size:15px}.cmpg i{display:block;font-style:normal;color:var(--accent);font-size:12px;margin-bottom:2px}
+.nmw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.nmw figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.nmw img{display:block;width:100%;height:auto}.nmw figcaption{font-size:13px;color:var(--muted);padding:6px 4px 0}
+.nmw .full{grid-column:1/-1}
+.nm-how{background:var(--accent-soft);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--ink2);align-self:start}.nm-how b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}.nm-how ol{margin:0;padding-left:20px}.nm-how li{margin:6px 0}
+/* типы экранов */
+.tyg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.tyg figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tyg img{display:block;width:100%;height:300px;object-fit:cover;object-position:top}
+.tyg figcaption{padding:10px 12px;font-size:13.5px;color:var(--ink2)}.tyg b{display:block;font-size:16px;color:var(--ink)}.tyg i{display:block;font-style:normal;font-size:12px;color:var(--accent)}
+/* стили */
+.styg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--ink2)}
+.st b{display:block;font-size:15.5px;color:var(--ink);margin-top:8px}.st i{display:block;font-style:normal;font-size:12px;color:var(--accent)}.st p{margin:4px 0 0}.st .w{color:var(--ink);font-size:12.5px}
+.sv{height:110px;border-radius:9px;position:relative;overflow:hidden;font-family:var(--sans)}
+.sv .a,.sv .b,.sv .c{position:absolute}
+.sv-min{background:#fff;border:1px solid #eee}.sv-min .c{left:14px;top:14px;font-size:20px;font-weight:600;color:#111}.sv-min .a{left:14px;bottom:14px;width:70px;height:24px;border-radius:6px;background:#111}
+.sv-edit{background:#f4efe6}.sv-edit .c{left:12px;top:10px;font:italic 400 30px Georgia,serif;color:#222}.sv-edit .a{left:12px;bottom:14px;width:60px;height:4px;background:#222;box-shadow:0 -8px 0 #999,0 -16px 0 #999}.sv-edit .b{right:12px;bottom:12px;width:58px;height:58px;background:#c9b59a}
+.sv-bento{background:#eef0f4;display:grid}.sv-bento .a{left:8px;top:8px;width:58%;height:58px;border-radius:10px;background:#fff}.sv-bento .b{right:8px;top:8px;width:32%;height:94px;border-radius:10px;background:#cfd6ff}.sv-bento .c{left:8px;bottom:8px;width:58%;height:28px;border-radius:10px;background:#fff;font-size:11px;padding:6px;box-sizing:border-box}
+.sv-neo{background:#e6e7ee}.sv-neo .a{left:20px;top:28px;width:56px;height:56px;border-radius:16px;background:#e6e7ee;box-shadow:6px 6px 12px #c3c4ce,-6px -6px 12px #fff}.sv-neo .b{right:22px;top:38px;width:70px;height:34px;border-radius:17px;background:#e6e7ee;box-shadow:inset 4px 4px 8px #c3c4ce,inset -4px -4px 8px #fff}.sv-neo .c{display:none}
+.sv-glass{background:linear-gradient(135deg,#f59e9e,#8fb6ff)}.sv-glass .a{left:16px;top:18px;width:70%;height:70px;border-radius:14px;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px)}.sv-glass .c{left:28px;top:30px;color:#fff;font-weight:700}
+.sv-hw{background:linear-gradient(#f3f1ec,#e4e1d9)}.sv-hw .a{left:14px;top:20px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6d2c8);box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 -2px 3px rgba(0,0,0,.15)}.sv-hw .b{left:74px;top:38px;width:80px;height:6px;border-radius:3px;background:#cfcabe;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}.sv-hw .c{left:74px;top:56px;font:10px var(--mono);color:#7a7466}
+.sv-dark{background:#121216}.sv-dark .c{left:14px;top:14px;color:#fff;font-size:18px;font-weight:600}.sv-dark .a{left:14px;top:44px;width:90px;height:6px;border-radius:3px;background:#55555f}.sv-dark .b{left:14px;bottom:14px;width:70px;height:24px;border-radius:6px;background:#e9e9ef}
+.sv-play{background:#ffd84a}.sv-play .a{left:14px;bottom:14px;width:90px;height:32px;border-radius:16px;background:#58cc02;box-shadow:0 5px 0 #46a302}.sv-play .b{right:16px;top:14px;width:46px;height:46px;border-radius:50%;background:#ff7ab6}.sv-play .c{left:14px;top:16px;font-weight:800;font-size:18px;color:#3b2a00}
+.sv-flat{background:#fff}.sv-flat .a{left:12px;top:12px;width:44%;height:40px;background:#3a86ff}.sv-flat .b{right:12px;top:12px;width:40%;height:40px;background:#ffbe0b}.sv-flat .c{left:12px;bottom:14px;width:85%;height:26px;background:#fb5607;color:#fff;font-size:11px;padding:6px;box-sizing:border-box}
+.sv-brut{background:#fff;border:3px solid #000}.sv-brut .c{left:10px;top:8px;font:700 24px "Courier New",monospace;color:#000}.sv-brut .a{left:10px;bottom:10px;width:80px;height:26px;background:#ff0;border:3px solid #000;box-shadow:4px 4px 0 #000}
+/* ч/б */
+.gray-wrap{margin:14px 0}.gray-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gray-g img{width:100%;height:220px;object-fit:contain;object-position:top;background:#fff;border-radius:10px;border:1px solid var(--line);transition:filter .4s}
+.gray-wrap.off img{filter:grayscale(1)}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.layers div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}.layers b{display:block;color:var(--ink);font-size:15px}.layers em{font-style:normal;color:var(--accent);font-weight:700;margin-right:6px}
+.vt{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.vt th{text-align:left;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:8px 10px;border-bottom:2px solid var(--line)}
+.vt td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}.vt td:first-child{width:24%;color:#a8365e;font-weight:600}
+.fml{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}.fml span{background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:7px 12px;font-weight:600;font-size:14.5px}.fml i{font-style:normal;color:var(--muted)}
+.cmpbad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.cmpbad div{border-radius:12px;padding:12px 14px;font-size:14.5px}.cmpbad .no{background:var(--bad-soft);color:#6b2b2b}.cmpbad .yes{background:var(--ok-soft);color:#1f5a3d}.cmpbad b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+</style>
+</head>
+<body data-azy data-mod="nasmotrennost">
+<header class="top"><div class="in"><a class="brand" href="../">Курс <b>молодого дизайнера</b></a>
+<nav><nav><a href="../start/">Старт</a><a href="../nasmotrennost/" class="on">Насмотренность</a><a href="../glaz/">Глаз</a><a href="../anatomiya/">Анатомия</a><a href="../ux/">UX</a><a href="../prototip/">Прототип</a><a href="../dizajn-sistema/">Система</a><a href="../prilozheniya/">Приложения</a><a href="../sajt/">Сайт</a><a href="../prezentacii/">Презентации</a><a href="../animaciya/">Анимации</a><a href="../kartinki/">Картинки</a></nav></nav></div></header>
+<div class="layout">
+<aside class="side"><p class="mod">Модуль 1 · Насмотренность</p><ol></ol><div class="prog"><span></span><div class="meter"><i></i></div></div></aside>
+<main>
+<div class="mhead">
+  <p class="k">Главный модуль курса</p>
+  <h1>Насмотренность: видеть, называть, объяснять</h1>
+  <p>Это сердце курса. Цель не рисовать самой в Figma, а научиться <b>видеть</b>, из чего сделан экран, понимать, <b>почему</b> он хороший или плохой, и <b>точно сказать</b> Claude, что поменять. Тогда вместо «всё не то, переделай» будет «главная кнопка теряется: сделай её залитой и на всю ширину», и пробы будут попадать с первого раза.</p>
+  <p class="meta">Сначала устройство экрана со стрелками, потом стили, хорошо и плохо, находки и антинаходки, и как ставить задачу. Кнопка «+ Референс» в правом нижнем углу есть на каждой странице курса.</p>
+</div>
+<section class="ch" id="ekran" data-t="Из чего сделан экран">
+  <h2>Из чего сделан экран: компоненты со стрелками</h2>
+<div class="blk teo"><div class="bh"><span>Теория</span><em>3 минуты</em></div><div class="bb"><p>Любой экран собран из одних и тех же деталей, как дом из кирпичей, окон и дверей. Таких деталей около 25. Они называются <span class="term">компоненты</span> <span class="en">(components)</span>. Когда знаешь их названия, ты видишь не «красивую картинку», а «шапку, карточки, главную кнопку», и можешь сказать, какая именно деталь не нравится.</p>
+<p>Ниже настоящие экраны со стрелками. Не учи наизусть: просто посмотри на каждую стрелку и найди эту деталь у себя в телефоне.</p></div></div>
+<div class="blk dem"><div class="bh"><span>Смотри: экраны со стрелками</span></div><div class="bb"><div class="nmw">
+<figure><a href="../img/ref/nm-app-shema.webp" target="_blank" rel="noopener"><img src="../img/ref/nm-app-shema.webp" alt="Схема экрана приложения со стрелками" loading="lazy"></a><figcaption>Типичный экран приложения. Схему собрал Claude, все детали как в настоящих приложениях.</figcaption></figure>
+<figure><a href="../img/ref/nm-quizlet-m.webp" target="_blank" rel="noopener"><img src="../img/ref/nm-quizlet-m.webp" alt="Quizlet на телефоне со стрелками" loading="lazy"></a><figcaption>Quizlet, сайт на телефоне</figcaption></figure>
+<figure><a href="../img/ref/nm-airbnb-m.webp" target="_blank" rel="noopener"><img src="../img/ref/nm-airbnb-m.webp" alt="Airbnb на телефоне со стрелками" loading="lazy"></a><figcaption>Airbnb, приложение на телефоне: панель выехала снизу</figcaption></figure>
+<div class="nm-how"><b>Как смотреть на эти картинки</b><ol><li>Читай подписи сверху вниз, как экран.</li><li>Каждая розовая линия ведёт к точке на детали.</li><li>Крупная строка: русское название. Мелкая серая: английское, так ищут на Mobbin и Dribbble.</li><li>Нажми на картинку, она откроется крупно.</li></ol></div>
+<figure class="full"><a href="../img/ref/nm-airbnb-d.webp" target="_blank" rel="noopener"><img src="../img/ref/nm-airbnb-d.webp" alt="Airbnb на компьютере со стрелками" loading="lazy"></a><figcaption>Airbnb, сайт на компьютере. Нажми на любую картинку, чтобы открыть крупно.</figcaption></figure>
+</div></div></div>
+<div class="blk slova"><div class="bh"><span>Шпаргалка: 24 компонента</span></div><div class="bb"><div class="cmpg"><div><b>Шапка</b><i>header, top bar</i><span>Верхняя полоса: логотип, меню, вход.</span></div><div><b>Нижняя навигация</b><i>tab bar</i><span>4–5 иконок внизу приложения: главные разделы.</span></div><div><b>Меню-бургер</b><i>hamburger menu</i><span>Три полоски: прячут меню.</span></div><div><b>Кнопка</b><i>button</i><span>На неё нажимают, чтобы что-то сделать. Главная залитая, второстепенная с рамкой.</span></div><div><b>Кнопка-иконка</b><i>icon button</i><span>Кнопка без слов: сердечко, крестик, поиск.</span></div><div><b>Ссылка</b><i>link</i><span>Текст, по которому переходят. Тише кнопки.</span></div><div><b>Поле ввода</b><i>text field</i><span>Прямоугольник, куда печатают.</span></div><div><b>Поиск</b><i>search bar</i><span>Поле с лупой.</span></div><div><b>Карточка</b><i>card</i><span>Прямоугольник, в котором собрано одно: урок, товар, жильё.</span></div><div><b>Список</b><i>list</i><span>Строки одна под другой, часто со стрелкой ›.</span></div><div><b>Чипы</b><i>chips</i><span>Маленькие «таблетки»-фильтры.</span></div><div><b>Вкладки</b><i>tabs</i><span>Переключение разделов на одном экране.</span></div><div><b>Сегменты</b><i>segmented control</i><span>2–4 кнопки в одной рамке, выбрана одна.</span></div><div><b>Переключатель</b><i>toggle, switch</i><span>Вкл/выкл, как выключатель света.</span></div><div><b>Чекбокс</b><i>checkbox</i><span>Квадратик-галочка: можно выбрать несколько.</span></div><div><b>Полоса прогресса</b><i>progress bar</i><span>Сколько пройдено.</span></div><div><b>Значок-счётчик</b><i>badge</i><span>Кружок с числом на иконке.</span></div><div><b>Всплывающая панель</b><i>bottom sheet, modal</i><span>Выезжает снизу или поверх экрана.</span></div><div><b>Баннер</b><i>banner</i><span>Полоса с объявлением.</span></div><div><b>Подсказка</b><i>tooltip</i><span>Маленькое облачко с пояснением.</span></div><div><b>Карусель</b><i>carousel</i><span>Ряд карточек, листается вбок.</span></div><div><b>Плавающая кнопка</b><i>FAB</i><span>Круглая кнопка в углу поверх всего.</span></div><div><b>Аватар</b><i>avatar</i><span>Кружок с фото или буквой.</span></div><div><b>Хлебные крошки</b><i>breadcrumbs</i><span>Путь: Главная › Раздел › Страница.</span></div></div><p>Английские названия пригодятся, потому что в Figma, Mobbin и Dribbble всё подписано по-английски. Подробно каждый компонент разобран в модуле «Анатомия».</p></div></div>
+<div class="blk prak"><div class="bh"><span>Практика</span><em>10 минут</em></div><div class="bb"><ol class="steps"><li>Открой на телефоне любое приложение, которым пользуешься каждый день.</li><li>Найди на главном экране пять компонентов из шпаргалки и назови их вслух.</li><li>Сделай скриншот и сохрани кнопкой «+ Референс» с метками этих компонентов.</li></ol></div></div>
+<div class="quiz"><h4>Мини-тест</h4>
+<div class="q" data-a="1"><p>Ряд маленьких «таблеток» «Все», «Дома», «Отели» над карточками это…</p><div class="opts"><button>Вкладки</button><button>Чипы (фильтры)</button><button>Хлебные крошки</button></div><p class="why">Чипы: маленькие кнопки-фильтры. Вкладки переключают целые разделы.</p></div>
+<div class="q" data-a="2"><p>Панель, которая выехала снизу поверх экрана, это…</p><div class="opts"><button>Баннер</button><button>Карусель</button><button>Всплывающая панель (bottom sheet)</button></div><p class="why">Bottom sheet выезжает снизу и закрывает часть экрана.</p></div>
+</div>
+</section>
+
+<section class="ch" id="tipy" data-t="Типы экранов">
+  <h2>Типы экранов</h2>
+<div class="blk teo"><div class="bh"><span>Теория</span><em>2 минуты</em></div><div class="bb"><p>У каждого экрана есть своя работа. Экран задания должен помочь ответить, экран тарифов помочь выбрать, пустой экран подсказать, что делать. Поэтому <b>сравнивать можно только экраны одного типа</b>: главная Duolingo с главной Skyeng, а не главную с экраном оплаты.</p>
+<p>Когда сохраняешь референс, отметь тип экрана: в виджете это поле «Какой экран». Потом, когда будем делать, например, экран задания, ты откроешь только экраны заданий.</p></div></div>
+<div class="blk dem"><div class="bh"><span>Смотри: восемь типов</span></div><div class="bb"><div class="tyg"><figure><img src="../img/ref/duo-reg.webp" alt="Первый вход" loading="lazy"><figcaption><b>Первый вход</b><i>onboarding</i>Знакомство: выбор цели, уровня. Один вопрос на экран, крупные карточки-ответы.</figcaption></figure><figure><img src="../img/ref/gosuslugi.webp" alt="Главный экран" loading="lazy"><figcaption><b>Главный экран</b><i>home</i>С чего всё начинается: поиск, главные разделы, новое. Самое частое действие сверху.</figcaption></figure><figure><img src="../img/ref/spotify.webp" alt="Список" loading="lazy"><figcaption><b>Список</b><i>list, library</i>Много однотипного: уроки, плейлисты. Важны ровные строки и понятная сортировка.</figcaption></figure><figure><img src="../img/ref/kahoot.webp" alt="Промо и баннеры" loading="lazy"><figcaption><b>Промо и баннеры</b><i>promo</i>Реклама внутри продукта. Опасно: легко перекричать главное.</figcaption></figure><figure><img src="../img/ref/notion-pricing.webp" alt="Тарифы" loading="lazy"><figcaption><b>Тарифы</b><i>pricing</i>Сравнение вариантов: колонки, цена крупно, одна рекомендуемая.</figcaption></figure><figure><img src="../img/ref/airbnb.webp" alt="Каталог с карточками" loading="lazy"><figcaption><b>Каталог с карточками</b><i>catalog, feed</i>Фото + подпись + цена. Карточки одинаковые, отличаются только содержимым.</figcaption></figure><figure><img src="../img/ref/youtube.webp" alt="Пустой экран" loading="lazy"><figcaption><b>Пустой экран</b><i>empty state</i>Когда ещё ничего нет. Хороший объясняет и предлагает первый шаг.</figcaption></figure><figure><img src="../img/ref/lingualeo.webp" alt="Окно поверх экрана" loading="lazy"><figcaption><b>Окно поверх экрана</b><i>modal, dialog</i>Перекрывает экран и требует ответа. Чем реже, тем лучше.</figcaption></figure></div></div></div>
+<div class="blk prak"><div class="bh"><span>Практика</span><em>10 минут</em></div><div class="bb"><ol class="steps"><li>Найди в одном любом приложении три разных типа экранов из списка.</li><li>Для каждого напиши одной фразой: какая у него работа.</li></ol></div></div>
+</section>
+
+<section class="ch" id="sut" data-t="Почему всё «не то»">
+  <h2>Почему всё «не то», «пластмассовое» и «не как на Dribbble»</h2>
+<div class="blk teo"><div class="bh"><span>Теория: три причины</span><em>4 минуты</em></div><div class="bb"><p><b>1. Цвет перекрикивает всё остальное.</b> Глаз сначала видит цвет и только потом форму. Поэтому кажется, что нравится «весь экран», а на самом деле нравится фиолетовый. Пока цвет не убран, сути не видно.</p>
+<p><b>2. Dribbble и Behance это витрина, а не продукт.</b> Картинки там делают ради лайков: идеальные короткие слова, красивые цифры, 3D-рендер, ни одной ошибки и пустого экрана. В живом приложении есть длинные имена, домашка без ответа и кнопка «Назад». Поэтому «как на Dribbble» в работе невозможно, а вот <b>взять оттуда один приём</b> можно.</p>
+<p><b>3. «Пластмассово» это когда всё по умолчанию.</b> Одинаковые мягкие тени на всём, гладкие градиенты без фактуры, большие скругления везде, стандартные иконки, яркий чистый цвет, шрифт «как у всех». Каждая мелочь не ошибка, но вместе они дают ощущение игрушки из пластика. Против пластика работают: сдержанный цвет, тени в два слоя (мягкая широкая и короткая под самим предметом), лёгкая фактура, свой шрифт для заголовков, настоящие фото и иллюстрации одной серией.</p></div></div>
+<div class="blk dem"><div class="bh"><span>Упражнение: убери цвет</span></div><div class="bb"><p>Нажми кнопку. Если экран без цвета всё ещё нравится, значит, нравится его устройство: иерархия, отступы, форма. Если без цвета он стал никаким, нравился только цвет. Это нормально, просто так и пиши в заметке: «беру только цвет».</p>
+<p><button class="sbtn" id="gray-b" type="button">Убрать цвет</button></p>
+<div class="gray-wrap" id="gray-w"><div class="gray-g"><img src="../img/ref/notion-d.webp" alt="" loading="lazy"><img src="../img/ref/calm-d.webp" alt="" loading="lazy"><img src="../img/ref/stripe-d.webp" alt="" loading="lazy"><img src="../img/ref/duo-home.webp" alt="" loading="lazy"><img src="../img/ref/hellochinese.webp" alt="" loading="lazy"><img src="../img/ref/headspace.webp" alt="" loading="lazy"></div></div>
+<p>Делай так с каждым референсом с Dribbble: сделай скриншот, посмотри на него без цвета (на компьютере можно уменьшить насыщенность в любом просмотрщике) и только потом решай, что берёшь.</p></div></div>
+<div class="blk teo"><div class="bh"><span>Смотри по слоям</span></div><div class="bb"><p>Чтобы видеть суть, раскладывай любой экран на слои и оценивай каждый отдельно. Тогда вместо «нравится» получается «нравится расположение и шрифт, но не цвет».</p>
+<div class="layers"><div><b><em>1</em>Расположение</b>Что где стоит: сверху заголовок, справа картинка, внизу кнопки.</div><div><b><em>2</em>Иерархия</b>Что главное, что второе, что третье.</div><div><b><em>3</em>Шрифт</b>Какой, какого размера, сколько разных.</div><div><b><em>4</em>Цвет</b>Фон, текст, один или несколько акцентов.</div><div><b><em>5</em>Материал</b>Тени, объём, стекло, фактура, или всё плоское.</div><div><b><em>6</em>Форма</b>Острые или скруглённые углы, толстые или тонкие линии.</div><div><b><em>7</em>Картинки</b>Фото, иллюстрации, персонажи, 3D, иконки.</div><div><b><em>8</em>Движение</b>Что анимируется и как.</div></div>
+<p>В задаче мне пиши, какой слой из какого референса взять: «из Linear только тёмную тему и шрифт, из Duolingo только кнопки внизу».</p></div></div>
+<div class="blk prak"><div class="bh"><span>Практика</span><em>15 минут</em></div><div class="bb"><ol class="steps"><li>Открой 5 своих любимых картинок с Dribbble или Behance.</li><li>Посмотри на каждую без цвета.</li><li>Для каждой напиши, какие слои из восьми тебе нравятся. Пришли мне: сразу станет видно, что тебе на самом деле нравится, кроме фиолетового.</li></ol></div></div>
+</section>
+
+<section class="ch" id="stili" data-t="Стили и как их узнать">
+  <h2>Стили и как их узнать</h2>
+<div class="blk teo"><div class="bh"><span>Теория</span><em>2 минуты</em></div><div class="bb"><p><span class="term">Стиль</span> это набор приёмов, которые повторяются вместе: например, «тёмный фон + светлый текст + приглушённый цвет». Знать названия стилей нужно, чтобы одним словом передать мне целую кучу решений. Но одного слова мало: всегда добавляй, <b>что именно</b> из стиля взять.</p></div></div>
+<div class="blk dem"><div class="bh"><span>Смотри: десять стилей</span></div><div class="bb"><div class="styg"><div class="st"><div class="sv sv-min"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Минимализм</b><i>minimal</i><p>Много белого, 1–2 цвета, тонкие линии, крупный шрифт.</p><p class="w">Сказать: «минималистично, много воздуха, один акцент»</p></div><div class="st"><div class="sv sv-edit"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Журнальный</b><i>editorial</i><p>Крупные заголовки с засечками, колонки, фото как в журнале.</p><p class="w">Сказать: «в стиле журнала: заголовок с засечками, текст колонками»</p></div><div class="st"><div class="sv sv-bento"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Бенто</b><i>bento grid</i><p>Плитки разного размера в одной сетке, как коробка для обеда.</p><p class="w">Сказать: «бенто-сетка из 5 плиток разного размера»</p></div><div class="st"><div class="sv sv-neo"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Неоморфизм</b><i>neumorphism</i><p>Кнопки как выдавлены из фона светлой и тёмной тенью.</p><p class="w">Сказать: «мягкий неоморфизм только на кнопках, контраст текста сохранить»</p></div><div class="st"><div class="sv sv-glass"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Стекло</b><i>glassmorphism</i><p>Полупрозрачные матовые панели поверх цветного фона.</p><p class="w">Сказать: «стеклянная панель с размытием только у шапки»</p></div><div class="st"><div class="sv sv-hw"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Предмет, тактильный</b><i>hardware UI, tactile</i><p>Интерфейс как прибор: объёмные кнопки, шкалы, мелкие подписи.</p><p class="w">Сказать: «как физический прибор: объёмные кнопки, тонкие шкалы, моно-подписи»</p></div><div class="st"><div class="sv sv-dark"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Тёмная тема</b><i>dark mode</i><p>Тёмный фон, светлый текст, цвета приглушены.</p><p class="w">Сказать: «тёмная тема, три яркости текста, акцент только на кнопке»</p></div><div class="st"><div class="sv sv-play"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Игривый</b><i>playful</i><p>Яркие цвета, персонажи, толстые скругления, «прыгающие» кнопки.</p><p class="w">Сказать: «игриво, но для подростков: без мультяшных шрифтов»</p></div><div class="st"><div class="sv sv-flat"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Плоский</b><i>flat</i><p>Без теней и объёма, чистые цветные плашки.</p><p class="w">Сказать: «плоско, без теней, цветные плашки»</p></div><div class="st"><div class="sv sv-brut"><span class="a"></span><span class="b"></span><span class="c">Урок 8</span></div><b>Брутализм</b><i>brutalism</i><p>Нарочито грубо: чёрные рамки, системный шрифт, резкие цвета.</p><p class="w">Сказать: «брутализм» (тебе не подходит, но узнавать нужно)</p></div></div><p>Больше живых примеров и твои отметки «да / нет» в <a href="../../katalog-stiley/">каталоге стилей</a>.</p></div></div>
+<div class="quiz"><h4>Мини-тест</h4>
+<div class="q" data-a="0"><p>Плитки разного размера в одной сетке называются…</p><div class="opts"><button>Бенто</button><button>Брутализм</button><button>Журнальный стиль</button></div><p class="why">Бенто, как японская коробка для обеда с отделениями.</p></div>
+<div class="q" data-a="2"><p>Почему мало сказать «сделай в стиле стекла»?</p><div class="opts"><button>Claude не знает этого слова</button><button>Стекло вышло из моды</button><button>Непонятно, где оно: на всём экране или только на шапке, и какой текст поверх</button></div><p class="why">Стиль это много решений. Укажи, какие из них взять и куда.</p></div>
+</div>
+</section>
+
+<section class="ch" id="kak" data-t="Как сохранять референс">
+  <h2>Как сохранять референс, чтобы потом не переписывать</h2>
+<div class="blk teo"><div class="bh"><span>Теория: формула заметки</span><em>3 минуты</em></div><div class="bb"><p>Референс без подписи через неделю превращается в «а чем он мне понравился?». Поэтому каждый сохраняешь по одной формуле из трёх частей:</p>
+<div class="fml"><span>Вижу</span><i>что именно на экране, названиями компонентов</i><span>Почему</span><i>что это даёт человеку</i><span>Беру себе / Не повторяю</span><i>одна мысль для наших экранов</i></div>
+<p>И ещё одна строка по желанию, самая полезная для работы со мной: <b>как сказать Claude</b>. Это готовая фраза, которую ты потом вставишь в задачу.</p></div></div>
+<div class="blk gde"><div class="bh"><span>Где нажать: виджет референсов</span></div><div class="bb"><ol class="steps">
+<li>Нажми «+ Референс» в правом нижнем углу любой страницы курса. Откроется виджет референсов.</li>
+<li>Выбери <b>♥ Нравится</b> или <b>✕ Не нравится</b>. Антинаходки сохранять так же важно, как находки.</li>
+<li>Вставь ссылку или скриншот.</li>
+<li>В поле «Какой экран» выбери тип.</li>
+<li>В «Что именно цепляет» отметь 2–4 метки. Названия там такие же, как в курсе. Не отмечай всё подряд: лучше 3 точные метки, чем 10.</li>
+<li>В заметку напиши формулу: «Вижу… Почему… Беру себе…».</li>
+</ol></div></div>
+<div class="blk dem"><div class="bh"><span>Живой образец</span></div><div class="bb"><p>Вот как выглядит один референс, сохранённый правильно. Стрелки на картинке ставить не обязательно, это я сделал для учебника. Тебе достаточно заметки по формуле.</p><article class="rc like wide" id="obrazec">
+<a class="rc-img" href="../img/ref/nh-notion-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-notion-d.webp" alt="Notion: первый экран: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Notion: первый экран</b><small>notion.com, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Иерархия</span><span class="tg">Сетка и отступы</span><span class="tg">Кнопки</span><span class="tg">Первый экран</span></dd>
+<dt>Вижу</dt><dd>Один крупный заголовок в две строки, под ним одна мелкая строка и две кнопки: чёрная залитая и светлая. Ниже сразу картинка самого продукта. По бокам много пустого места.</dd><dt>Почему круто</dt><dd>Глаз идёт по одной дорожке: заголовок, потом кнопка, потом продукт. Две кнопки не спорят: залитая главная, вторая тише. Пустота вокруг делает заголовок главным без всяких эффектов.</dd><dt>Беру себе</dt><dd>На первом экране сайта один заголовок, одна главная кнопка и одна тихая.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Первый экран: заголовок 56–64 px в две строки по центру, одна главная кнопка (залитая) и одна второстепенная (без заливки), под ними скриншот кабинета. Без фона и градиентов, много воздуха.»</div></div></article>
+</div></div>
+<div class="blk osh"><div class="bh"><span>Частые ошибки</span></div><div class="bb"><div class="errs"><div><b>«Красиво»</b>Не помогает ни тебе, ни мне. Что именно красиво?</div><div><b>Все метки сразу</b>Если отмечено 10 меток, непонятно, ради чего сохранено.</div><div><b>Только «нравится»</b>Антинаходки учат не меньше: по ним видно, чего избегать.</div><div><b>Нравится только цвет</b>Так и пиши: «беру только цвет». Это честная и полезная заметка.</div></div></div></div>
+</section>
+
+<section class="ch" id="nahodki" data-t="9 находок: что круто">
+  <h2>Девять находок: что конкретно круто</h2>
+  <p>Каждая находка оформлена ровно так, как сохранять референс: картинка со стрелками, тип экрана, метки, «вижу, почему, беру себе» и готовая фраза для Claude. Нажми на картинку, чтобы открыть её крупно.</p>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-notion-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-notion-d.webp" alt="Notion: первый экран: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Notion: первый экран</b><small>notion.com, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Иерархия</span><span class="tg">Сетка и отступы</span><span class="tg">Кнопки</span><span class="tg">Первый экран</span></dd>
+<dt>Вижу</dt><dd>Один крупный заголовок в две строки, под ним одна мелкая строка и две кнопки: чёрная залитая и светлая. Ниже сразу картинка самого продукта. По бокам много пустого места.</dd><dt>Почему круто</dt><dd>Глаз идёт по одной дорожке: заголовок, потом кнопка, потом продукт. Две кнопки не спорят: залитая главная, вторая тише. Пустота вокруг делает заголовок главным без всяких эффектов.</dd><dt>Беру себе</dt><dd>На первом экране сайта один заголовок, одна главная кнопка и одна тихая.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Первый экран: заголовок 56–64 px в две строки по центру, одна главная кнопка (залитая) и одна второстепенная (без заливки), под ними скриншот кабинета. Без фона и градиентов, много воздуха.»</div></div></article>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-apple-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-apple-d.webp" alt="Apple: страница iPhone: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Apple: страница iPhone</b><small>apple.com, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Иерархия</span><span class="tg">Кнопки</span><span class="tg">Контраст</span></dd>
+<dt>Вижу</dt><dd>Заголовок из одного слова, подзаголовок одной строкой, две маленькие кнопки-пилюли: синяя залитая и с синей рамкой. Под ними большой товар.</dd><dt>Почему круто</dt><dd>Товар здесь главный герой, текста минимум. Пара «залитая + контурная» без слов говорит, какая кнопка главнее. Тонкое серое меню не отвлекает.</dd><dt>Беру себе</dt><dd>Пару «залитая + с рамкой» для главного и второстепенного действия.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Две кнопки рядом одной формы: главная залитая акцентом, второстепенная только с рамкой акцентного цвета.»</div></div></article>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-calm-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-calm-d.webp" alt="Calm: первый экран: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Calm: первый экран</b><small>calm.com, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Настроение целиком</span><span class="tg">Палитра</span><span class="tg">Кнопки</span></dd>
+<dt>Вижу</dt><dd>Фото природы на полэкрана, под ним заголовок-обещание и одна строка пользы. Кнопка «Попробовать» стоит и в шапке, и под заголовком.</dd><dt>Почему круто</dt><dd>Фото продаёт ощущение спокойствия быстрее любых слов. Цвет заголовка и кнопки взят из самой фотографии (синий), поэтому экран выглядит одной гаммой. Главное действие повторено там, где глаз заканчивает читать.</dd><dt>Беру себе</dt><dd>Цвет текста и кнопок подбирать из главной картинки.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Цвет заголовка и главной кнопки возьми из главной фотографии, чтобы экран был одной гаммы. Главную кнопку продублируй в шапке.»</div></div></article>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-govuk-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-govuk-d.webp" alt="GOV.UK: поле ввода: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>GOV.UK: поле ввода</b><small>design-system.service.gov.uk, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Поля и формы</span><span class="tg">Навигация</span><span class="tg">Контраст</span></dd>
+<dt>Вижу</dt><dd>Вопрос над полем крупно и жирно, поле широкое, с толстой тёмной рамкой. Слева простой список разделов, над заголовком «хлебные крошки» (путь: Главная › Компоненты). Баннер про куки с двумя одинаковыми кнопками.</dd><dt>Почему круто</dt><dd>Это государственный сайт для всех, в том числе для пожилых, поэтому всё предельно ясно: вопрос написан над полем, а не серой подсказкой внутри. Кнопки «принять» и «отказаться» одинаковые, честный выбор.</dd><dt>Беру себе</dt><dd>Подпись над полем крупно, поле с заметной рамкой.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Поля ввода: подпись над полем 18 px жирным, рамка 2 px тёмная. Не прячь подпись серым текстом внутри поля.»</div></div></article>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-linear-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-linear-d.webp" alt="Linear: тёмная тема: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Linear: тёмная тема</b><small>linear.app, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Палитра</span><span class="tg">Заголовок</span><span class="tg">Контраст</span></dd>
+<dt>Вижу</dt><dd>Почти чёрный фон, белый крупный заголовок слева, серый мелкий подзаголовок, маленькое серое меню. Внизу скриншот самого приложения.</dd><dt>Почему круто</dt><dd>Ни одного яркого цвета, поэтому выглядит дорого и спокойно. Важность показана только размером и яркостью: белый главный, светло-серый второй, тёмно-серый третий.</dd><dt>Беру себе</dt><dd>В тёмной теме три яркости серого для текста и почти никакого цвета.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Тёмная тема: фон почти чёрный, текст в три яркости (белый для заголовка, светло-серый для текста, тёмно-серый для подписей). Акцентный цвет только на одной кнопке.»</div></div></article>
+<article class="rc like wide">
+<a class="rc-img" href="../img/ref/nh-stripe-d.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-stripe-d.webp" alt="Stripe: заголовок с акцентом: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Stripe: заголовок с акцентом</b><small>stripe.com, сайт</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое → «Первый экран»</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Акцентный цвет</span><span class="tg">Заголовок</span><span class="tg">Иерархия</span></dd>
+<dt>Вижу</dt><dd>Заголовок слева, часть фразы окрашена в другой цвет. Яркий градиент только в правом верхнем углу. Под кнопками логотипы известных клиентов.</dd><dt>Почему круто</dt><dd>Цвет на словах подчёркивает смысл, а не украшает. Градиент занимает угол и не лезет под текст. Логотипы клиентов работают как «им доверяют большие компании».</dd><dt>Беру себе</dt><dd>Выделять цветом 2–3 ключевых слова в заголовке.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«В заголовке выдели акцентным цветом только слова «говорить по-китайски». Декоративный градиент только в одном углу, не под текстом.»</div></div></article>
+<article class="rc like">
+<a class="rc-img" href="../img/ref/nh-duo-home.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-duo-home.webp" alt="Duolingo: первый экран на телефоне: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Duolingo: первый экран на телефоне</b><small>duolingo.com, телефон</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Первый вход</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Персонаж</span><span class="tg">Кнопки</span><span class="tg">Понятный путь</span></dd>
+<dt>Вижу</dt><dd>Персонажи сверху, короткий крупный заголовок, внизу две кнопки на всю ширину: зелёная залитая «Начать» и белая с рамкой «У меня уже есть аккаунт».</dd><dt>Почему круто</dt><dd>Кнопки внизу, там, куда достаёт большой палец. Персонажи сразу говорят: будет весело, это не школа. Новичку и вернувшемуся по своей кнопке, никто не путается.</dd><dt>Беру себе</dt><dd>На телефоне главные кнопки внизу и на всю ширину.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Кнопки внизу экрана на всю ширину, высота 52–56 px. Главная залитая, вторая с рамкой, между ними 12 px.»</div></div></article>
+<article class="rc like">
+<a class="rc-img" href="../img/ref/nh-quizlet.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-quizlet.webp" alt="Quizlet: главный экран на телефоне: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>Quizlet: главный экран на телефоне</b><small>quizlet.com, телефон</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Первый вход</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Иерархия</span><span class="tg">Понятный путь</span><span class="tg">Кнопки</span></dd>
+<dt>Вижу</dt><dd>Заголовок-вопрос «Как вы хотите учиться?», одна синяя кнопка «Зарегистрироваться». Второе действие «Я учитель» просто ссылкой. Поиск сразу под шапкой.</dd><dt>Почему круто</dt><dd>Вопрос в заголовке обращается к человеку. Второе действие сделано ссылкой, а не второй кнопкой, поэтому оно не спорит с главным.</dd><dt>Беру себе</dt><dd>Редкие действия делать ссылкой, а не кнопкой.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Второстепенное действие сделай текстовой ссылкой под главной кнопкой, а не второй кнопкой.»</div></div></article>
+<article class="rc like">
+<a class="rc-img" href="../img/ref/nh-hellochinese.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-hellochinese.webp" alt="HelloChinese: страница приложения: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd like">♥ Нравится</span><b>HelloChinese: страница приложения</b><small>hellochinese.cc, телефон</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Цифры и подписи</span><span class="tg">Иллюстрация</span><span class="tg">Контраст</span></dd>
+<dt>Вижу</dt><dd>Зелёный фон, «No. 1» крупно, кнопки магазинов, телефон с иероглифами и пиньинем, оценка 4.9 со звёздами и число пользователей.</dd><dt>Почему круто</dt><dd>Продукт показан сразу: видно, что внутри китайский. Цифры (4.9, 20 миллионов) доказывают лучше, чем слова «лучший» и «эффективный».</dd><dt>Беру себе</dt><dd>Вместо «эффективно» писать цифры: «312 учеников, средняя оценка 4.9».</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Вместо прилагательных покажи цифры крупно: число учеников и оценку. Подпись мелко под цифрой.»</div></div></article>
+</section>
+
+<section class="ch" id="anti" data-t="8 антинаходок: что плохо">
+  <h2>Восемь антинаходок: что плохо и как сказать, чтобы исправили</h2>
+  <p>Семь экранов я собрал нарочно плохими, чтобы показать типичные ошибки в чистом виде. Восьмой настоящий. В каждой карточке вместо «беру себе» стоит «не повторяю, а делаю так»: это и есть правка, которую можно отправить мне.</p>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti1.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti1.webp" alt="Четыре кнопки кричат: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Четыре кнопки кричат</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Задание, квиз</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Кнопки</span><span class="tg">Иерархия</span></dd>
+<dt>Вижу</dt><dd>Четыре кнопки одного размера и четырёх ярких цветов, одна под другой.</dd><dt>Почему плохо</dt><dd>Все кричат одинаково, глазу не за что зацепиться, непонятно, что нажать. Красный обычно значит «опасно» или «удалить», а тут просто «повторить».</dd><dt>Не повторяю, а делаю так</dt><dd>Одна главная кнопка, остальные тише. Красный только для ошибок и удаления.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Одна главная кнопка «Начать задание» залитая акцентом. «Повторить урок» и «Словарь» с рамкой, «Пропустить» просто текстом. Красный не используй.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti2.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti2.webp" alt="Бледно и мелко: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Бледно и мелко</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Задание, квиз</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Контраст</span><span class="tg">Основной текст</span><span class="tg">Заголовок</span></dd>
+<dt>Вижу</dt><dd>Заголовок бледнее текста, текст 11 px светло-серый, строки слиплись, выравнивание по ширине. Карточки почти одного цвета с фоном, кнопка серая.</dd><dt>Почему плохо</dt><dd>Читать тяжело, особенно с экрана при демонстрации. Выключка по ширине делает дыры между словами. Серая кнопка выглядит выключенной: ученик не поймёт, что задание можно сдать.</dd><dt>Не повторяю, а делаю так</dt><dd>Текст тёмный и крупный, заголовок главнее текста, кнопка залитая.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Основной текст 16–17 px, межстрочный интервал 1.5, цвет почти чёрный (контраст не ниже 4.5:1), выравнивание по левому краю. Заголовок крупнее и темнее текста. Кнопка «Сдать» залитая акцентом.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti3.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti3.webp" alt="ИИ-слоп: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>ИИ-слоп</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Первый вход</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Настроение целиком</span><span class="tg">Палитра</span><span class="tg">Иконки</span></dd>
+<dt>Вижу</dt><dd>Фиолетово-синий градиент, размытое розовое пятно, лозунг «Раскройте потенциал» с искрами, кнопка с градиентом и свечением, три стеклянные карточки с эмодзи «Быстро, Умно, Эффективно».</dd><dt>Почему плохо</dt><dd>Так выглядит «по умолчанию» у нейросетей и шаблонов. Ни одного решения под конкретную школу: это мог быть сайт чего угодно. Эффекты спорят друг с другом, слова пустые.</dd><dt>Не повторяю, а делаю так</dt><dd>Конкретный заголовок, один приём оформления, иконки одного набора.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Без градиентного фона, свечения и эмодзи. Заголовок конкретный: что ученик сможет через месяц. Иконки из одного набора, линейные. Один акцентный цвет.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti4.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti4.webp" alt="Разнобой: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Разнобой</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Список уроков</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Карточки</span><span class="tg">Иконки</span><span class="tg">Сочетание шрифтов</span></dd>
+<dt>Вижу</dt><dd>Три шрифта, иконки из разных наборов (эмодзи, контур, цветной круг), у карточек радиусы 4, 22 и 12, тень только у одной, у третьей толстая чёрная рамка. Кнопки разной формы.</dd><dt>Почему плохо</dt><dd>Одинаковые вещи выглядят по-разному, и глаз читает это как «они разные по смыслу». Экран кажется собранным из кусков: это и есть «дёшево».</dd><dt>Не повторяю, а делаю так</dt><dd>Одинаковое делать одинаковым: один шрифт, один радиус, одна тень, один набор иконок.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Все карточки уроков одинаковые: радиус 16, одна мягкая тень, один шрифт. Иконки из одного набора, одна толщина линии. Кнопки одной формы.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti5.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti5.webp" alt="Тесно и шумно: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Тесно и шумно</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Задание, квиз</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Сетка и отступы</span><span class="tg">Плотность</span><span class="tg">Кнопки</span></dd>
+<dt>Вижу</dt><dd>Заголовок капсом с «!!!», длинная инструкция абзацем по центру, девять вариантов ответа без отступов, четыре оранжевые кнопки подряд, строка мелких цифр.</dd><dt>Почему плохо</dt><dd>Без отступов всё сливается в кашу. Девять вариантов и четыре кнопки разом перегружают. Капс читается как крик.</dd><dt>Не повторяю, а делаю так</dt><dd>Воздух между группами, мало вариантов, одна главная кнопка.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Отступы по шкале 8, 16, 24. Инструкция одной строкой слева. Четыре варианта вместо девяти. Одна кнопка «Проверить», подсказку и выход спрячь в иконки в шапке.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti6.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti6.webp" alt="Непонятная форма: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Непонятная форма</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Другое</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Поля и формы</span><span class="tg">Кнопки</span><span class="tg">Контраст</span></dd>
+<dt>Вижу</dt><dd>Названия полей написаны серым внутри полей, ошибка просто «Ошибка», кнопка «Отправить» серая, согласие мелким бледным текстом. Четыре поля для пробного урока.</dd><dt>Почему плохо</dt><dd>Когда начинаешь печатать, подсказка исчезает и непонятно, что это было за поле. «Ошибка» не говорит, что исправить. Каждое лишнее поле теряет часть людей.</dd><dt>Не повторяю, а делаю так</dt><dd>Подпись над полем, ошибка объясняет, полей минимум.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Подпись над каждым полем. Ошибка объясняет: «Телефон: 11 цифр, начинается с +7». Кнопка залитая акцентом. Поля только имя и телефон.»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-anti7.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-anti7.webp" alt="Пустой экран-тупик: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Пустой экран-тупик</b><small>собрал Claude для примера</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Задание, квиз</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Состояния экрана</span><span class="tg">Понятный путь</span></dd>
+<dt>Вижу</dt><dd>Посреди пустого экрана серые слова «Нет данных». Больше ничего.</dd><dt>Почему плохо</dt><dd>«Нет данных» это язык программиста. Ученик не понимает: всё сдал, сломалось или ещё не задали? И не знает, что делать дальше.</dd><dt>Не повторяю, а делаю так</dt><dd>Пустой экран объясняет, что случилось, и даёт следующий шаг.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«Пустое состояние домашки: небольшая картинка, фраза «Все задания сданы», кнопка «К следующему уроку».»</div></div></article>
+<article class="rc dislike">
+<a class="rc-img" href="../img/ref/nh-skyeng.webp" target="_blank" rel="noopener" title="Открыть крупно"><img src="../img/ref/nh-skyeng.webp" alt="Перегруженный первый экран: разметка стрелками" loading="lazy"></a>
+<div class="rc-card"><div class="rc-h"><span class="vd dislike">✕ Не нравится</span><b>Перегруженный первый экран</b><small>skyeng.ru, телефон</small></div>
+<dl class="rc-f"><dt>Какой экран</dt><dd>Первый вход</dd><dt>Метки</dt><dd class="tgs"><span class="tg">Иерархия</span><span class="tg">Плотность</span><span class="tg">Первый экран</span></dd>
+<dt>Вижу</dt><dd>Баннер скидки сверху, заголовок на наклонной плашке, счётчики, 3D-персонаж поверх текста, форма заявки и полоса про куки, всё на одном экране.</dd><dt>Почему плохо</dt><dd>Шесть вещей одновременно просят внимания, и главное («заговорите свободно») теряется. Персонаж наползает на цифры.</dd><dt>Не повторяю, а делаю так</dt><dd>На первом экране одно главное сообщение, остальное ниже.</dd></dl>
+<div class="say"><b>Как сказать Claude</b>«На первом экране только заголовок, одна строка пользы и одна кнопка. Акцию и форму заявки перенеси ниже.»</div><p class="rc-n">Это настоящий сайт. Разбираю один экран как приём, а не школу целиком.</p></div></article>
+<div class="quiz"><h4>Мини-тест</h4>
+<div class="q" data-a="1"><p>На экране задания четыре яркие кнопки одного размера. Как точнее всего сказать Claude?</p><div class="opts"><button>«Кнопки некрасивые, переделай»</button><button>«Одна главная кнопка залитая, остальные с рамкой или текстом»</button><button>«Сделай кнопки фиолетовыми»</button></div><p class="why">Правка называет компонент и что с ним сделать. Тогда получится с первого раза.</p></div>
+<div class="q" data-a="0"><p>«Выглядит пластмассово». Что из этого точная правка?</p><div class="opts"><button>«Убери градиент и свечение, одна тень в два слоя, один радиус 16»</button><button>«Сделай дороже»</button><button>«Как на Dribbble»</button></div><p class="why">Пластик это сумма умолчаний: градиенты, одинаковые тени, разные радиусы. Назови, какие убрать.</p></div>
+</div>
+</section>
+
+<section class="ch" id="kriterii" data-t="Почему «хорошо» объяснимо">
+  <h2>Почему «хорошо» можно объяснить</h2>
+  <p>Кажется, что вкус у каждого свой. Но опытные дизайнеры оценивают экраны удивительно одинаково. Как опытные врачи ставят один диагноз: они смотрят на одни и те же признаки. Вот шесть вопросов-признаков. По ним можно проверить любой экран, слайд или сайт.</p>
+  <div class="crit">
+    <div><b><em>1</em>Ясность</b>Понятно ли за 3 секунды, что это и что тут делать?</div>
+    <div><b><em>2</em>Иерархия</b>Есть ли одно главное и 2–3 уровня под ним?</div>
+    <div><b><em>3</em>Единообразие</b>Одинаковые вещи выглядят одинаково: отступы, радиусы, шрифты, иконки?</div>
+    <div><b><em>4</em>Читаемость</b>Хватает ли контраста, размера, воздуха?</div>
+    <div><b><em>5</em>Честный свет</b>Тени и объём похожи на настоящие и согласованы, будто всё освещает одна лампа?</div>
+    <div><b><em>6</em>Уместность</b>Подходит ли стиль задаче и людям? Игривое для детей, строгое для бухгалтерии.</div>
+  </div>
+  <div class="key">«Плохо» почти всегда означает, что нарушен один из этих шести пунктов. «Круто» обычно значит: все шесть в порядке плюс одна смелая идея.</div>
+  <h3>Подробнее: что делает интерфейс «дорогим» на вид</h3>
+<p>Не золото, не градиенты и не 3D. «Дорого» выглядит то, в чём видна <b>забота и сдержанность</b>, как дорогая одежда отличается не блёстками, а кроем и швами:</p>
+<ul><li><b>Много воздуха.</b> Не жалко места, ничего не теснится.</li>
+<li><b>Мало приёмов.</b> Один-два шрифта, один акцент, одна форма скруглений. Дёшево выглядит, когда «всего понемножку».</li>
+<li><b>Ровные мелочи.</b> Всё выровнено, отступы из шкалы, иконки из одного набора, правильные кавычки.</li>
+<li><b>Хорошая типографика.</b> Продуманные размеры, интерлиньяж, длина строки.</li>
+<li><b>Настоящие материалы.</b> Свои фото и иллюстрации одной серией вместо стоковых.</li>
+<li><b>Тонкое движение.</b> Короткие плавные анимации, которые отвечают на действие.</li></ul>
+<div class="quiz"><h4>Мини-тест</h4>
+    <div class="q" data-a="2"><p>Красивая страница с яркими 3D-иконками, но ученик не понял, где кнопка записи. Какой пункт нарушен первым?</p><div class="opts"><button>Честность материала</button><button>Единообразие</button><button>Ясность</button></div><p class="why">Красота не спасает, если непонятно, что делать. Ясность всегда проверяют первой.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="slop" data-t="Что такое ИИ-слоп">
+  <h2>Что такое ИИ-слоп и откуда он берётся</h2>
+  <p><span class="term">Слоп</span> <span class="en">(slop, по-английски «помои», «баланда»)</span> это то, что сделано «по умолчанию», без единого собственного решения. Вроде аккуратно, но безлико, как обед в столовой, где всё одинаково серое. И сразу узнаётся, что это делала машина.</p>
+  <p>Почему так выходит. Нейросеть (и та, что рисует картинки, и та, что пишет сайты, и я тоже) выдаёт самый вероятный ответ, то есть <b>среднее по интернету</b>. Как если спросить у толпы «какой цвет красивый?»: ответ будет самый частый, а не самый подходящий. А в интернете больше всего шаблонов стартапов 2020–2024 годов. Поэтому без точного задания получается одно и то же «среднее»: фиолетовый градиент, свечение, карточки с эмодзи. Слоп это не «сделано ИИ», а «никто не принял решений».</p>
+  <h3>Десять примет и почему каждая плохая</h3>
+  <div class="slop">
+    <div class="sl"><div class="v" style="background:linear-gradient(135deg,#7b3cff,#3c6cff 55%,#00d4ff);color:#fff;box-shadow:inset 0 0 40px rgba(255,255,255,.3)">✦ AI-powered</div><div><h4>Фиолетово-синий градиент со свечением</h4><p>Самый частый фон в шаблонах. <b>Почему плохо:</b> он ничего не говорит о продукте и одинаков у тысяч сайтов, поэтому глаз считывает «шаблон» за долю секунды.</p></div></div>
+    <div class="sl"><div class="v" style="background:#f4f3f7;gap:5px;padding:6px;display:grid;grid-template-columns:1fr 1fr 1fr"><span style="background:#fff;border-radius:6px;padding:5px;font-size:9px">🚀<br><b>Быстро</b></span><span style="background:#fff;border-radius:6px;padding:5px;font-size:9px">⚡<br><b>Просто</b></span><span style="background:#fff;border-radius:6px;padding:5px;font-size:9px">🎯<br><b>Точно</b></span></div><div><h4>Три карточки «иконка + слово + две строки»</h4><p><b>Почему плохо:</b> форма не следует из содержания. Её ставят, потому что «так принято», а не потому что у продукта ровно три одинаково важных преимущества.</p></div></div>
+    <div class="sl"><div class="v" style="background:#fff;font-size:22px">🚀 ✨ 💡</div><div><h4>Эмодзи вместо иконок</h4><p><b>Почему плохо:</b> эмодзи рисуются по-разному на разных телефонах, у них свой цветной стиль, который спорит с интерфейсом. Это быстрый способ «украсить», а не решение.</p></div></div>
+    <div class="sl"><div class="v" style="background:linear-gradient(135deg,#c8bfe6,#f1c9d6)"><span style="background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);border-radius:10px;padding:10px 14px">стекло на всём</span></div><div><h4>Стекло, блики и тени на каждом элементе</h4><p><b>Почему плохо:</b> эффект работает, когда он редкий. Если стеклянное всё, глазу не за что зацепиться, а текст на полупрозрачном фоне теряет контраст.</p></div></div>
+    <div class="sl"><div class="v" style="background:#fff;flex-direction:column;font-size:11px;color:#555;text-align:center;padding:8px"><b style="font-size:13px;color:#111">Раскройте свой потенциал</b>Добро пожаловать в мир возможностей</div><div><h4>Шаблонные фразы</h4><p>«Раскройте потенциал», «Добро пожаловать в мир…», «Инновационный подход». <b>Почему плохо:</b> они подходят к любому продукту, значит, ничего не говорят о твоём.</p></div></div>
+    <div class="sl"><div class="v" style="background:#fff;flex-direction:column;gap:4px"><i style="width:60%;height:8px;background:#ccc;border-radius:4px"></i><i style="width:70%;height:6px;background:#e3e3e3;border-radius:3px"></i><i style="width:40px;height:14px;background:#7b3cff;border-radius:7px"></i></div><div><h4>Всё по центру и симметрично</h4><p><b>Почему плохо:</b> центрирование это самый безопасный выбор, поэтому его делают по умолчанию. Страница теряет опорный край и характер, длинный текст по центру трудно читать.</p></div></div>
+    <div class="sl"><div class="v" style="background:radial-gradient(circle at 30% 40%,#ff8ad8 0,transparent 40%),radial-gradient(circle at 70% 60%,#7aa2ff 0,transparent 45%),#f6f2ff"></div><div><h4>Размытые цветные пятна на фоне</h4><p><b>Почему плохо:</b> «аура» ради атмосферы без смысла. Она не связана ни с брендом, ни с содержанием.</p></div></div>
+    <div class="sl"><div class="v" style="background:#eee;color:#888">одинаковые отступы? нет</div><div><h4>Разнобой в мелочах</h4><p>Радиусы 8, 12 и 20 на соседних карточках, отступы «на глаз», иконки из трёх наборов. <b>Почему плохо:</b> генератор собирает экран кусками, и куски не согласованы. Именно мелочи выдают отсутствие системы.</p></div></div>
+    <div class="sl"><div class="v" style="background:linear-gradient(#fdf3e7,#fde8f0);font-size:30px">🧑‍💻</div><div><h4>Безликие 3D-человечки и стоковые улыбки</h4><p><b>Почему плохо:</b> картинка никак не связана с людьми продукта. Настоящие фото учеников или свой персонаж сильнее любого стока.</p></div></div>
+    <div class="sl"><div class="v" style="background:#111;color:#7CFF6B;font-family:var(--mono)">&gt; Нео-неон_</div><div><h4>Тёмный фон и неон «для технологичности»</h4><p><b>Почему плохо:</b> выбор не из задачи, а из штампа «ИИ = космос и неон». Для игры может быть уместно, для учёбы и кабинета обычно нет.</p></div></div>
+  </div>
+  <div class="key">Одна примета ещё не делает слоп. Слоп это когда их три-четыре сразу, и за ними не видно ни одного решения, принятого именно для этого продукта.</div>
+  <div class="quiz"><h4>Мини-тест</h4>
+    <div class="q" data-a="1"><p>Почему генераторы выдают похожие друг на друга дизайны?</p><div class="opts"><button>Их нарочно так настроили</button><button>Без точного задания они выдают самое частое, то есть среднее</button><button>Потому что так модно</button></div><p class="why">Модель продолжает самым вероятным вариантом. Точное задание с решениями (шрифт, сетка, роли цветов, референсы) вытаскивает её из среднего.</p></div>
+    <div class="q" data-a="0"><p>Как перестать получать слоп от Claude?</p><div class="opts"><button>Давать решения: роли цветов, шрифты, сетку, референсы и «чего не делать»</button><button>Просить «сделай красиво и современно»</button><button>Просить больше эффектов</button></div><p class="why">«Красиво и современно» возвращает среднее. Решения и запреты делают результат твоим.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="pary" data-t="Было и стало">
+  <h2>Было и стало: шесть разборов</h2>
+  <p>Игра «найди, что не так». В каждой паре сначала посмотри на «было» и попробуй сама сказать, что мешает. Потом читай объяснение и сравни со своим ответом.</p>
+
+  <h3>1. Карточка урока</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage"><div class="kk" style="background:linear-gradient(135deg,#7b3cff,#3c6cff);color:#fff;text-align:center;box-shadow:0 0 30px rgba(123,60,255,.6)"><h5>✨ Урок 8 ✨</h5><p>Семья. Учим слова папа и мама и рассказываем о семье</p><span class="b" style="background:#ff4fa3">НАЧАТЬ!!!</span></div></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage"><div class="kk" style="background:#fff;box-shadow:0 1px 2px rgba(50,30,90,.08),0 14px 30px -14px rgba(50,30,90,.3)"><span style="font-size:11px;color:#77728a;font-weight:600">Урок 8 · Семья</span><h5 style="font:400 30px/1.1 'Kaiti SC','STKaiti','KaiTi',serif;margin:4px 0">爸爸 妈妈</h5><p style="color:#4a4658">bàba · māma · папа, мама</p><span class="b" style="background:#6b5f8a;color:#fff">Начать урок</span></div></div></div></div>
+  <div class="because"><b>Почему.</b> Слева градиент и свечение спорят с содержанием, эмодзи и капс кричат, текст по центру, иероглифа нет вовсе. Справа главный герой это сам иероглиф (смысл урока), три уровня иерархии, нейтральный фон, один акцент на действии, кнопка говорит глаголом.</div>
+
+  <h3>2. Группа кнопок</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage"><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span class="kk b" style="width:auto;padding:8px 12px;background:#2aa36b;color:#fff">Дальше</span><span class="kk b" style="width:auto;padding:8px 12px;background:#d6455f;color:#fff">Повторить</span><span class="kk b" style="width:auto;padding:8px 12px;background:#2f6fd0;color:#fff">Выйти</span></div></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage"><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center"><span class="kk b" style="width:auto;padding:8px 6px;color:#6b5f8a;background:none">Выйти</span><span class="kk b" style="width:auto;padding:8px 12px;box-shadow:inset 0 0 0 1px #bdb6cf;color:#4a4068;background:#fff">Повторить</span><span class="kk b" style="width:auto;padding:8px 14px;background:#6b5f8a;color:#fff">Дальше</span></div></div></div></div>
+  <div class="because"><b>Почему.</b> Три разных ярких цвета равны по силе, и красный «Повторить» читается как ошибка или опасность. Справа три уровня: главное действие залито, второе контурное, третье текстом. Цвет больше не придумывает смысл, которого нет.</div>
+
+  <h3>3. Абзац текста</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage"><p style="margin:0;font-size:12px;line-height:1.1;color:#aaa;text-align:justify;max-width:100%">В этом уроке мы научимся рассказывать о своей семье, узнаем, как называть родителей, братьев и сестёр, и потренируем тоны в новых словах вместе.</p></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage"><p style="margin:0;font-size:15px;line-height:1.55;color:#2a2733;max-width:32ch">В этом уроке научимся рассказывать о семье: как называть родителей, братьев и сестёр, и потренируем тоны в новых словах.</p></div></div></div>
+  <div class="because"><b>Почему.</b> Слева бледный серый (контраст ниже нормы), мелкий кегль, слипшиеся строки и выключка по ширине, из-за которой между словами появляются «реки». Справа контраст 13 : 1, кегль 15, интерлиньяж 1,55, строка около 45 знаков, выравнивание влево, и текст на треть короче.</div>
+
+  <h3>4. Тень и материал</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage" style="background:#f4f4f4"><div class="kk" style="background:#fff;box-shadow:0 0 14px rgba(0,0,0,.5);border:2px solid #ddd;border-radius:24px"><h5>Тоны</h5><p>3 упражнения</p></div></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage" style="background:#f5f4f7"><div class="kk" style="background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(50,30,90,.08),0 10px 24px -12px rgba(50,30,90,.3)"><h5>Тоны</h5><p style="color:#77728a">3 упражнения</p></div></div></div></div>
+  <div class="because"><b>Почему.</b> Слева тёмная тень со всех сторон одинаково (в жизни свет так не падает) плюс рамка: два способа отделить карточку одновременно. Справа один способ, мягкая двухслойная тень сверху вниз, оттенок фона вместо чёрного.</div>
+
+  <h3>5. Пустой экран</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage"><span style="color:#999;font-size:13px">Нет данных</span></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage"><div style="text-align:center;font-size:13px;color:#4a4658"><b style="display:block;font-size:15px;color:#1c1b22">Все задания сданы</b>Можно повторить слова урока 8<br><span class="kk b" style="width:auto;display:inline-block;margin-top:8px;padding:7px 12px;background:#6b5f8a;color:#fff">Повторить слова</span></div></div></div></div>
+  <div class="because"><b>Почему.</b> «Нет данных» это язык программиста и тупик. Хорошее пустое состояние объясняет, что произошло (и хвалит), и предлагает следующий шаг.</div>
+
+  <h3>6. Иконки</h3>
+  <div class="pair"><div class="bad"><span class="lab">Было</span><div class="stage" style="gap:14px;font-size:22px;color:#333"><span>🏠</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="#333"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="3"><path d="M12 3v18M3 12h18"/></svg></div></div>
+  <div class="good"><span class="lab">Стало</span><div class="stage" style="gap:14px;color:#4a4068"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div></div>
+  <div class="because"><b>Почему.</b> Слева эмодзи, тонкая линия, заливка и толстая линия: четыре разных набора. Справа один набор: одна толщина 1,8, одинаковые скруглённые концы, все контурные.</div>
+  <div class="task">Возьми любой свой старый слайд или виджет. Найди в нём хотя бы два пункта из этих шести разборов и переделай в Figma. Пришли «было / стало».</div>
+<figure class="real" data-real="pary"><h4>Как это в жизни: одна задача, два решения</h4><p class="lead-r">Обе плашки решают одну задачу: спросить про cookies. Сравни, сколько места и внимания они отнимают.</p><div class="real-shots"><div class="shot m"><div class="sh-in"><div class="sh-c"><img src="../img/ref/lingualeo.webp" alt="Lingualeo, телефон" loading="lazy"><i style="left:6%;top:30%" data-n="1">1</i><i style="left:86%;top:55%" data-n="2">2</i><i style="left:20%;top:90.6%" data-n="3">3</i></div></div><span>Lingualeo, телефон · <a href="https://lingualeo.com/ru" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/govuk-d.webp" alt="GOV.UK Design System (госуслуги Британии)" loading="lazy"><i style="left:6%;top:25.5%" data-n="4">4</i></div></div><span>GOV.UK Design System (госуслуги Британии) · <a href="https://design-system.service.gov.uk" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Плохо</b>: окно про cookies закрывает почти весь экран телефона.</li><li data-n="2"><b>Плохо</b>: длинный текст про «волшебные печеньки» мелким серым. Никто не читает.</li><li data-n="3">Одна кнопка «Принять»: выбора нет.</li><li data-n="4"><b>Хорошо</b>: та же задача решена полосой сверху. Три коротких строки, две равные кнопки «Принять» и «Отклонить» и ссылка «подробнее».</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
+</section>
+
+<section class="ch" id="ustarelo" data-t="Что устарело и почему">
+  <h2>Что устарело и почему</h2>
+  <p>Мода в дизайне меняется, как мода на одежду, по трём причинам: <b>глаз устаёт</b> от того, что видит везде; <b>меняются технологии</b> (экраны стали чётче, телефоны быстрее); <b>лидеры задают тон</b>, и все повторяют за Apple и Google. Немодное не обязательно плохое, но оно сразу датирует продукт, как одежда.</p>
+  <div class="era">
+    <div class="er"><span class="y">2008–2012</span><div><h4>Глянцевый скевоморфизм</h4><p>Кожа, дерево, стежки, глянцевые кнопки-леденцы. <b>Почему ушло:</b> экраны стали чёткими, текстуры начали выглядеть тяжело, а в 2013 году Apple резко перешла на плоский дизайн. Сегодня возвращается только честный, сдержанный объём.</p></div></div>
+    <div class="er"><span class="y">2013–2016</span><div><h4>Плоский дизайн с длинными тенями</h4><p>Яркие плоские иконки с диагональной тенью до края. <b>Почему ушло:</b> приём стал шаблоном за два года, а совсем плоские кнопки плохо отличались от текста, людям было непонятно, что нажимается.</p></div></div>
+    <div class="er"><span class="y">2017–2021</span><div><h4>Корпоративные человечки</h4><p>Фиолетовые люди с длинными руками и маленькими головами (стиль называют Corporate Memphis). <b>Почему ушло:</b> их рисовали все компании, и они стали символом безликого корпоративного стиля.</p></div></div>
+    <div class="er"><span class="y">2020–2021</span><div><h4>Неоморфизм везде</h4><p>Кнопки, выдавленные из фона светлой и тёмной тенью. <b>Почему ушло как основа:</b> очень низкий контраст, плохо видно, что нажато, а что нет. Как акцент для отдельных предметов (тумблер, клавиша) работает и сейчас.</p></div></div>
+    <div class="er"><span class="y">2021–2024</span><div><h4>Гласморфизм, градиентные пятна, 3D-эмодзи</h4><p>Матовое стекло на всём, цветные размытые пятна на фоне, объёмные эмодзи. <b>Почему устало:</b> это и есть основа сегодняшнего ИИ-слопа, потому что шаблонов с этим больше всего.</p></div></div>
+  </div>
+  <div class="quiz"><h4>Мини-тест</h4>
+    <div class="q" data-a="1"><p>Почему неоморфизм не стал основой интерфейсов?</p><div class="opts"><button>Он слишком яркий</button><button>Низкий контраст: плохо видно кнопки и их состояния</button><button>Его запретил Apple</button></div><p class="why">Всё одного цвета с фоном, различие только в тенях. Для доступности и ясности это слишком слабо. Поэтому его берут точечно.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="trendy" data-t="Тренды 2025–2026">
+  <h2>Тренды 2025–2026</h2>
+  <p>Тренд не значит «хорошо». Это как с модной одеждой: берёшь не всё подряд, а то, что идёт тебе. Профессионал берёт из тренда <b>идею</b>, а не внешний вид. Ниже то, что сейчас видно в больших приложениях, и что из этого может пригодиться AIKITAY (строка «Брать»).</p>
+  <div class="trend">
+    <div class="tr"><h4>Жидкое стекло</h4>В 2025 году Apple представила материал Liquid Glass: прозрачные панели и кнопки, которые преломляют контент под собой.<span class="take">стекло как редкий акцент на панелях поверх контента, не на всём.</span></div>
+    <div class="tr"><h4>Выразительный Material</h4>Google обновил Material 3 версией Expressive: смелые формы, которые меняются при нажатии, крупные цветные блоки, пружинистое движение.<span class="take">форма и движение как часть характера, а не украшение.</span></div>
+    <div class="tr"><h4>Тактильность и объём</h4>После лет плоского вернулся мягкий объём: Airbnb в 2025 сделал иконки объёмными. Кнопки снова хочется нажать.<span class="take">твой «фарфоровый инструмент» как раз в этом течении. Главное условие: честный свет.</span></div>
+    <div class="tr"><h4>Бенто-сетки</h4>Плитки разного размера для сводок, кабинетов и презентаций продуктов.<span class="take">главная кабинета ученика: урок дня крупно, остальное плитками.</span></div>
+    <div class="tr"><h4>Крупная выразительная типографика</h4>Огромные заголовки, шрифты, у которых плавно меняется толщина, и текст, который двигается.<span class="take">иероглиф как типографический герой экрана.</span></div>
+    <div class="tr"><h4>Зерно и фактура</h4>Лёгкий шум и бумажная фактура против «стерильной» гладкости ИИ-картинок.<span class="take">едва заметная фактура фарфора на фоне, не больше.</span></div>
+    <div class="tr"><h4>Пространственный и 3D-интерфейс</h4>Слои в глубине, интерактивные 3D-объекты, которые можно повернуть.<span class="take">куб с иероглифом, который можно покрутить, но с обычным плоским интерфейсом вокруг.</span></div>
+    <div class="tr"><h4>ИИ внутри интерфейса</h4>Помощник-нейросеть живёт прямо внутри приложения и отвечает карточками.<span class="take">подсказчик в задании, который объясняет ошибку ученика.</span></div>
+  </div>
+  <div class="key">Если тренд нельзя объяснить словами «он помогает ученику понять или сделать…», значит, это просто мода.</div>
+<figure class="real" data-real="trendy"><h4>Как это в жизни: тренды 2025–2026</h4><div class="real-shots"><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/linear-d.webp" alt="Linear, компьютер" loading="lazy"><i style="left:60%;top:20%" data-n="1">1</i></div></div><span>Linear, компьютер · <a href="https://linear.app" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/lusion-d.webp" alt="Lusion, студия 3D-сайтов" loading="lazy"><i style="left:50%;top:50%" data-n="2">2</i></div></div><span>Lusion, студия 3D-сайтов · <a href="https://lusion.co" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/airbnb-d.webp" alt="Airbnb, компьютер" loading="lazy"><i style="left:55%;top:9%" data-n="3">3</i></div></div><span>Airbnb, компьютер · <a href="https://www.airbnb.com" target="_blank" rel="noopener">открыть ↗</a></span></div><div class="shot d"><div class="sh-in"><div class="sh-c"><img src="../img/ref/stripe-d.webp" alt="Stripe, компьютер" loading="lazy"><i style="left:88%;top:20%" data-n="4">4</i></div></div><span>Stripe, компьютер · <a href="https://stripe.com" target="_blank" rel="noopener">открыть ↗</a></span></div></div><ol><li data-n="1"><b>Тёмные премиальные сайты</b> с крупной строгой типографикой и интерфейсом продукта вместо иллюстраций.</li><li data-n="2"><b>3D и интерактив</b>: объекты, которые реагируют на мышку.</li><li data-n="3"><b>Объёмные иконки</b> вместо плоских.</li><li data-n="4"><b>Живой градиент</b> как одна фирменная деталь, а не фон всего сайта.</li></ol><p class="src">Скриншоты настоящих сайтов, ноябрь 2026. Наведи на пункт или нажми его, и номер на картинке подсветится.</p></figure>
+</section>
+
+<section class="ch" id="kritika" data-t="Как критиковать">
+  <h2>Как критиковать (и себя тоже)</h2>
+  <p>Критика «некрасиво» ничего не даёт: непонятно, что менять. Полезная критика устроена как совет механика: <b>что вижу → почему это проблема → что сделать</b>. «Стучит колесо → разболтался подшипник → заменить». Так обсуждают макеты в командах, и так же я разбираю твои работы.</p>
+  <div class="fb"><div class="no"><b>Бесполезно</b>«Как-то дёшево выглядит».</div><div class="yes"><b>Полезно</b>«Радиусы у карточек 8, 12 и 20 (вижу) → из-за разнобоя экран выглядит собранным из кусков (почему) → давай все карточки 16, кнопки 12 (что сделать)».</div></div>
+  <div class="fb"><div class="no"><b>Бесполезно</b>«Не нравится цвет».</div><div class="yes"><b>Полезно</b>«Акцент фиолетовый и на кнопке, и на заголовках → непонятно, что нажимается → оставить акцент только на действиях».</div></div>
+  <h3>Шаг за шагом: как дать замечание</h3>
+<ol><li>Назови, <b>что видишь</b>, без оценки: «Кнопка "Сдать" серая и стоит сбоку».</li>
+<li>Скажи, <b>почему это проблема</b>, через человека: «Ученик не поймёт, что это главное действие».</li>
+<li>Предложи, <b>что попробовать</b>: «Сделать её залитой акцентом и поставить внизу на всю ширину».</li>
+<li>Начни или закончи тем, <b>что получилось</b>: так человек слышит и остальное.</li></ol>
+<div class="quiz"><h4>Мини-тест</h4>
+    <div class="q" data-a="2"><p>Какое замечание построено по формуле?</p><div class="opts"><button>«Переделай, не то»</button><button>«Сделай как у Apple»</button><button>«Подпись под фото далеко от фото → кажется, что она относится к следующему блоку → придвинуть на 8»</button></div><p class="why">В нём есть наблюдение, причина и конкретное действие. Его можно выполнить и проверить.</p></div>
+  </div>
+  <div class="task look">Возьми один референс, который тебе нравится, и один, который нет. Для каждого напиши два замечания по формуле «вижу → почему → что сделать».</div>
+</section>
+
+
+
+<section class="ch" id="zadacha" data-t="Как ставить задачу Claude">
+  <h2>Как ставить мне задачу и править пробы с первого раза</h2>
+<div class="blk teo"><div class="bh"><span>Теория: формула задачи</span><em>4 минуты</em></div><div class="bb"><p>Чтобы я сделал экран близко с первого раза, в задаче нужны пять частей. Если какой-то нет, я заполню её «по умолчанию», а умолчание и есть слоп.</p>
+<div class="fml"><span>Что за экран и для кого</span><span>Главное действие</span><span>Компоненты</span><span>Стиль + референсы со слоями</span><span>Чего нельзя</span></div>
+<div class="cmpbad"><div class="no"><b>Размыто</b>«Сделай красивый экран домашки, как на Dribbble, только не пластмассовый».</div><div class="yes"><b>Точно</b>«Экран домашки "Учёба" для подростка 14 лет, на компьютере. Главное действие: открыть задание на сегодня. Сверху шапка с именем и прогрессом недели, ниже крупная карточка задания на сегодня с кнопкой "Начать", ниже список прошлых заданий. Стиль: из Linear тёмную сдержанность, но на светлом бежевом фоне; из Duolingo только крупные кнопки. Нельзя: градиенты, эмодзи, больше одного акцентного цвета.»</div></div></div></div>
+<div class="blk teo"><div class="bh"><span>Теория: формула правки</span></div><div class="bb"><p>Правка тоже строится по формуле. Пять частей, и каждая часть короткая:</p>
+<div class="fml"><span>Где</span><i>какой компонент</i><span>Что сейчас</span><span>Что нужно</span><span>Насколько</span><i>цифры или «в 2 раза»</i><span>Почему</span><i>по желанию</i></div>
+<p>Пример: «<b>Карточка задания</b>: <b>сейчас</b> тень тёмная и со всех сторон, <b>нужно</b> мягкая и только снизу, <b>насколько</b>: почти незаметная, <b>потому что</b> карточка выглядит грязной».</p>
+<p>Одна правка, одна мысль. Пять правок списком с номерами лучше, чем один абзац «всё не так».</p></div></div>
+<div class="blk slova"><div class="bh"><span>Словарь: размыто → точно</span></div><div class="bb"><table class="vt"><thead><tr><th>Размыто</th><th>Точно</th></tr></thead><tbody><tr><td>«Сделай покрасивее»</td><td>Назови слой: «увеличь заголовок до 40 px, убери тень у карточек, оставь акцент только на кнопке».</td></tr><tr><td>«Как-то пусто»</td><td>«Карточки крупнее, отступ между блоками уменьши с 48 до 32 px, добавь иероглиф как главную картинку».</td></tr><tr><td>«Тесно, душно»</td><td>«Отступы внутри карточки 24 px, между карточками 16, между разделами 48».</td></tr><tr><td>«Слишком ярко»</td><td>«Акцентный цвет только на главной кнопке и прогрессе, всё остальное в серых и бежевом».</td></tr><tr><td>«Пластмассовое, дёшево»</td><td>«Убери градиенты и свечение, одна мягкая тень в два слоя, один радиус 16, добавь лёгкую фактуру бумаги на фон».</td></tr><tr><td>«Не читается»</td><td>«Текст 17 px, межстрочный 1.5, цвет почти чёрный, выравнивание влево, строка не длиннее 70 знаков».</td></tr><tr><td>«Скучно»</td><td>«Заголовок в 2 раза крупнее, иероглиф 天 героем на полэкрана, одна смелая деталь: цветная плашка под номером урока».</td></tr><tr><td>«Слишком детское»</td><td>«Убери персонажей и пастель, радиусы 12 вместо 24, шрифт без округлых букв, цвета глубже».</td></tr><tr><td>«Всё одинаковое»</td><td>«Сделай иерархию: заголовок 32, подзаголовок 20, текст 16, подписи 13 серым».</td></tr><tr><td>«Не то настроение»</td><td>Пришли 1–2 референса с метками и напиши, ЧТО именно из них взять: «из Calm только цвет, из Linear только тёмную тему».</td></tr><tr><td>«Сделай как тут»</td><td>«Из этого экрана возьми только расположение: заголовок слева, справа картинка, кнопки под заголовком. Цвета наши».</td></tr><tr><td>«Кнопка не та»</td><td>«Главная кнопка залитая акцентом, на всю ширину, высота 56, радиус 14, текст 17 жирный».</td></tr></tbody></table></div></div>
+<div class="blk teo"><div class="bh"><span>Цифры, которыми удобно говорить</span></div><div class="bb"><div class="layers"><div><b>Размер шрифта</b>Текст 16–17, подписи 13, заголовки 24, 32, 40, 56.</div><div><b>Отступы</b>Шкала 4, 8, 12, 16, 24, 32, 48, 64. «Отступ 24» понятнее, чем «побольше».</div><div><b>Скругление</b>0 острые, 8 слегка, 16 мягко, 24 очень, 999 пилюля.</div><div><b>Кнопка</b>Высота 44–56. Главная залитая, вторая с рамкой, третья текстом.</div></div></div></div>
+<div class="blk prak"><div class="bh"><span>Практика</span><em>15 минут</em></div><div class="bb"><ol class="steps"><li>Возьми последнюю пробу, которая тебе не понравилась.</li><li>Напиши к ней 3–5 правок по формуле «где, что сейчас, что нужно, насколько».</li><li>Пришли мне. Я сначала скажу, какие правки понятны с первого раза, а какие ещё размыты, и только потом исправлю.</li></ol></div></div>
+</section>
+
+<section class="ch" id="kopilka" data-t="Копилка каждый день">
+  <h2>Копилка каждый день</h2>
+<div class="blk teo"><div class="bh"><span>Теория</span><em>1 минута</em></div><div class="bb"><p>Насмотренность растёт от привычки, а не от одного вечера. Лучше 3 референса с подписью каждый день, чем 50 без подписей раз в месяц. Теперь ты знаешь названия компонентов и слоёв, так что подписывай сразу ими.</p></div></div>
+<div class="blk gde"><div class="bh"><span>Где смотреть</span></div><div class="bb"><ol class="steps"><li><a href="https://mobbin.com/" target="_blank" rel="noopener">Mobbin</a>: настоящие экраны приложений, по типам экранов.</li><li><a href="https://www.siteinspire.com/" target="_blank" rel="noopener">Siteinspire</a> и <a href="https://recent.design" target="_blank" rel="noopener">Recent</a>: хорошие сайты.</li><li>Dribbble и Behance: только чтобы взять один приём, и всегда проверка без цвета.</li><li>Приложения в твоём телефоне: банк, музыка, такси. Это живые продукты, самый честный источник.</li></ol></div></div>
+<div class="blk prak"><div class="bh"><span>Практика на каждый день</span><em>10 минут в день</em></div><div class="bb"><ol class="steps"><li>10 минут смотришь один источник.</li><li>Сохраняешь 1–3 экрана кнопкой «+ Референс», хотя бы один «не нравится».</li><li>Заметка по формуле: вижу, почему, беру себе.</li><li>Раз в неделю я читаю твою копилку и пишу, что у тебя повторяется: так проявляется твой вкус.</li></ol></div></div>
+</section>
+
+<section class="ch" id="ekzamen" data-t="Большой тест">
+  <h2>Большой тест: что лучше и почему</h2>
+  <p>Выбирай вариант, а потом обязательно читай объяснение, даже если угадала.</p>
+  <div class="quiz"><h4>Тест модуля</h4>
+    <div class="q" data-a="1"><p>1. Какая кнопка лучше?</p><div class="opts vis"><button><span class="v"><span class="kk b" style="width:auto;background:linear-gradient(90deg,#ff4fa3,#7b3cff);color:#fff;box-shadow:0 0 18px rgba(123,60,255,.7)">🚀 ПОЕХАЛИ</span></span><span class="l">А</span></button><button><span class="v"><span class="kk b" style="width:auto;background:#6b5f8a;color:#fff">Начать урок</span></span><span class="l">Б</span></button></div><p class="why">Б говорит, что произойдёт, и не кричит. А это свечение, градиент, эмодзи и капс: четыре приметы слопа сразу, а смысл действия неясен.</p></div>
+    <div class="q" data-a="0"><p>2. Где отступы сделаны правильно?</p><div class="opts vis"><button><span class="v"><span style="display:flex;flex-direction:column;gap:14px;text-align:left;font-size:12px"><span><b>Слова</b><br>12 карточек</span><span><b>Тоны</b><br>3 упражнения</span></span></span><span class="l">А</span></button><button><span class="v"><span style="display:flex;flex-direction:column;gap:3px;text-align:left;font-size:12px;line-height:2.2"><span><b>Слова</b><br>12 карточек</span><span><b>Тоны</b><br>3 упражнения</span></span></span><span class="l">Б</span></button></div><p class="why">В А внутри группы тесно, между группами просторно: видно две группы. В Б расстояние между строками больше, чем между группами, и всё слилось.</p></div>
+    <div class="q" data-a="1"><p>3. Слайд: заголовок по центру, под ним абзац из 6 строк тоже по центру. Что поправить?</p><div class="opts"><button>Сделать абзац жирным</button><button>Выровнять абзац по левому краю</button><button>Добавить градиент</button></div><p class="why">Короткий заголовок можно по центру, длинный текст нет: у каждой строки разное начало, и глаз устаёт.</p></div>
+    <div class="q" data-a="2"><p>4. Что из этого не признак слопа?</p><div class="opts"><button>Три карточки «эмодзи + слово»</button><button>«Раскройте свой потенциал»</button><button>Настоящее фото учителя на уроке</button></div><p class="why">Настоящее и конкретное противоположно слопу. Слоп всегда «вообще», хорошее всегда «про нас».</p></div>
+    <div class="q" data-a="0"><p>5. Ты видишь в рилсе «это немодно». Как проверить, плохо ли это на самом деле?</p><div class="opts"><button>Пройтись по шести вопросам: ясность, иерархия, единообразие, читаемость, материал, уместность</button><button>Спросить ещё одного блогера</button><button>Посмотреть, сколько лайков</button></div><p class="why">«Немодно» говорит о времени, а шесть вопросов о качестве. Старомодное, но ясное и аккуратное лучше модного и непонятного.</p></div>
+    <div class="q" data-a="1"><p>6. Стеклянная плашка с белым текстом лежит на яркой фотографии. Главный риск?</p><div class="opts"><button>Будет слишком дорого</button><button>Контраст текста меняется вместе с фото и может упасть ниже нормы</button><button>Стекло нельзя использовать вообще</button></div><p class="why">У стекла нет своего цвета, контраст зависит от того, что под ним. Поэтому под текст стеклу добавляют затемнение или делают его плотнее.</p></div>
+  </div>
+  <div class="proj">Шаг проекта. Открой свою карточку «Урок дня» из модуля «Глаз дизайнера» и проверь её по шести вопросам из первой главы этого модуля. Найди хотя бы одну вещь, которую можно сделать лучше, и переделай. Пришли «было / стало».</div>
+</section>
+
+<section class="ch" id="slovar" data-t="Словарик модуля"><h2>Словарик модуля</h2><p>Все слова этого модуля в одном месте. Пробегись глазами: если слово понятно и можешь объяснить его своими словами, нажми «Знаю». Галочка «показать только незнакомые» спрячет выученные, так удобно повторять. Итоговый тест по всем словам курса в <a href="../test/">конце курса</a>.</p><div class="slovar" data-mod="nasmotrennost"></div></section>
+
+<nav class="next"><a href="../start/"><small>← Назад</small>0. Старт</a><a href="../glaz/"><small>Дальше →</small>А1. Глаз дизайнера</a></nav>
+</main></div>
+<footer class="foot">Курс молодого дизайнера · модуль «Насмотренность». Названия компаний упомянуты как учебные примеры. Прогресс хранится только в этом браузере.</footer>
+<script src="../obshchee/slovar-data.js"></script><script src="../obshchee/slovar.js"></script><script src="../obshchee/podskazki.js"></script>
+<script src="../obshchee/kurs.js"></script>
+<script>(function(){const b=document.getElementById('gray-b'),w=document.getElementById('gray-w');if(b)b.onclick=()=>{const o=w.classList.toggle('off');b.textContent=o?'Вернуть цвет':'Убрать цвет';};})();</script>
+</body>
+</html>
