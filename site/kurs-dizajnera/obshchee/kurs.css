@@ -301,3 +301,6 @@ section.ch > p, section.ch > h3, section.ch > ul:not(.cards), .mhead p{max-width
 .errs b{display:block;font-size:15px;margin-bottom:3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
+/* картинки к словам «С нуля» (28.11) */
+.nul .pic{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px}
+.nul .pic svg{display:block;width:100%;height:110px}
