@@ -7,7 +7,10 @@ os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (gruppa-deti-sait build)"}
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
-items = json.loads(get(API + "list")).get("items", [])
+try:
+    items = json.loads(get(API + "list")).get("items", [])
+except Exception as e:
+    print("хранилище Cloudflare недоступно:", e); items = []
 got = {}
 for it in items:
     i = it["id"]
