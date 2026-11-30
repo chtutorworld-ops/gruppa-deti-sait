@@ -40,6 +40,9 @@ function ldBar(){const n=Object.keys(ldGet()).length;let el=document.getElementB
  if(!el){el=document.createElement('div');el.id='ldbar';el.style.cssText='position:sticky;top:0;z-index:9;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:#FFF4D6;color:#5A4300;font:700 15px Manrope,system-ui;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap';document.body.prepend(el);}
  el.innerHTML='<span>Сервер недоступен из вашей сети — записи сохраняются в этом браузере: '+n+'. В конце скачайте их одним файлом и пришлите в чат.</span><button id="ldd" style="font:800 15px Manrope,system-ui;padding:10px 16px;border:0;border-radius:12px;background:#5B6CFF;color:#fff">📦 Скачать файлом</button>';
  document.getElementById('ldd').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'zapis-voice',ts:Date.now(),items:ldGet()})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zapisi-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);};}
+/* Selectel: копия страницы в хранилище Selectel получает window.SEL (подписанные ссылки, tools/selectel_zapis.py). Без SEL — как раньше, через Cloudflare. */
+const SEL=window.SEL||null,SELD={};
+const _had=SEL&&SEL.had||[];
 const API=/workers\.dev$/.test(location.hostname)?'/api/voice/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/voice/';
 const GROUPS=[
  ['Урок 12: финали in и ing (24 слога) — для диктанта и «слушай разницу»; когда запишешь все, диктант урока 12 сам зазвучит твоим голосом',['bin:1','bing:1','bin:4','bing:4','pin:2','ping:2','min:2','ming:2','nin:2','ning:2','lin:2','ling:2','lin:4','ling:4','yin:1','ying:1','yin:2','ying:2','yin:3','ying:3','yin:4','ying:4','ting:1','ding:4'],'Пары читай одинаковым тоном, чтобы было слышно только разницу in / ing.'],
@@ -149,7 +152,7 @@ function render(){setTimeout(ldBar,0);const id=ITEMS[cur],b=id.slice(0,-1),t=+id
  <div class="list n">${GROUPS.map(([g,bs,ts])=>`<div class="grp">${g}</div>${bs[0][0]==='='?`<div class="sy" style="flex-wrap:wrap">${bs.map(e=>{const k=ent(e)[0];return `<button class="pill ${DONE[k]?'done':''} ${k===id?'cur':''}" data-k="${k}" style="flex:0 0 auto;padding:8px 12px">${WD[k].py}</button>`;}).join('')}</div>`:(bs.some(e=>e.includes(':'))?[bs.join(' ')]:bs).map(row=>{const one=row.includes(':');const bb=one?'':row;return `<div class="sy"${one?' style="flex-wrap:wrap"':''}>${one?'':`<b>${bb}</b>`}${(one?row.split(' ').map(e=>e.replace(':','')):(ts||[1,2,3,4]).map(tt=>row+tt)).map(k=>{const tt=+k.slice(-1),bk=k.slice(0,-1);return `<button class="pill ${DONE[k]?'done':''} ${k===id?'cur':''}" data-k="${k}">${mark(bk,tt)}</button>`}).join('')}</div>`}).join('')}`).join('')}</div></div>`;
  document.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{cur=ITEMS.indexOf(x.dataset.k);blob=null;render();});
  $('#pv').onclick=()=>{cur=(cur+ITEMS.length-1)%ITEMS.length;blob=null;render();};$('#nx').onclick=()=>{cur=(cur+1)%ITEMS.length;blob=null;render();};
- if($('#old'))$('#old').onclick=async()=>{const lv=ldGet()[id];if(lv){new Audio('data:audio/wav;base64,'+lv).play();return;}const a=new Audio(API+'get?id='+id+'&t='+Date.now());a.play();};
+ if($('#old'))$('#old').onclick=async()=>{const lv=ldGet()[id];if(lv){new Audio('data:audio/wav;base64,'+lv).play();return;}const a=new Audio(SELD[id]&&SEL.get[id]?SEL.get[id]:API+'get?id='+id+'&t='+Date.now());a.play();};
  $('#pl').onclick=()=>{if(url)new Audio(url).play();};
  $('#mic').onclick=async()=>{const m=$('#mic');if(recOn){await finish();return;}
   try{await startRec(finish);m.classList.add('rec');m.textContent='■';$('#ml').textContent='Говорите…';}catch(e){$('#msg').className='msg no';$('#msg').textContent='Нет доступа к микрофону. Разрешите микрофон для этой страницы.';}};
@@ -158,14 +161,18 @@ function render(){setTimeout(ldBar,0);const id=ITEMS[cur],b=id.slice(0,-1),t=+id
   blob=r.wav;url&&URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('#cv').innerHTML=chart(curve(r.pcm,r.sr));$('#pl').disabled=false;$('#sv').disabled=false;$('#ml').textContent='Послушайте. Если нравится — «Сохранить». Нет — нажмите 🎤 ещё раз.';new Audio(url).play();}
  $('#sv').onclick=async()=>{const sb=$('#sv');sb.disabled=true;sb.textContent='Сохраняю…';
   try{const body=await blob.arrayBuffer();let ok=false;
-   if(!OFF){for(let k=0;k<2&&!ok;k++){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);const r=await fetch(API+'put?id='+id+'&type=audio%2Fwav',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:ac.signal});clearTimeout(to);const j=await r.json();if(r.ok)ok=true;else if(r.status<500)throw new Error(j.error||('код '+r.status));}catch(e){if(e.message&&/^(bad|size|код)/.test(e.message))throw e;}}
+   if(SEL&&SEL.put[id]){for(let k=0;k<3&&!ok;k++){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);const r=await fetch(SEL.put[id],{method:'PUT',body,signal:ac.signal});clearTimeout(to);if(r.ok){ok=true;SELD[id]=1;}}catch(e){}}}
+   if(!ok&&!SEL&&!OFF){for(let k=0;k<2&&!ok;k++){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);const r=await fetch(API+'put?id='+id+'&type=audio%2Fwav',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:ac.signal});clearTimeout(to);const j=await r.json();if(r.ok)ok=true;else if(r.status<500)throw new Error(j.error||('код '+r.status));}catch(e){if(e.message&&/^(bad|size|код)/.test(e.message))throw e;}}
     if(!ok){OFF=true;try{sessionStorage.setItem('zapis-off','1')}catch(e){}}}
    if(!ok){const L=ldGet();L[id]=await b64(blob);try{localStorage.setItem('zapis-ld',JSON.stringify(L));}catch(e){throw new Error('память браузера заполнена — скачайте файл и пришлите в чат');}}
    DONE[id]=1;blob=null;let n=cur;for(let k=1;k<=ITEMS.length;k++){const c=(cur+k)%ITEMS.length;if(!DONE[ITEMS[c]]){n=c;break;}}cur=n;render();
    if(Object.keys(DONE).length===ITEMS.length){$('#msg').className='msg ok';$('#msg').textContent='🎉 Всё записано! Напишите мне в чат «записала» — я подключу ваш голос к заданиям.';}}
   catch(e){sb.disabled=false;sb.textContent='✓ Сохранить и дальше';$('#msg').className='msg no';$('#msg').textContent='Не сохранилось ('+e.message+'). Запись не потерялась — нажмите «Сохранить» ещё раз.';}};}
 async function boot(){
- try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(API+'list',{signal:ac.signal});const j=await r.json();(j.items||[]).forEach(x=>DONE[x.id]=1);}catch(e){}
+ const selList=SEL?fetch(SEL.list,{cache:'no-store'}).then(r=>r.text()).then(t=>{new DOMParser().parseFromString(t,'application/xml').querySelectorAll('Contents>Key').forEach(n=>{const m=n.textContent.match(/^zapisi\/(.+)\.wav$/);if(m){SELD[m[1]]=1;DONE[m[1]]=1;}});}).catch(()=>{}):Promise.resolve();
+ await selList;
+ _had.forEach(k=>DONE[k]=1);
+ if(!SEL) try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(API+'list',{signal:ac.signal});const j=await r.json();(j.items||[]).forEach(x=>DONE[x.id]=1);}catch(e){}
  Object.keys(ldGet()).forEach(k=>DONE[k]=1);
  const f=ITEMS.findIndex(i=>!DONE[i]);cur=f<0?0:f;render();}
 boot();

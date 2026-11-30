@@ -16,6 +16,13 @@ for it in items:
         open(os.path.join(OUT, i + ".wav"), "wb").write(data); got[i] = 1
     except Exception as e:
         print("не скачалось", i, e)
+# записи из Selectel (tools/selectel_zapis.py pull) — новее, поэтому поверх
+SELD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice-selectel")
+if os.path.isdir(SELD):
+    import shutil
+    for f in sorted(os.listdir(SELD)):
+        if f.endswith(".wav"):
+            shutil.copyfile(os.path.join(SELD, f), os.path.join(OUT, f)); got[f[:-4]] = 1
 json.dump(got, open(os.path.join(OUT, "index.json"), "w"))
 print("Записей учителя:", len(got))
 
