@@ -42,6 +42,8 @@ def sign(op, **kw):
 def upload(had_path=None):
     ids = page_items()
     had = list(json.load(open(had_path))) if had_path else []
+    if had:  # для постоянной страницы (вход по ключу)
+        s3.put_object(Bucket=BUCKET, Key="zapis/had.json", Body=json.dumps({i: 1 for i in had}).encode(), ContentType="application/json")
     cfg = {"list": sign("list_objects_v2", Prefix="zapisi/", MaxKeys=1000),
            "put": {i: sign("put_object", Key=f"zapisi/{i}.wav") for i in ids},
            "get": {i: sign("get_object", Key=f"zapisi/{i}.wav") for i in ids},

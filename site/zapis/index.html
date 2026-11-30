@@ -41,8 +41,36 @@ function ldBar(){const n=Object.keys(ldGet()).length;let el=document.getElementB
  el.innerHTML='<span>Сервер недоступен из вашей сети — записи сохраняются в этом браузере: '+n+'. В конце скачайте их одним файлом и пришлите в чат.</span><button id="ldd" style="font:800 15px Manrope,system-ui;padding:10px 16px;border:0;border-radius:12px;background:#5B6CFF;color:#fff">📦 Скачать файлом</button>';
  document.getElementById('ldd').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'zapis-voice',ts:Date.now(),items:ldGet()})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zapisi-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);};}
 /* Selectel: копия страницы в хранилище Selectel получает window.SEL (подписанные ссылки, tools/selectel_zapis.py). Без SEL — как раньше, через Cloudflare. */
-const SEL=window.SEL||null,SELD={};
-const _had=SEL&&SEL.had||[];
+const SEL0=window.SEL||null,SELD={};
+const _had=SEL0&&SEL0.had||[];
+/* Постоянный режим Selectel: страница открыта из хранилища Selectel (или с ?sel) — запросы подписываются ключом Дарьи,
+   ключ хранится только в этом браузере (как в кабинете HSK). Ключ можно передать и в ссылке: #k=AccessKey:SecretKey */
+const SB={ep:'https://gruppa-deti-zapis.s3.ru-7.storage.selcloud.ru',region:'ru-7'};
+const KEYMODE=!SEL0&&(/sel(storage|cloud)\.ru$/.test(location.hostname)||/[?&]sel\b/.test(location.search));
+let SKEY='';try{const m=location.hash.match(/k=([A-Za-z0-9]+:[A-Za-z0-9+\/=]+)/);if(m){localStorage.setItem('zapis-sel-key',m[1]);history.replaceState(null,'',location.pathname+location.search);}SKEY=localStorage.getItem('zapis-sel-key')||'';}catch(e){}
+const SEL=SEL0||KEYMODE;
+const _te=new TextEncoder(),_hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const _sha=async d=>_hex(await crypto.subtle.digest('SHA-256',typeof d==='string'?_te.encode(d):d));
+async function _hmac(k,s){const key=await crypto.subtle.importKey('raw',typeof k==='string'?_te.encode(k):k,{name:'HMAC',hash:'SHA-256'},false,['sign']);return crypto.subtle.sign('HMAC',key,_te.encode(s));}
+const _e=s=>encodeURIComponent(s).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+async function selReq(method,key,q,body){const [ak,sk]=SKEY.split(':');const amz=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),day=amz.slice(0,8);
+ const host=SB.ep.replace('https://',''),uri='/'+(key?key.split('/').map(_e).join('/'):''),ph=await _sha(body||'');
+ const qs=Object.keys(q||{}).sort().map(k=>_e(k)+'='+_e(q[k])).join('&');
+ const canon=[method,uri,qs,'host:'+host,'x-amz-content-sha256:'+ph,'x-amz-date:'+amz,'','host;x-amz-content-sha256;x-amz-date',ph].join('\n');
+ const scope=day+'/'+SB.region+'/s3/aws4_request',sts=['AWS4-HMAC-SHA256',amz,scope,await _sha(canon)].join('\n');
+ let k=await _hmac('AWS4'+sk,day);k=await _hmac(k,SB.region);k=await _hmac(k,'s3');k=await _hmac(k,'aws4_request');
+ return fetch(SB.ep+uri+(qs?'?'+qs:''),{method,body:body||undefined,cache:'no-store',headers:{'x-amz-date':amz,'x-amz-content-sha256':ph,
+  'Authorization':'AWS4-HMAC-SHA256 Credential='+ak+'/'+scope+', SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature='+_hex(await _hmac(k,sts))}});}
+async function selList(){const keys=[];if(SEL0){const t=await (await fetch(SEL0.list,{cache:'no-store'})).text();new DOMParser().parseFromString(t,'application/xml').querySelectorAll('Contents>Key').forEach(n=>keys.push(n.textContent));return keys;}
+ let tok='';do{const q={'list-type':'2',prefix:'zapisi/'};if(tok)q['continuation-token']=tok;const r=await selReq('GET','',q);if(r.status===403||r.status===401){const e=new Error('key');e.key=1;throw e;}if(!r.ok)throw new Error('код '+r.status);
+  const x=new DOMParser().parseFromString(await r.text(),'application/xml');x.querySelectorAll('Contents>Key').forEach(n=>keys.push(n.textContent));tok=(x.querySelector('NextContinuationToken')||{}).textContent||'';}while(tok);return keys;}
+async function selPut(id,body){if(SEL0){if(!SEL0.put[id])return false;const r=await fetch(SEL0.put[id],{method:'PUT',body});return r.ok;}const r=await selReq('PUT','zapisi/'+id+'.wav',null,body);return r.ok;}
+async function selPlay(id){if(SEL0){new Audio(SEL0.get[id]).play();return;}const r=await selReq('GET','zapisi/'+id+'.wav');new Audio(URL.createObjectURL(await r.blob())).play();}
+function keyScreen(msg){$('#app').innerHTML=`<div class="key n"><h1 style="font-size:24px">录音 · Запись голоса</h1><p class="l">Один раз вставьте ключ Selectel (тот же, что вы сохранили для проекта). Он запомнится только в этом браузере.</p>
+ <input class="n" id="ka" placeholder="Access key" autocomplete="off" spellcheck="false"><input class="n" id="ks" placeholder="Secret key" autocomplete="off" spellcheck="false">
+ <button class="btn" id="kb" style="margin-top:16px;width:100%">Сохранить ключ</button><div class="msg no" id="km">${msg||''}</div></div>`;
+ $('#kb').onclick=async()=>{const a=$('#ka').value.trim(),b=$('#ks').value.trim();if(!a||!b){$('#km').textContent='Вставьте оба поля.';return;}
+  SKEY=a+':'+b;$('#kb').disabled=true;$('#km').textContent='';try{await selList();try{localStorage.setItem('zapis-sel-key',SKEY)}catch(e){}boot();}catch(e){SKEY='';$('#kb').disabled=false;$('#km').textContent=e.key?'Ключ не подходит — проверьте, что скопированы оба поля целиком.':'Нет связи с хранилищем, попробуйте ещё раз.';}};}
 const API=/workers\.dev$/.test(location.hostname)?'/api/voice/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/voice/';
 const GROUPS=[
  ['Урок 12: финали in и ing (24 слога) — для диктанта и «слушай разницу»; когда запишешь все, диктант урока 12 сам зазвучит твоим голосом',['bin:1','bing:1','bin:4','bing:4','pin:2','ping:2','min:2','ming:2','nin:2','ning:2','lin:2','ling:2','lin:4','ling:4','yin:1','ying:1','yin:2','ying:2','yin:3','ying:3','yin:4','ying:4','ting:1','ding:4'],'Пары читай одинаковым тоном, чтобы было слышно только разницу in / ing.'],
@@ -152,7 +180,7 @@ function render(){setTimeout(ldBar,0);const id=ITEMS[cur],b=id.slice(0,-1),t=+id
  <div class="list n">${GROUPS.map(([g,bs,ts])=>`<div class="grp">${g}</div>${bs[0][0]==='='?`<div class="sy" style="flex-wrap:wrap">${bs.map(e=>{const k=ent(e)[0];return `<button class="pill ${DONE[k]?'done':''} ${k===id?'cur':''}" data-k="${k}" style="flex:0 0 auto;padding:8px 12px">${WD[k].py}</button>`;}).join('')}</div>`:(bs.some(e=>e.includes(':'))?[bs.join(' ')]:bs).map(row=>{const one=row.includes(':');const bb=one?'':row;return `<div class="sy"${one?' style="flex-wrap:wrap"':''}>${one?'':`<b>${bb}</b>`}${(one?row.split(' ').map(e=>e.replace(':','')):(ts||[1,2,3,4]).map(tt=>row+tt)).map(k=>{const tt=+k.slice(-1),bk=k.slice(0,-1);return `<button class="pill ${DONE[k]?'done':''} ${k===id?'cur':''}" data-k="${k}">${mark(bk,tt)}</button>`}).join('')}</div>`}).join('')}`).join('')}</div></div>`;
  document.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{cur=ITEMS.indexOf(x.dataset.k);blob=null;render();});
  $('#pv').onclick=()=>{cur=(cur+ITEMS.length-1)%ITEMS.length;blob=null;render();};$('#nx').onclick=()=>{cur=(cur+1)%ITEMS.length;blob=null;render();};
- if($('#old'))$('#old').onclick=async()=>{const lv=ldGet()[id];if(lv){new Audio('data:audio/wav;base64,'+lv).play();return;}const a=new Audio(SELD[id]&&SEL.get[id]?SEL.get[id]:API+'get?id='+id+'&t='+Date.now());a.play();};
+ if($('#old'))$('#old').onclick=async()=>{const lv=ldGet()[id];if(lv){new Audio('data:audio/wav;base64,'+lv).play();return;}if(SELD[id]){selPlay(id).catch(()=>{});return;}const a=new Audio(API+'get?id='+id+'&t='+Date.now());a.play();};
  $('#pl').onclick=()=>{if(url)new Audio(url).play();};
  $('#mic').onclick=async()=>{const m=$('#mic');if(recOn){await finish();return;}
   try{await startRec(finish);m.classList.add('rec');m.textContent='■';$('#ml').textContent='Говорите…';}catch(e){$('#msg').className='msg no';$('#msg').textContent='Нет доступа к микрофону. Разрешите микрофон для этой страницы.';}};
@@ -161,7 +189,7 @@ function render(){setTimeout(ldBar,0);const id=ITEMS[cur],b=id.slice(0,-1),t=+id
   blob=r.wav;url&&URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('#cv').innerHTML=chart(curve(r.pcm,r.sr));$('#pl').disabled=false;$('#sv').disabled=false;$('#ml').textContent='Послушайте. Если нравится — «Сохранить». Нет — нажмите 🎤 ещё раз.';new Audio(url).play();}
  $('#sv').onclick=async()=>{const sb=$('#sv');sb.disabled=true;sb.textContent='Сохраняю…';
   try{const body=await blob.arrayBuffer();let ok=false;
-   if(SEL&&SEL.put[id]){for(let k=0;k<3&&!ok;k++){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);const r=await fetch(SEL.put[id],{method:'PUT',body,signal:ac.signal});clearTimeout(to);if(r.ok){ok=true;SELD[id]=1;}}catch(e){}}}
+   if(SEL){for(let k=0;k<3&&!ok;k++){try{if(await selPut(id,body)){ok=true;SELD[id]=1;}}catch(e){}}}
    if(!ok&&!SEL&&!OFF){for(let k=0;k<2&&!ok;k++){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);const r=await fetch(API+'put?id='+id+'&type=audio%2Fwav',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:ac.signal});clearTimeout(to);const j=await r.json();if(r.ok)ok=true;else if(r.status<500)throw new Error(j.error||('код '+r.status));}catch(e){if(e.message&&/^(bad|size|код)/.test(e.message))throw e;}}
     if(!ok){OFF=true;try{sessionStorage.setItem('zapis-off','1')}catch(e){}}}
    if(!ok){const L=ldGet();L[id]=await b64(blob);try{localStorage.setItem('zapis-ld',JSON.stringify(L));}catch(e){throw new Error('память браузера заполнена — скачайте файл и пришлите в чат');}}
@@ -169,9 +197,11 @@ function render(){setTimeout(ldBar,0);const id=ITEMS[cur],b=id.slice(0,-1),t=+id
    if(Object.keys(DONE).length===ITEMS.length){$('#msg').className='msg ok';$('#msg').textContent='🎉 Всё записано! Напишите мне в чат «записала» — я подключу ваш голос к заданиям.';}}
   catch(e){sb.disabled=false;sb.textContent='✓ Сохранить и дальше';$('#msg').className='msg no';$('#msg').textContent='Не сохранилось ('+e.message+'). Запись не потерялась — нажмите «Сохранить» ещё раз.';}};}
 async function boot(){
- const selList=SEL?fetch(SEL.list,{cache:'no-store'}).then(r=>r.text()).then(t=>{new DOMParser().parseFromString(t,'application/xml').querySelectorAll('Contents>Key').forEach(n=>{const m=n.textContent.match(/^zapisi\/(.+)\.wav$/);if(m){SELD[m[1]]=1;DONE[m[1]]=1;}});}).catch(()=>{}):Promise.resolve();
- await selList;
+ if(KEYMODE&&!SKEY){keyScreen();return;}
+ const selP=SEL?selList().then(ks=>ks.forEach(k=>{const m=k.match(/^zapisi\/(.+)\.wav$/);if(m){SELD[m[1]]=1;DONE[m[1]]=1;}})).catch(e=>{if(e.key&&KEYMODE)throw e;}):Promise.resolve();
+ try{await selP;}catch(e){SKEY='';try{localStorage.removeItem('zapis-sel-key')}catch(x){}keyScreen('Ключ больше не подходит — вставьте его ещё раз.');return;}
  _had.forEach(k=>DONE[k]=1);
+ if(KEYMODE)try{const r=await selReq('GET','zapis/had.json');if(r.ok)Object.keys(await r.json()).forEach(k=>DONE[k]=1);}catch(e){}
  if(!SEL) try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(API+'list',{signal:ac.signal});const j=await r.json();(j.items||[]).forEach(x=>DONE[x.id]=1);}catch(e){}
  Object.keys(ldGet()).forEach(k=>DONE[k]=1);
  const f=ITEMS.findIndex(i=>!DONE[i]);cur=f<0?0:f;render();}
