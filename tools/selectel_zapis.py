@@ -20,6 +20,7 @@ from botocore.config import Config
 
 EP, REG, BUCKET = "https://s3.ru-7.storage.selcloud.ru", "ru-7", "gruppa-deti-zapis"
 TTL = 7 * 24 * 3600
+PUBLIC = "https://841cfb7e-ad01-408c-a4b6-26b30dee9c90.selstorage.ru"  # публичный домен бакета
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAGE = os.path.join(ROOT, "site", "zapis", "index.html")
 s3 = boto3.client("s3", endpoint_url=EP, region_name=REG,
@@ -54,6 +55,10 @@ def upload(had_path=None):
     html = html.replace(mark, mark + "\n<script>window.SEL=" + json.dumps(cfg, separators=(",", ":")) + "</script>")
     s3.put_object(Bucket=BUCKET, Key="zapis/index.html", Body=html.encode("utf-8"),
                   ContentType="text/html; charset=utf-8", CacheControl="no-cache")
+    # постоянная страница (вход по ключу): публичный домен бакета
+    s3.upload_file(PAGE, BUCKET, "zapis/postoyannaya.html",
+                   ExtraArgs={"ContentType": "text/html; charset=utf-8", "CacheControl": "no-cache"})
+    print("Постоянная ссылка:", PUBLIC + "/zapis/postoyannaya.html")
     print(len(ids), "записей на странице")
     print(sign("get_object", Key="zapis/index.html"))
 
