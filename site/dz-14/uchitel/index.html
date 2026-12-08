@@ -179,27 +179,22 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const IC={ok:''};
 const FAMD=[['baba','爸爸','bàba','папа','他'],['mama','妈妈','māma','мама','她'],['gege','哥哥','gēge','старший брат','他'],['jiejie','姐姐','jiějie','старшая сестра','她'],['didi','弟弟','dìdi','младший брат','他'],['meimei','妹妹','mèimei','младшая сестра','她']];
 const FAMM=Object.fromEntries(FAMD.map(f=>[f[0],f]));
-const ACOL={ame:['Аметист','#5B3FA8','#8E6FE0','#fff'],sap:['Сапфир','#22408F','#4C78D8','#fff'],lav:['Лаванда','#B9A8EC','#E2D9FA','#2C2248'],
- plum:['Слива','#4E2352','#86478A','#fff'],rose:['Пыльная роза','#A35C78','#D6A0B6','#fff'],night:['Ночь','#22213A','#4A4766','#fff']};
+const ACOL={ame:['Аметист','#5B3FA8','#8E6FE0','#fff'],sap:['Сапфир','#22408F','#4C78D8','#fff'],sky:['Небо','#1F6FC4','#5AA9EE','#fff'],
+ green:['Изумруд','#17694F','#36A57F','#fff'],orange:['Апельсин','#C9541C','#F08F45','#fff'],red:['Гранат','#9E1F33','#D9475A','#fff'],
+ lav:['Лаванда','#B9A8EC','#E2D9FA','#2C2248'],plum:['Слива','#4E2352','#86478A','#fff'],rose:['Пыльная роза','#A35C78','#D6A0B6','#fff'],
+ graf:['Графит','#2B303B','#5B6472','#fff'],night:['Ночь','#22213A','#4A4766','#fff']};
 const PETS=[['mao','猫','māo','кошка',''],['gou','狗','gǒu','собака','']];
 PETS.forEach(p=>FAMM[p[0]]=p);
 const AFR={pol:'Полароид',gold:'Двойная',round:'Круг',tape:'Скотч',arch:'Арка',thin:'Тонкая'};
-const AFC={white:['Белая','#FFFFFF'],gold:['Золото','#C9A96A'],silver:['Серебро','#B8BCC8'],lav:['Лаванда','#B9A8EC'],rose:['Роза','#D6A0B6'],sap:['Сапфир','#4C78D8'],plum:['Слива','#86478A'],ink:['Чернила','#2A2748']};
-const sv=(b,w,h)=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w||400} ${h||500}' preserveAspectRatio='xMidYMid slice'>${b}</svg>`).replace(/'/g,'%27')}')`;
-const lgr=(id,a)=>`<linearGradient id='${id}' x1='0' y1='0' x2='0' y2='1'>${a.map((c,i)=>`<stop offset='${i/(a.length-1)}' stop-color='${c}'/>`).join('')}</linearGradient>`;
-const STARP=[[30,40,1.6],[90,90,1],[150,30,1.3],[210,70,2],[270,20,1],[340,60,1.5],[380,120,1],[60,160,1.2],[130,200,1.8],[190,150,1],[250,190,1.3],[320,170,1],[20,260,1],[110,300,1.4],[170,250,1],[230,320,1.7],[300,280,1.1],[370,240,1.5],[50,360,1.3],[140,400,1],[200,380,1.2],[280,420,1.6],[350,380,1],[80,460,1.4],[240,470,1],[360,470,1.3]];
-const lan=(x,y,s)=>`<g transform='translate(${x} ${y}) scale(${s})'><path d='M0 ${-y/s}V-26' stroke='#E2B84C' stroke-width='${1.4/s}'/><rect x='-9' y='-28' width='18' height='5' rx='2' fill='#E2B84C'/><ellipse rx='22' ry='19' fill='#D2456C'/><ellipse rx='22' ry='19' fill='url(#lg)'/><path d='M0-19v38M-11-16q-6 16 0 32M11-16q6 16 0 32' stroke='#8E1F43' stroke-width='1.4' fill='none' opacity='.7'/><rect x='-9' y='18' width='18' height='5' rx='2' fill='#E2B84C'/><path d='M-3 23v12M0 23v14M3 23v12' stroke='#E2B84C' stroke-width='1.2'/></g>`;
-const ABG={
- col:['Цвет альбома',null],
- akv:['Акварель',sv(`<defs><filter id='w' x='-30%' y='-30%' width='160%' height='160%'><feTurbulence type='fractalNoise' baseFrequency='.013' numOctaves='3' seed='7'/><feDisplacementMap in='SourceGraphic' scale='80'/><feGaussianBlur stdDeviation='5'/></filter></defs><rect width='400' height='500' fill='#FBF8F3'/><g filter='url(#w)' opacity='.85'><circle cx='60' cy='70' r='120' fill='#C9B8F2'/><circle cx='350' cy='160' r='105' fill='#A9CBF5'/><circle cx='280' cy='450' r='135' fill='#EBC0D3'/><circle cx='30' cy='420' r='95' fill='#B7A3EE'/><circle cx='200' cy='260' r='60' fill='#DCD3F7'/></g>`)],
- paper:['Бумага',sv(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .13 0'/></filter><rect width='400' height='500' fill='#F5EFE3'/><rect width='400' height='500' filter='url(#n)'/><rect x='14' y='14' width='372' height='472' fill='none' stroke='#C9A96A' stroke-width='1.5' opacity='.6'/>`)],
- mount:['Горы',sv(`<defs>${lgr('s',['#251C58','#6E53C4','#E9B9CF'])}</defs><rect width='400' height='500' fill='url(#s)'/><circle cx='300' cy='130' r='34' fill='#FCEBD0'/><circle cx='300' cy='130' r='60' fill='#FCEBD0' opacity='.15'/><path d='M0 320L70 240 120 285 190 200 260 275 320 225 400 295V500H0z' fill='#5A46A8' opacity='.7'/><path d='M0 375L60 315 130 365 210 295 280 355 350 315 400 345V500H0z' fill='#3E2F86' opacity='.92'/><path d='M0 440L90 392 170 432 250 380 330 425 400 400V500H0z' fill='#22194F'/><rect y='330' width='400' height='30' fill='#fff' opacity='.06'/>`)],
- lant:['Фонарики',sv(`<defs>${lgr('s',['#17133A','#3B2E7E','#5B45A6'])}<radialGradient id='lg' cx='.35' cy='.35' r='.7'><stop offset='0' stop-color='#FFD3A8' stop-opacity='.75'/><stop offset='1' stop-color='#D2456C' stop-opacity='0'/></radialGradient></defs><rect width='400' height='500' fill='url(#s)'/>${[[40,380,14],[120,300,22],[300,420,16],[350,260,10],[200,460,9]].map(([x,y,r])=>`<circle cx='${x}' cy='${y}' r='${r}' fill='#FFD3A8' opacity='.12'/>`).join('')}${lan(70,120,1.1)}${lan(200,80,.8)}${lan(330,150,1.25)}${lan(140,230,.6)}${lan(260,260,.7)}`)],
- stars:['Звёзды',sv(`<defs>${lgr('s',['#141133','#2F2672','#5A4BA8'])}</defs><rect width='400' height='500' fill='url(#s)'/>${STARP.map(([x,y,r])=>`<circle cx='${x}' cy='${y}' r='${r}' fill='#fff' opacity='${.5+r/4}'/>`).join('')}<path d='M330 80c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z' fill='#FCEBD0'/><path d='M70 330c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z' fill='#FCEBD0'/>`)],
- sakura:['Цветы сливы',sv(`<defs>${lgr('s',['#FBEFF4','#F1E9FB'])}</defs><rect width='400' height='500' fill='url(#s)'/><path d='M400 40C330 70 290 110 250 170S170 250 120 270M290 112c-20-30-30-45-60-55M210 220c10 30 5 50-10 70' stroke='#6B4A5A' stroke-width='6' fill='none' stroke-linecap='round'/>${[[330,62,1],[262,150,1.2],[230,60,.9],[190,232,1],[140,262,.85],[200,286,.8],[300,100,.7],[60,420,.9],[340,430,1.1]].map(([x,y,s])=>`<g transform='translate(${x} ${y}) scale(${s})'>${[0,72,144,216,288].map(a=>`<ellipse cy='-9' rx='7' ry='9' fill='#F4B6CB' stroke='#E08AAB' stroke-width='1' transform='rotate(${a})'/>`).join('')}<circle r='3.5' fill='#E8A23C'/></g>`).join('')}`)]};
-const ADARK={mount:1,lant:1,stars:1};
+const AFC={white:['Белая','#FFFFFF'],gold:['Золото','#C9A96A'],silver:['Серебро','#B8BCC8'],ink:['Чёрная','#22242E'],sap:['Синяя','#2F6FD6'],sky:['Голубая','#6CB6F2'],green:['Зелёная','#2E9C78'],orange:['Оранжевая','#F08A3C'],red:['Красная','#D63B4F'],lav:['Лаванда','#B9A8EC'],rose:['Роза','#D6A0B6'],plum:['Слива','#86478A']};
+// фото с Unsplash (лицензия Unsplash, бесплатно): img/u-*.webp, превью img/u-*-m.webp
+const AIMG=/\/uchitel/.test(location.pathname)?'../img/':'img/';
+const UPH={akv1:'Акварель',akv2:'Синяя акварель',bum:'Бумага',bum2:'Сиреневая бумага',kosm:'Космос',more:'Море',gory:'Горы',gory2:'Снежные горы',wall:'Великая стена',city:'Шанхай',lant:'Фонарики'};
+const uimg=(k,m)=>`url('${AIMG}u-${k}${m?'-m':''}.webp')`;
+const ABG={col:['Цвет альбома',null]};['akv1','akv2','bum','bum2','kosm','more','gory2','city'].forEach(k=>ABG[k]=[UPH[k],uimg(k)]);
+const ADARK={kosm:1,more:1,city:1,gory2:1};
 const bgCss=A=>{const b=ABG[A.bg]&&ABG[A.bg][1];if(b)return `background:${b} center/cover`;const c=ACOL[A.color]||ACOL.ame;return `background:linear-gradient(160deg,${c[1]},${c[2]})`;};
-const COVS=['mount','lant','sakura','stars','akv'];
+const COVS=['city','wall','gory','lant','kosm','more','gory2','akv2'];
 const AST={
  star:'<svg viewBox="0 0 48 48"><path d="M24 3l6 13 14 1.6-10.6 9.6 3 14L24 34l-12.4 7.2 3-14L4 17.6 18 16z" fill="#F2C14E" stroke="#B98A1E" stroke-width="2" stroke-linejoin="round"/></svg>',
  heart:'<svg viewBox="0 0 48 48"><path d="M24 42S5 30 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25z" fill="#E4608C" stroke="#A3214F" stroke-width="2"/></svg>',
@@ -219,8 +214,8 @@ const AST={
  bamboo:'<svg viewBox="0 0 48 48"><g stroke="#3F7F7A" stroke-width="1.6"><rect x="15" y="4" width="8" height="40" rx="3" fill="#7CC4BE"/><path d="M15 16h8M15 30h8"/><path d="M23 14q10-6 18-4-8 6-18 6M23 28q8-2 14 2-8 2-14 0" fill="#5CC2BE"/></g></svg>'};
 const ASTN={star:'звезда',heart:'сердце',cloud:'облако',lantern:'фонарик',flower:'цветок',moon:'луна',spark:'искра',note:'нота',bow:'бантик',crown:'корона',butterfly:'бабочка',fan:'веер',paw:'лапка',camera:'фотоаппарат',kite:'воздушный змей',bamboo:'бамбук'};
 const AMAX=6;
-const alS=()=>{S.alb=S.alb||{fam:[],pets:[],names:{},photo:{},color:'ame',frame:'pol',fc:'white',bg:'akv',cov:'mount',st:['star','flower'],step:1};const A=S.alb;
- A.pets=A.pets||[];A.fc=A.fc||'white';A.bg=A.bg||'col';A.cov=A.cov||'mount';return A;};
+const alS=()=>{S.alb=S.alb||{fam:[],pets:[],names:{},photo:{},color:'ame',frame:'pol',fc:'white',bg:'akv1',cov:'city',st:['star','flower'],step:1};const A=S.alb;
+ A.pets=A.pets||[];A.fc=A.fc||'white';A.bg=ABG[A.bg]?A.bg:'col';A.cov=(A.cov==='ph'||COVS.includes(A.cov))?A.cov:'city';return A;};
 const pyJ=a=>(a||[]).map((x,i)=>i&&/^[aoeāáǎàōóǒòēéěè]/.test(x)?"'"+x:x).join('');
 const nmCap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const alKeys=A=>(A.fam||[]).concat(A.pets||[]);
@@ -231,8 +226,8 @@ function alPhoto(A,k,i,src,two){const f=FAMM[k],ph=src(k);return `<div class="ap
 function alText(A,k){const f=FAMM[k],nm=A.names[k]||{};
  if(!f[4])return `<span class="zh"><b class="apet">${f[1]}</b> ${esc(nm.hz||'…')}</span><small class="py">${esc(`${f[2]} · ${nmCap(pyJ(nm.py))}`)}</small><small>${esc(nmCap(f[3]))}: ${esc(nm.ru||'')}</small>`;
  return `<span class="zh">${f[4]}是我${f[1]}。${f[4]}叫${esc(nm.hz||'…')}。</span><small class="py">${esc(`Tā shì wǒ ${f[2]}. Tā jiào ${nmCap(pyJ(nm.py))}.`)}</small><small>${esc(nmCap(f[3]))}: ${esc(nm.ru||'')}</small>`;}
-function alCover(A,src){const c=ACOL[A.color]||ACOL.ame,me=A.me||meName();const ph=A.cov==='ph'&&src('cov');const sc=ABG[A.cov]&&ABG[A.cov][1];
- return `<div class="acov" style="--a1:${c[1]};--a2:${c[2]};--af:${c[3]}"><div class="acim" style="${ph?'':`background:${sc||ABG.mount[1]} center/cover`}">${ph?`<img src="${ph}" alt="">`:''}${alStk(A,0)}</div>
+function alCover(A,src){const c=ACOL[A.color]||ACOL.ame,me=A.me||meName();const ph=A.cov==='ph'&&src('cov');const sc=COVS.includes(A.cov)?uimg(A.cov):uimg('city');
+ return `<div class="acov" style="--a1:${c[1]};--a2:${c[2]};--af:${c[3]}"><div class="acim" style="${ph?'':`background:${sc} center/cover`}">${ph?`<img src="${ph}" alt="">`:''}${alStk(A,0)}</div>
   <div class="acpl"><small>Мой альбом</small><b class="zh">我叫${esc(me.hz)}</b><span class="py">Wǒ jiào ${esc(nmCap(pyJ(me.py)))}</span><span>${esc(me.ru)}</span></div></div>`;}
 function albumHTML(A,src){const c=ACOL[A.color]||ACOL.ame;const fc=(AFC[A.fc]||AFC.white)[1];
  return `<div class="alb2${ADARK[A.bg]?' dark':''}" style="${bgCss(A)};--a1:${c[1]};--a2:${c[2]};--af:${c[3]};--fc:${fc}">${alCover(A,src)}
