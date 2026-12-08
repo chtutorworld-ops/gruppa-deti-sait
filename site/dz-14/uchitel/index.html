@@ -147,6 +147,7 @@ td.nm{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
   <div class="miss" id="miss"></div>
   <div class="tip">Порядок: 1 фонетика n / ng (ваши записи) · 2–3 повторение без новых слов · 4 новые слова 谁 哥 弟 姐 妹 по одному: разбор знака, пример, пропись · 5 котёл ключей · 6 комплект карточек · 7 альбом 小美 · 8 собери предложение · 9 свой семейный альбом (родные, имена по-китайски, фото, оформление) · 10 запись рассказа по альбому. По желанию: 11 мемори, 12 лесенка 8 фаз, 13 маджонг ключей.</div>
   <h2 style="margin-top:22px">📒 Семейные альбомы детей — для показа на уроке</h2>
+  <div class="albbar" style="margin:6px 0 12px;flex-wrap:wrap;gap:10px;align-items:center"><label class="btn" style="cursor:pointer">📂 Открыть альбом из файла<input type="file" id="fin" accept=".json,application/json" multiple style="display:none"></label><span class="st" id="fst">Если у ребёнка не отправилось, он сохраняет альбом файлом и пересылает вам. Откройте файл здесь.</span></div>
   <div class="alball" id="albs"><div class="st">Нажмите «↻ Обновить» — здесь появятся альбомы тех, кто сделал задание 9.</div></div>
   <h2 style="margin-top:22px">🗂 Каждый ребёнок отдельно: нажмите на имя (здесь или в таблице)</h2>
   <div class="dos" id="dos"></div>
@@ -260,7 +261,20 @@ const doneN=P=>MAIN.filter((_,i)=>P['t'+(i+1)]).length;
 const leftL=P=>MAIN.map((x,i)=>P['t'+(i+1)]?0:i+1).filter(Boolean);
 const play=(sid,item)=>API+'play?hw='+HW+'&sid='+encodeURIComponent(sid)+'&item='+item;
 const albOf=s=>{const p=(s.parts||{}).t9;if(!p||!p.fam)return null;return Object.assign({},p);};
-const albSrc=(s,A)=>k=>(A.photos||[]).includes(k)?play(s.sid,'ph_'+k):'';
+const albSrc=(s,A)=>k=>s.ph?(s.ph[k]||''):(A.photos||[]).includes(k)?play(s.sid,'ph_'+k):'';
+let FSUBS=[];try{FSUBS=JSON.parse(localStorage.getItem('dz14-files')||'[]')}catch(e){}
+const ALLS=()=>SUBS.filter(albOf).concat(FSUBS);
+function drawAlbs(){const wa=ALLS();
+ document.getElementById('albs').innerHTML=wa.length?wa.map(s=>{const A=albOf(s);const a=s.ph?{}:(AUD[s.sid]||{});return `<div><div class="an">${esc(s.name)}${s.ph?' <small class="st">(из файла)</small>':''}</div><div class="albbar"><button class="btn" data-sh="${esc(s.sid)}">⛶ Показать на уроке</button>${s.ph?`<button class="btn g" data-rm="${esc(s.sid)}">Убрать</button>`:''}</div>${a.mono?`<audio controls preload="none" src="${play(s.sid,'mono')}" style="width:100%;margin-bottom:8px"></audio>`:''}<div class="albw">${albumHTML(A,albSrc(s,A))}</div></div>`;}).join(''):'<div class="st">Пока никто не прислал альбом.</div>';
+ document.querySelectorAll('#albs [data-sh]').forEach(b=>b.onclick=()=>showAlb(b.dataset.sh));
+ document.querySelectorAll('#albs [data-rm]').forEach(b=>b.onclick=()=>{FSUBS=FSUBS.filter(x=>x.sid!==b.dataset.rm);keepF();drawAlbs();});}
+const keepF=()=>{try{localStorage.setItem('dz14-files',JSON.stringify(FSUBS));return true;}catch(e){return false;}};
+document.getElementById('fin').onchange=async e=>{const fst=document.getElementById('fst');let n=0,bad=0;
+ for(const f of e.target.files){try{const d=JSON.parse(await f.text());if(d.kind!=='dz14-album'||!d.alb)throw 0;const sid='file-'+(d.sid||f.name);
+  FSUBS=FSUBS.filter(x=>x.sid!==sid);FSUBS.push({sid,name:d.name||'?',parts:{t9:d.alb},ph:d.ph||{},t:d.t});n++;}catch(err){bad++;}}
+ e.target.value='';const kept=keepF();drawAlbs();
+ fst.textContent=(n?`Открыто альбомов: ${n}.`:'')+(bad?` Не подошло файлов: ${bad} (нужен файл album-имя.json из ДЗ 14).`:'')+(n&&!kept?' Браузер не смог запомнить их — после перезагрузки откройте файлы снова.':'');};
+if(FSUBS.length)setTimeout(drawAlbs,0);
 function how(n,p){if(n===3)return `4 раунда, неверных ракет ${p.errs||0}, улетело ${p.missed||0}`;
  if(n===4)return `5 знаков разобраны и прописаны, ошибок в чертах ${p.errs||0}`;
  if(n===5)return `все знаки найдены, промахов ${p.misses||0}`;
@@ -290,10 +304,10 @@ function details(s){const P=s.parts||{},det=[],a=AUD[s.sid]||{};
  const p7=P.t7;if(p7)det.push(`<h4>№ 7 ${T[6]}: с первого раза ${p7.score}/${p7.of}</h4><div class="bl">${(p7.ans||[]).map(r=>`<div class="${ok(r[2])}">${r[2]?'✓':'✗'} ${esc(r[0])} → <span class="zh">${esc(r[1])}</span></div>`).join('')}</div>`);
  const p8=P.t8;if(p8)det.push(`<h4>№ 8 ${T[7]}: с первого раза ${p8.score}/${p8.of}</h4><div class="bl">${(p8.ans||[]).map(r=>`<div class="${ok(r[2])}">${r[2]?'✓':'✗'} «${esc(r[0])}» → <span class="zh">${esc(r[1])}</span></div>`).join('')}</div>`);
  const A=albOf(s);if(A)det.push(`<h4>№ 9 ${T[8]}</h4><div class="albw">${albumHTML(A,albSrc(s,A))}</div>`);
- const p10=P.t10;if(p10)det.push(`<h4>№ 10 ${T[9]}</h4>${p10.noMic?'Записать не получилось — расскажет на уроке.':''}${a.mono?`<audio controls preload="none" src="${play(s.sid,'mono')}"></audio>`:(p10.noMic?'':'<div class="st">запись ещё не дошла — нажмите «Обновить» позже</div>')}<div class="kn">Текст: <span class="zh">${esc(p10.text||'')}</span></div>`);
+ const p10=P.t10;if(p10)det.push(`<h4>№ 10 ${T[9]}</h4>${p10.noMic?'Записать не получилось — расскажет на уроке.':''}${p10.file?'<div class="st">Запись сохранена файлом — ребёнок должен переслать её вам в мессенджер.</div>':''}${a.mono?`<audio controls preload="none" src="${play(s.sid,'mono')}"></audio>`:(p10.noMic?'':'<div class="st">запись ещё не дошла — нажмите «Обновить» позже</div>')}<div class="kn">Текст: <span class="zh">${esc(p10.text||'')}</span></div>`);
  const p12=P.t12;if(p12)det.push(`<h4>№ 12 ${T[11]}</h4>ответов ${p12.of}, верно ${p12.score}${(p12.miss||[]).length?' · ошибался(ась) на: <span class="zh">'+p12.miss.map(esc).join(' ')+'</span>':''}`);
  return det;}
-function showAlb(sid){const s=SUBS.find(x=>x.sid===sid);if(!s)return;const A=albOf(s);const all=SUBS.filter(albOf);const i=all.indexOf(s);
+function showAlb(sid){const all=ALLS();const s=all.find(x=>x.sid===sid);if(!s)return;const A=albOf(s);const i=all.indexOf(s);
  document.getElementById('shb').innerHTML=`<div class="shbk"><div class="shnm">${esc(s.name)}</div>${bookHTML(A,albSrc(s,A))}</div><div class="shn">${i>0?`<button class="btn g" data-sh="${esc(all[i-1].sid)}">← ${esc(all[i-1].name)}</button>`:''}${i<all.length-1?`<button class="btn g" data-sh="${esc(all[i+1].sid)}">${esc(all[i+1].name)} →</button>`:''}</div>`;
  bookMount(document.querySelector('#shb .bkw'));const sh=document.getElementById('show');sh.classList.add('on');sh.scrollTop=0;sh.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>showAlb(b.dataset.sh));
  const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});}
@@ -307,13 +321,11 @@ async function load(){const st=document.getElementById('st');
   document.getElementById('tb').innerHTML=`<tr><th class="nm">Ученик</th><th>Готово</th>${T.map((x,i)=>`<th>№ ${i+1}${i>=NT?' *':''}<br>${x}</th>`).join('')}</tr>`+
    (subs.length?subs.map(s=>{const P=s.parts||{},d=doneN(P),pc=Math.round(d*100/NT);return `<tr><td class="nm" data-open="${esc(s.sid)}" title="Открыть данные ребёнка">${esc(s.name)}</td><td><span class="pc">${pc}%</span><div class="pcb"><i style="width:${pc}%"></i></div></td>${T.map((_,i)=>cell(P['t'+(i+1)],i+1)).join('')}</tr>`;}).join(''):`<tr><td colspan="15" style="font-family:Manrope;color:var(--mu);font-weight:600;padding:20px">Пока никто не начал ДЗ. Как только ребёнок сделает задание, он появится здесь.</td></tr>`);
   const all=subs.filter(s=>doneN(s.parts||{})===NT).length;
-  document.getElementById('kpi').innerHTML=`<div><b>${subs.length}</b>начали ДЗ</div><div><b>${all}</b>сделали всё</div><div><b>${subs.length-all}</b>ещё не доделали</div><div><b>${subs.filter(albOf).length}</b>прислали альбом</div>`;
+  document.getElementById('kpi').innerHTML=`<div><b>${subs.length}</b>начали ДЗ</div><div><b>${all}</b>сделали всё</div><div><b>${subs.length-all}</b>ещё не доделали</div><div><b>${ALLS().length}</b>прислали альбом</div>`;
   const miss={};subs.forEach(s=>T.forEach((_,j)=>((((s.parts||{})['t'+(j+1)])||{}).miss||[]).forEach(x=>miss[x]=(miss[x]||0)+1)));
   const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,16);
   document.getElementById('miss').innerHTML=top.length?'<b style="color:var(--ink)">Чаще всего ошибались:</b> '+top.map(([x,c])=>`<span>${esc(x)} × ${c}</span>`).join(''):'';
-  const wa=subs.filter(albOf);
-  document.getElementById('albs').innerHTML=wa.length?wa.map(s=>{const A=albOf(s);const a=AUD[s.sid]||{};return `<div><div class="an">${esc(s.name)}</div><div class="albbar"><button class="btn" data-sh="${esc(s.sid)}">⛶ Показать на уроке</button></div>${a.mono?`<audio controls preload="none" src="${play(s.sid,'mono')}" style="width:100%;margin-bottom:8px"></audio>`:''}<div class="albw">${albumHTML(A,albSrc(s,A))}</div></div>`;}).join(''):'<div class="st">Пока никто не прислал альбом (задание 9).</div>';
-  document.querySelectorAll('#albs [data-sh]').forEach(b=>b.onclick=()=>showAlb(b.dataset.sh));
+  drawAlbs();
   document.getElementById('dos').innerHTML=subs.length?subs.map(s=>{const P=s.parts||{},out=[];const d=doneN(P),pc=Math.round(d*100/NT);
    out.push(`<div class="ccard"><div class="cbar"><b>${pc}%</b><div class="pcb"><i style="width:${pc}%"></i></div><span class="st">${d} из ${NT}</span></div>
     <div class="tl7">${T.map((x,i)=>{const p=P['t'+(i+1)];return `<div class="${p?'y':'x'}"><span class="nn">${i+1}</span><span>${esc(x)}${i>=NT?' <small style="display:inline">(по желанию)</small>':''}${p?`<small>${how(i+1,p)}</small>`:''}</span><span class="st7">${p?'✓ сделал(а)':'✗ не сделал(а)'}</span></div>`;}).join('')}</div></div>`);
