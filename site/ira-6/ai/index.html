@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разговор с ИИ · Ира</title>
+<style>body{margin:0;background:#F5F0E7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#191B2E}
+.w{max-width:560px;margin:0 auto;padding:26px 18px 50px}
+.c{background:linear-gradient(160deg,#FFFEFB,#F4EDE2);border-radius:22px;border:1px solid rgba(190,151,96,.45);box-shadow:12px 16px 32px rgba(120,96,58,.22);padding:22px 20px;margin-bottom:16px}
+h1{font-family:Georgia,serif;color:#33315F;font-size:28px;margin:0 0 6px}p{line-height:1.5;margin:6px 0}
+ol{padding-left:22px;line-height:1.6;margin:8px 0}
+a.b,button.b{display:block;width:100%;text-align:center;text-decoration:none;min-height:54px;line-height:54px;border-radius:999px;font-weight:800;font-size:18px;margin:10px 0;border:0;cursor:pointer}
+.g{background:#2E7F6C;color:#fff}.v{background:#4E4C8E;color:#fff}.l{background:#fff;color:#33315F;border:1.5px solid rgba(190,151,96,.8)!important}
+pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#fff;border-radius:14px;padding:12px;border:1px solid rgba(190,151,96,.4)}
+.sm{font-size:14px;color:#6C6982}</style></head><body>
+<div class="w"><div class="c"><h1 id="t"></h1><p id="d"></p>
+<ol><li>Нажми кнопку ниже — откроется чат с готовой ролью.</li><li>Включи <b>голосовой режим</b> (значок волны или микрофона справа внизу).</li><li>Говори по-китайски. Не знаешь, что сказать — попроси подсказку по-русски.</li></ol></div>
+<div class="c"><a class="b g" id="gpt" target="_blank" rel="noopener">Открыть в ChatGPT</a><a class="b v" id="cl" target="_blank" rel="noopener">Открыть в Claude</a>
+<button class="b l" id="cp">Скопировать задание</button><p class="sm">Если кнопка не открыла чат с заданием — нажми «Скопировать задание», открой любой ИИ-чат и вставь.</p></div>
+<div class="c"><p class="sm">Задание для ИИ:</p><pre id="pr"></pre></div></div>
+<script>
+const KNOW='这个, 那个, 个, 两, 一 … 十, 百, 零 (числа до 999), 要, 不要, 你要不要？, 多少钱？, 块, 元, 一共, 我, 你, 吗, 是, 不是, 谢谢, 贵, 便宜, 太贵了, 太便宜了, 贵不贵？';
+const BASE=`Ты помогаешь мне практиковать разговорный китайский. Я начинающая (уровень HSK 1). Я знаю ТОЛЬКО эти слова: ${KNOW}.
+Правила:
+1. Говори очень короткими фразами, по одной реплике, и жди моего ответа.
+2. Каждую свою реплику пиши в три строки: иероглифы; пиньинь с тонами; перевод на русский.
+3. Другие слова (названия товаров, 几 «сколько штук», 哪个 «какой») можно, но всегда с пиньинем и переводом.
+4. Цену за штуку говори так: 三块一个 (сначала цена, потом 一个).
+5. Если я ошиблась — сначала мягко покажи правильный вариант (иероглифы + пиньинь), попроси повторить, потом продолжай.
+6. Не переходи на русский, кроме переводов и подсказок, о которых я прошу.`;
+const R={1:['ИИ-продавец на рынке','Ты покупаешь фрукты и продукты. Продавец предлагает товар, ты отвечаешь, спрашиваешь цену, говоришь, сколько штук, и в конце спрашиваешь 一共多少钱？',
+`${BASE}
+Роль: ты продавец на рынке в Китае, я покупатель.
+Сценарий: предложи мне товар (например 你要苹果吗？). Когда я спрошу цену — назови цену за штуку и спроси 要几个？. Потом предложи следующий товар. Всего 3–4 товара. Когда я спрошу 一共多少钱？ — посчитай сумму. В конце похвали меня одной фразой по-русски и скажи, какие ошибки повторялись.
+Начни первой репликой.`],
+2:['Торгуйся!','Продавец иногда называет слишком высокие цены. Реагируй: 太贵了！ / 不贵 / 便宜, сравнивай 这个 и 那个 и проси подешевле.',
+`${BASE}
+Роль: ты хитрый продавец на рынке в Китае, я покупатель.
+Сценарий: называй цены на товары, иногда слишком высокие (например 苹果五十块一个), иногда нормальные. Спрашивай меня 贵不贵？ или 你要哪个？. Если я говорю 太贵了！ — снижай цену. Иногда предлагай два товара (这个 дорогой, 那个 дешёвый), чтобы я выбрала. 6–8 реплик. В конце похвали меня одной фразой по-русски и скажи, какие ошибки повторялись.
+Начни первой репликой.`]};
+const r=R[new URLSearchParams(location.search).get('r')]||R[1];
+document.getElementById('t').textContent=r[0];document.getElementById('d').textContent=r[1];document.getElementById('pr').textContent=r[2];
+const q=encodeURIComponent(r[2]);document.getElementById('gpt').href='https://chatgpt.com/?q='+q;document.getElementById('cl').href='https://claude.ai/new?q='+q;
+document.getElementById('cp').onclick=()=>{navigator.clipboard.writeText(r[2]).then(()=>{document.getElementById('cp').textContent='Скопировано ✓';});};
+</script></body></html>
