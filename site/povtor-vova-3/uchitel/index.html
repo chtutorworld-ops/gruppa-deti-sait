@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет учителя — Повторение 3 для Вовы (к понедельнику)</title>
+<style>
+:root{--bg:#E9EDF4;--ink:#1E2350;--t:#3D4560;--mu:#7D86A3;--ac:#5B6BD8;--ac2:#2B3270;--ok:#2DBE8C;--no:#C0335F;--sh1:#C5CBD8;--sh2:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--t);padding:18px}
+button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+.zh{font-family:'LXGW WenKai GB','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.n{background:var(--bg);border-radius:22px;box-shadow:8px 8px 18px var(--sh1),-8px -8px 18px var(--sh2)}
+.app{max-width:1300px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:800;color:var(--ink)}.top small{display:block;color:var(--mu);font-weight:600;font-size:13px}
+.box{padding:18px 20px;min-width:0}
+h2{font-size:18px;font-weight:800;color:var(--ink);margin:4px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:14px;font-weight:800;font-size:15px;background:var(--ac);color:#fff;text-decoration:none}
+.btn.g{background:#fff;color:var(--ac2)}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px}
+th{font-size:12px;font-weight:800;color:var(--mu);text-align:center;padding:4px 2px;line-height:1.2}
+th.nm,td.nm{text-align:left}
+td{text-align:center;padding:8px 4px;border-radius:10px;font-weight:800;font-size:15px}
+td.nm{color:var(--ink);background:#fff;padding-left:12px;white-space:nowrap;cursor:pointer;text-decoration:underline dotted}
+td.e{background:#DDE2EC;color:#A7AFC3}td.g{background:#DDF5EC;color:#14855E}td.m{background:#FFF1D6;color:#9A6400}td.b{background:#FFE3EB;color:#B0284F}
+td small{display:block;font-size:11px;font-weight:700;opacity:.8}
+th.day{background:#fff;border-radius:10px;color:var(--ac2);font-size:13px}
+.st{font-size:13px;font-weight:700;color:var(--mu)}
+.tip{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;font-size:14px;line-height:1.55}
+.dc{border-radius:16px;background:#fff;margin-top:12px;padding:14px 16px;font-size:14px;line-height:1.55}
+.dc h3{font-size:17px;color:var(--ink);margin-bottom:6px}
+.dc h4{font-size:14px;color:var(--ink);margin:12px 0 4px}
+.dc .zh{font-size:19px;color:var(--ac2)}
+.dc audio{height:34px;vertical-align:middle;max-width:300px}
+.ar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0}
+.pb{padding:5px 12px;border-radius:10px;background:var(--bg);font-weight:800;font-size:13px;color:var(--ac2)}
+.ms span{display:inline-block;margin:2px 4px;padding:1px 8px;border-radius:8px;background:#FFE3EB;color:#B0284F;font-weight:700}
+.tx td,.tx th{font-size:14px;font-weight:600;text-align:left;border-bottom:1px solid #E1E5EE;border-radius:0;background:none;color:var(--t);padding:6px}
+.tx th{color:var(--ink);font-weight:800}.tx .zh{font-size:18px}
+</style></head><body>
+<div class="app">
+ <div class="top n"><div><h1>🧑‍🏫 Кабинет учителя · Повторение к понедельнику (Вова)</h1><small>Чт–вс, каждый день 3 коротких задания. Результаты обновляются только по кнопке «↻ Обновить». Номера заданий те же, что у ученика.</small></div>
+  <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn g" href="../?name=учитель" target="_blank">Открыть как ученик (всё открыто) ↗</a><a class="btn g" href="../?name=Вова к" target="_blank">Ссылка для Вовы ↗</a></div></div>
+ <div class="box n">
+  <h2>📊 Прогресс <span class="st" id="st"></span><button class="btn" id="ref" style="margin-left:auto;padding:8px 14px;font-size:14px">↻ Обновить</button></h2>
+  <div style="overflow-x:auto"><table id="tb"><tr><td class="st" style="text-align:left">Нажмите «↻ Обновить»</td></tr></table></div>
+  <div id="dos"></div>
+  <div class="tip"><b>Ссылка для Вовы:</b> <span id="lnk"></span><br>
+  Лесенка дробно: № 2, 4 — ступеньки 1–4 · № 5 — 5–6 (на слух) · № 7 — 是 不 吗 谁 1–4 и семья 5–6 · № 10 — 7–8 (иероглифы по памяти: 他 她 是 谁 + до 3 слов, где он ошибался за неделю).<br>
+  «Скажи сам» (№ 3, 6, 11): 3 ступеньки — слушай и повторяй → без пиньиня → только по-русски, скажи и запиши (самопроверка по образцу). Записи — ниже у ребёнка.</div>
+  <h2 style="margin-top:18px">🔊 Всё, что звучит (диктор), по заданиям</h2>
+  <table class="tx" id="tx"></table>
+ </div>
+</div>
+<script>
+const API=/workers\.dev$/.test(location.hostname)?'/api/dz/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/dz/';
+const HWID='pv3';
+const T=[['Чт','Разгон: какой тон?'],['Чт','Лесенка 1–4: 你 我 他 她 们'],['Чт','Фраза дня: 他是谁？'],['Пт','Лесенка 1–4: семья'],['Пт','Лесенка 5–6: 你 我 他 她 们'],['Пт','Скажи по фото'],
+ ['Сб','Лесенка: 是 不 吗 谁 + семья на слух'],['Сб','Да или нет?'],['Сб','n или ng? (записи Дарьи)'],['Вс','Лесенка 7–8: пишу по памяти'],['Вс','Как его зовут?'],['Вс','Мой рассказ о семье (запись)']];
+const ZV=[
+ [1,'Отдельные иероглифы (по одному, в случайном порядке)','他 tā · 我 wǒ · 是 shì · 谁 shéi · 妈 mā · 叫 jiào · 你 nǐ · 爸 bà'],
+ [2,'Слова лесенки (звучат после ответа)','你 nǐ · 我 wǒ · 他 tā · 她 tā · 们 men'],
+ [3,'Фразы (3 ступеньки)','他是谁？ Tā shì shéi? — Кто он?<br>她是谁？ Tā shì shéi? — Кто она?<br>他们是谁？ Tāmen shì shéi? — Кто они?'],
+ [4,'Слова лесенки','妈妈 māma · 爸爸 bàba · 哥哥 gēge · 弟弟 dìdi · 姐姐 jiějie · 妹妹 mèimei'],
+ [5,'Слушай → переведи','你 nǐ · 我 wǒ · 他 tā · 她 tā · 们 men'],
+ [6,'Фразы по фото (семья 小美)','他是我哥哥。 Tā shì wǒ gēge.<br>她是我姐姐。 Tā shì wǒ jiějie.<br>他是我弟弟。 Tā shì wǒ dìdi.<br>她是我妹妹。 Tā shì wǒ mèimei.'],
+ [7,'Слова лесенки','是 shì · 不 bù · 吗 ma · 谁 shéi; на слух: 妈妈 爸爸 哥哥 弟弟 姐姐 妹妹'],
+ [8,'Вопросы и ответы','他是你哥哥吗？ Tā shì nǐ gēge ma? → 是。 / 不是，他是我弟弟。<br>她是你妹妹吗？ Tā shì nǐ mèimei ma? → 不是，她是我姐姐。<br>她是你妈妈吗？ Tā shì nǐ māma ma? → 是。<br>(варианты ответов: 不是，他是我爸爸。 不是，她是我妈妈。)'],
+ [9,'Слоги — ваши записи из ДЗ 14 (8 случайных)','in an en · ing ang eng (ong — когда будут записи)'],
+ [10,'Слова (после ответа)','他 她 是 谁 + слова, где ошибался'],
+ [11,'Вопрос → ответ','你叫什么名字？ Nǐ jiào shénme míngzi? → 我叫弗拉基米尔。 Wǒ jiào Fúlājīmǐ’ěr.<br>他叫什么名字？ Tā jiào shénme míngzi? → 他叫小明。 Tā jiào Xiǎo Míng.<br>她叫什么名字？ Tā jiào shénme míngzi? → 她叫小美。 Tā jiào Xiǎo Měi.'],
+ [12,'Рассказ (строчки по выбранным родным)','你好！我叫弗拉基米尔。 + 他是我爸爸。 她是我妈妈。 他是我哥哥。 她是我姐姐。 他是我弟弟。 她是我妹妹。']];
+const isTest=n=>/^(учитель|учительница|teacher|тест)/i.test((n||'').trim());
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const base=new URL('../',location.href).href;
+document.getElementById('lnk').innerHTML=`<a href="${base}?name=Вова к" target="_blank">${esc(base)}?name=Вова к</a>`;
+document.getElementById('tx').innerHTML='<tr><th>№</th><th>Что</th><th>Текст</th></tr>'+ZV.map(([n,a,b])=>`<tr><td>${n}</td><td>${esc(a)}</td><td class="zh">${b}</td></tr>`).join('');
+let DATA=null;
+const PH={3:['他是谁？','她是谁？','他们是谁？'],6:['他是我哥哥。','她是我姐姐。','他是我弟弟。','她是我妹妹。'],11:['我叫弗拉基米尔。','他叫小明。','她叫小美。']};
+const lab=(n,k)=>{if(k==='mono')return 'рассказ';const r=k.replace('t'+n+'_','');const m=r.split('_');return PH[n]&&PH[n][+m[0]]?PH[n][+m[0]]+(+m[1]?' (ещё раз)':''):r;};
+const cell=(p,i)=>{if(!p)return '<td class="e">—</td>';if(i===12)return `<td class="${p.noMic?'m':'g'}">${p.noMic?'без записи':'✓ '+(p.sec||'')+' c'}</td>`;
+ const k=p.of?p.score/p.of:0;return `<td class="${k>=.8?'g':k>=.5?'m':'b'}">${p.score}/${p.of}${p.rec?`<small>🎤 ${p.rec}</small>`:''}</td>`;};
+async function load(){const st=document.getElementById('st');st.textContent='· загружаю…';
+ try{const r=await fetch(API+'list?hw='+HWID+'&_='+Date.now());if(!r.ok)throw r.status;DATA=await r.json();}catch(e){st.textContent='· сервер не ответил, попробуйте ещё раз';return;}
+ const subs=(DATA.subs||[]).filter(s=>!isTest(s.name)).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ st.textContent='· обновлено '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+ const days=['Четверг','Пятница','Суббота','Воскресенье'];
+ document.getElementById('tb').innerHTML=`<tr><th class="nm"></th><th></th>${days.map(d=>`<th class="day" colspan="3">${d}</th>`).join('')}</tr><tr><th class="nm">Ученик</th><th>Готово</th>${T.map((x,i)=>`<th>№ ${i+1}<br>${esc(x[1])}</th>`).join('')}</tr>`+
+  (subs.length?subs.map(s=>{const P=s.parts||{},d=T.filter((_,i)=>P['t'+(i+1)]).length;const lp=Object.keys(P).filter(k=>/^t\d+p$/.test(k)).map(k=>P[k].pct).filter(x=>x!=null);
+   return `<tr><td class="nm" data-sid="${esc(s.sid)}">${esc(s.name)}<small style="display:block;font-weight:600;color:var(--mu);text-decoration:none">${new Date(s.updated).toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></td><td>${Math.round(d*100/T.length)}%<small>${d} из ${T.length}</small></td>${T.map((_,i)=>{const p=P['t'+(i+1)];const pp=P['t'+(i+1)+'p'];return !p&&pp?`<td class="m">${pp.pct}%<small>в процессе</small></td>`:cell(p,i+1);}).join('')}</tr>`;}).join(''):`<tr><td class="nm" style="cursor:default;text-decoration:none">Пока никто не начал</td></tr>`);
+ document.querySelectorAll('[data-sid]').forEach(td=>td.onclick=()=>show(td.dataset.sid));
+ if(subs.length)show(subs[0].sid);}
+function show(sid){const s=(DATA.subs||[]).find(x=>x.sid===sid);if(!s)return;const P=s.parts||{},A=(DATA.aud||{})[sid]||{};
+ const play=it=>`${API}play?hw=${HWID}&sid=${encodeURIComponent(sid)}&item=${encodeURIComponent(it)}`;
+ let h=`<div class="dc"><h3>${esc(s.name)}</h3>`;
+ T.forEach((x,i)=>{const n=i+1,p=P['t'+n];h+=`<h4>№ ${n} (${x[0]}) ${esc(x[1])} — ${p?'✅':'—'}</h4>`;if(!p)return;
+  if(p.miss&&p.miss.length)h+=`<div class="ms">Ошибся: ${p.miss.map(m=>`<span class="zh" style="font-size:15px">${esc(m)}</span>`).join('')}</div>`;
+  if(p.hint)h+=`<div>Подсказок (послушал образец): ${p.hint}</div>`;if(p.peek)h+=`<div>Подсмотрел строчек: ${p.peek}</div>`;
+  if(p.fam)h+=`<div>Семья: <span class="zh">${esc(p.fam.join(' '))}</span></div>`;if(p.text&&n===12)h+=`<div class="zh">${esc(p.text)}</div>`;
+  const its=Object.keys(A).filter(k=>k.startsWith('t'+n+'_')||(n===12&&k==='mono'));
+  if(its.length)h+=`<div class="ar">${its.map(k=>`<span><span class="zh">${esc(lab(n,k))}</span> <button class="pb" data-a="${esc(play(k))}">▶ Слушать</button></span>`).join('')}</div>`;});
+ h+='</div>';document.getElementById('dos').innerHTML=h;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=document.createElement('audio');a.controls=true;a.src=b.dataset.a;b.replaceWith(a);a.play().catch(()=>{});});}
+document.getElementById('ref').onclick=load;
+</script></body></html>
