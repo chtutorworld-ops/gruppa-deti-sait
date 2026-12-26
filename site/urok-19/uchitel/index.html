@@ -1,0 +1,308 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет учителя — урок 19</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Nunito:wght@800;900&display=swap">
+<style>
+:root{--bg:#E9EDF4;--ink:#1E2350;--t:#3D4560;--mu:#7D86A3;--ac:#5B6BD8;--ac2:#2B3270;--ok:#2DBE8C;--no:#FF5C8A;--mid:#F5A524;--sh1:#C5CBD8;--sh2:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:Manrope,system-ui,sans-serif;color:var(--t);padding:18px}
+button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+.n{background:var(--bg);border-radius:22px;box-shadow:8px 8px 18px var(--sh1),-8px -8px 18px var(--sh2)}
+.app{max-width:1300px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:800;color:var(--ink)}.top small{display:block;color:var(--mu);font-weight:600;font-size:13px}
+.lay{display:grid;gap:18px}@media(min-width:1000px){.lay{grid-template-columns:420px 1fr;align-items:start}}
+.box{padding:18px 20px}
+h2{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.btn{padding:10px 18px;border-radius:14px;font-weight:800;font-size:15px;background:var(--ac);color:#fff;box-shadow:5px 5px 12px var(--sh1),-5px -5px 12px var(--sh2)}
+.btn.g{background:var(--bg);color:var(--ac2)}
+.clock{font:900 34px Nunito;color:var(--ac2);min-width:110px}
+.seg{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:10px 12px;border-radius:14px;margin-top:6px;font-size:14px;line-height:1.4}
+.seg b{color:var(--ink)}.seg .tm{font:800 14px Nunito;color:var(--ac)}.seg small{display:block;color:var(--mu);font-weight:600}
+.seg.now{background:#FFF1D6;box-shadow:inset 0 0 0 2px var(--mid)}.seg.past{opacity:.5}
+.tip{margin-top:12px;padding:10px 14px;border-radius:14px;background:#FFF6DC;color:#6B5310;font-size:14px;line-height:1.45}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px}
+th{font-size:12px;font-weight:800;color:var(--mu);text-align:center;padding:4px 2px;line-height:1.2}
+th.nm,td.nm{text-align:left}
+td{text-align:center;padding:8px 4px;border-radius:10px;font-weight:800;font-family:Nunito;font-size:15px}
+td.nm{font-family:Manrope;color:var(--ink);background:#fff;padding-left:12px;white-space:nowrap}
+td.e{background:#DDE2EC;color:#A7AFC3}td.g{background:#DDF5EC;color:#14855E}td.m{background:#FFF1D6;color:#9A6400}td.b{background:#FFE3EB;color:#B0284F}
+td small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.st{font-size:13px;font-weight:700;color:var(--mu)}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.kpi div{padding:10px 14px;border-radius:14px;background:#fff;font-weight:700;font-size:13px;color:var(--mu)}.kpi b{display:block;font:900 22px Nunito;color:var(--ac2)}
+.det{margin-top:16px;padding:12px 14px;border-radius:14px;background:#fff;font-size:14px;line-height:1.5}.det h3{font-size:15px;color:var(--ink);margin-bottom:6px}.det .zh{font-family:'LXGW WenKai GB','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:18px}.det .py{font:800 15px Nunito}.det button{padding:4px 10px;border-radius:10px;background:var(--bg);font-weight:800;font-size:13px;color:var(--ac2);margin-left:6px}
+.miss{margin-top:14px;font-size:14px;line-height:1.6}.miss span{display:inline-block;margin:2px 4px;padding:2px 8px;border-radius:8px;background:#FFE3EB;color:#B0284F;font:800 14px Nunito}
+
+.dos{margin-top:16px;display:grid;gap:12px}
+.dc{border-radius:16px;background:#fff;overflow:hidden}
+.dc>button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;text-align:left;font-weight:800;font-size:16px;color:var(--ink)}
+.dc>button small{margin-left:auto;font-weight:700;color:var(--mu);font-size:13px}
+.dc .bd{display:none;padding:4px 16px 16px;font-size:14px;line-height:1.55}.dc.op .bd{display:block}
+.bd .zh{font-family:'LXGW WenKai GB','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:22px;color:var(--ac2)}
+.bd .py{font:800 15px Nunito;color:var(--ac)}
+.bd h4{font-size:14px;color:var(--ink);margin:10px 0 4px}
+.bd audio{width:100%;max-width:420px;margin-top:4px}
+.pbtn{padding:6px 12px;border-radius:10px;background:var(--bg);font-weight:800;font-size:13px;color:var(--ac2)}
+.rep{margin-top:10px;padding:12px 14px;border-radius:12px;background:#F4F6FB;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.svt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.svt td,.svt th{border-bottom:1px solid #E1E5EE;padding:8px 6px;text-align:left;vertical-align:top;font-family:Manrope;font-weight:600;border-radius:0;background:none;color:var(--t)}
+.svt th{font-weight:800;color:var(--ink);white-space:nowrap}
+.svt td b{color:var(--ink)}
+
+.box{min-width:0}
+.kt{display:grid;gap:12px;margin-top:6px}
+.kr{padding:12px 14px;border-radius:16px;background:#fff}
+.kr .kh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--mu);font-weight:700}.kr .kh b{font-size:16px;color:var(--ink)}
+.kr .kh .sc{margin-left:auto;font:900 18px Nunito;color:var(--ac2)}
+.kn{margin-top:6px;font-size:13.5px;line-height:1.5}.kn .zh{font-family:'LXGW WenKai GB','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:17px;color:var(--ac2)}
+.bl{display:grid;gap:4px;margin-top:4px}.bl div{padding:5px 10px;border-radius:9px;background:#E6F7EF;color:#14674A;font-size:13px}.bl div.no{background:#FFF0F4;color:#7A1F3D}
+.pc{font:900 15px Nunito}.pcb{height:8px;border-radius:5px;background:#DDE2EC;margin-top:4px;overflow:hidden;min-width:70px}.pcb i{display:block;height:100%;background:linear-gradient(90deg,#2DBE8C,#5B6BD8)}
+.lft{margin-top:6px;padding:8px 12px;border-radius:10px;background:#FFF0F4;color:#7A1F3D;font-weight:700}
+.ccard{padding:4px 0 6px}
+.cbar{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.cbar b{font:900 34px Nunito;color:var(--ac2);min-width:90px}.cbar .pcb{flex:1;height:16px;border-radius:9px}
+.tl7{display:grid;gap:6px}
+.tl7 div{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:16px;font-weight:800;color:var(--ink)}
+.tl7 .y{background:#E6F7EF}.tl7 .x{background:#FFF0F4}
+.tl7 .nn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:900 18px Nunito;color:#fff}.tl7 .y .nn{background:var(--ok)}.tl7 .x .nn{background:var(--no)}
+.tl7 .st7{font-size:15px;white-space:nowrap}.tl7 .y .st7{color:#14855E}.tl7 .x .st7{color:#B0284F}
+.tl7 small{display:block;font-weight:700;font-size:12.5px;color:var(--mu)}
+.more{margin-top:14px;font-size:13px;color:var(--mu)}.more>summary{cursor:pointer;font-weight:800;color:var(--ac2);font-size:14px}
+.more h4{font-size:13px}.more .bl div{font-size:12px}
+td.nm{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}td.nm:hover{color:var(--ac)}
+</style></head><body>
+<div class="app">
+ <div class="top n"><div><h1>🧑‍🏫 Кабинет учителя · Урок 19, задания</h1><small>Результаты обновляются только по кнопке «↻ Обновить». Номера заданий — те же, что у детей.</small></div>
+  <div style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn g" href="../zadaniya/?name=учитель" target="_blank" style="text-decoration:none">Открыть задания как ученик ↗</a></div></div>
+ <div class="box n">
+  <h2>📊 Прогресс по заданиям <span class="st" id="st"></span><button class="btn" id="ref" style="margin-left:auto;padding:8px 14px;font-size:14px">↻ Обновить</button></h2>
+  <div class="kpi" id="kpi"><div style="color:var(--mu)">Нажмите «↻ Обновить»</div></div>
+  <div style="overflow-x:auto"><table id="tb"></table></div>
+  <div class="miss" id="miss"></div>
+  <div class="tip">Задания: 1 крот: услышь слог j / q / x · 2 комплекты: иероглиф + пиньинь + перевод · 3 досье одноклассника (комната Zoom) · 4 пропись 呢 и 也 · игры: 5 ракеты на тоны · 6 маджонг ключей · 7 переведи пиньинем.</div>
+  <h2 style="margin-top:22px">🗂 Каждый ребёнок отдельно: нажмите на имя (здесь или в таблице)</h2>
+  <div class="dos" id="dos"></div>
+ </div>
+ <div class="box n" id="zvuk">
+  <h2>🔊 Всё, что звучит и что нужно говорить — полный текст</h2>
+  <div class="kt">
+<div class="kr"><div class="kh"><b>Презентация: что говорить</b><span>в презентации звука нет — слоги и фразы говорите вы; в скобках — верный ответ</span></div>
+ <div class="kn">
+ <b>1. Фонетика. Сочетания тонов хором</b> (случайные слова, ряды открываются по клику):<br>
+ 3 + 1: hǎo chī · shǒu jī · lǎo shī · Běi jīng · xiǎo māo<br>
+ 3 + 4: kě lè · zǎo fàn · kǎo shì · hǎo kàn · mǎi cài<br>
+ 3 + 3 → 2 + 3: kě yǐ · shǒu biǎo · xiǎo gǒu · lǎo hǔ · fěn bǐ<br>
+ 4 + 4: bào gào · shàng kè · kàn bìng · dà shù · shì jiè<br>
+ 3 + 0: jiě jie · nǎi nai · wǒ men · zǎo shang · nǐ men<br>
+ <b>По очереди — сочетания тонов</b> (в каждом ряду 3+1 · 3+4 · 3+3 → 2+3 · 4+4 · 3+0):<br>
+ 1. hǎo tīng · kě pà · yǒu hǎo · bì yè · běn zi<br>
+ 2. shǒu dū · mǐ fàn · xiǎo jiě · mài cài · yǐ zi<br>
+ 3. mǎ chē · lǐ wù · shǒu zhǐ · zhèng zài · sǎng zi<br>
+ 4. qǐ fēi · gǎn mào · nǐ zǎo · sù shè · wǎn shang<br>
+ 5. běi fāng · kě ài · hǎi dǎo · màn màn · lǎo lao<br>
+ <b>Открытая самостоятельная: сочетания тонов</b> (дети показывают 1 — 3+0 · 2 — 3+1 · 3 — 3+3 · 4 — 3+4): 1. mǎ shàng (4) · 2. mǎi shū (2) · 3. wǒ de (1) · 4. hěn hǎo (3) · 5. gǔ dài (4) · 6. yǐ jīng (2) · 7. zǒu ba (1) · 8. xǐ shǒu (3) · 9. shǒu gōng (2) · 10. pǎo bù (4)<br>
+ <b>j q x хором</b> (j «дзь», q «тсь», x «сь», серединка языка к нёбу): jī qī xī · jí qí xí · jiě qiě xiě · jiào qiào xiào · jīn qīn xīn · jǐng qǐng xǐng<br>
+ <b>j q x по очереди:</b> 1. jī qié xiǎo jìng · 2. qī xí jiě qiào · 3. xiē jié qǐng xìn · 4. jiāo qín xǐ jiè · 5. qīng xiáo jǐ xiè<br>
+ <b>Задание № 1 в кабинете — крот:</b> слог звучит голосом диктанта (на экране не написан), игра открывается на весь экран. Полный список слогов — ниже в блоке № 1.<br>
+ <b>2. Слова. Задание № 2</b> — комплекты: 有 没有 和 哥哥 姐姐 弟弟 妹妹 谁 叫 妈妈 爸爸.<br>
+ <b>3. Комнаты Zoom.</b> Сначала проговорите слайд «Комната в Zoom» и все вопросы досье, потом откройте сессионные залы парами. Задание № 3 — досье: 你好！ · 你叫什么名字？ · 你有妈妈和爸爸吗？ · 你妈妈叫什么名字？ · 你爸爸叫什么名字？ · 你有哥哥吗？ (· 你哥哥叫什么名字？). Досье каждого видно ниже в таблице (№ 3).<br>
+ После комнат дети по очереди рассказывают: 他/她叫…。他有妈妈和爸爸。他妈妈叫…。他有哥哥，他哥哥叫… / 他没有哥哥。<br>
+ <b>4. Новое: 也 и 呢. Диалог 小明 и 小美</b> (реплики по клику):<br>
+ 小明：你有哥哥吗？ nǐ yǒu gēge ma? — 小美：我有哥哥。你呢？ wǒ yǒu gēge. nǐ ne? — 小明：我也有哥哥。 wǒ yě yǒu gēge.<br>
+ 小美：你有妹妹吗？ nǐ yǒu mèimei ma? — 小明：我有妹妹。你呢？ wǒ yǒu mèimei. nǐ ne? — 小美：我也有妹妹。 wǒ yě yǒu mèimei.<br>
+ <b>呢 ne</b> = 口 «рот» + 尼 ní (尸 «тело» + 匕 «ложка»): 你呢？ — «а ты?», нулевой тон. Пример: 我叫小美。你呢？<br>
+ <b>也 yě</b> — цельный знак из 3 черт, на ключи не делится; ставим перед глаголом: 我也有 · 我也没有.<br>
+ <b>Задание № 4</b> — пропись 呢 и 也.<br>
+ <b>5. Игры:</b> № 5 ракеты на тоны, № 6 маджонг ключей, № 7 переведи пиньинем.
+ </div></div>
+
+<div id="zvk"></div>
+  </div>
+ </div>
+</div>
+<script>
+const URK={"n": 19, "zh": "也", "small": "Крот на j q x · комплекты слов · досье в комнате Zoom · новое: 呢 и 也", "startH": "Звуки j q x, слова и «а ты?»", "startP": "Сначала бьём крота на звуки j q x и собираем комплекты слов, потом в комнате Zoom заполняем досье одноклассника, в конце пишем новые 也 и 呢. Делай по номерам.", "hw": "u19"};
+const TASKS=[null,{"id": "krot", "t": "Бей крота: услышь слог", "s": "Звучит слог с j, q или x — бей крота с этим слогом", "emo": "🔨"},{"id": "kit", "t": "Собери комплекты слов", "s": "Иероглиф + пиньинь + перевод — собери все комплекты", "emo": "🧩"},{"id": "dosye", "t": "Досье одноклассника", "s": "В комнате Zoom спроси одноклассника и заполни досье", "emo": "🗂️"},{"id": "propis", "t": "Пропись: 呢 и 也", "s": "Смотри, обведи 2 раза и напиши по памяти", "emo": "✍️"},{"id": "rakety", "t": "Разбей ракеты нужного тона", "s": "Игра: разбивай только ракеты нужного тона", "emo": "🎯"},{"id": "mahjong", "t": "Маджонг ключей", "s": "Игра: снимай пары костей с одним ключом", "emo": "🀄"},{"id": "perevod", "t": "Переведи пиньинем", "s": "Игра: фраза по-русски — напиши её пиньинем с тонами", "emo": "📝"}];
+// мини-набор помощников для кабинета учителя (то же, что в заданиях): данные урока могут на них опираться
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MK={a:['ā','á','ǎ','à'],o:['ō','ó','ǒ','ò'],e:['ē','é','ě','è'],i:['ī','í','ǐ','ì'],u:['ū','ú','ǔ','ù'],'ü':['ǖ','ǘ','ǚ','ǜ']};
+function toned(base,t){if(!t)return base;const v=/a|e/.exec(base)||/ou/.exec(base)||/[iouü](?!.*[aeiouü])/.exec(base);if(!v)return base;const i=v.index,ch=base[i];return base.slice(0,i)+MK[ch][t-1]+base.slice(i+1);}
+const plain=py=>py.normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* ===== Урок 19 · данные заданий. Только данные: без вызова функций (можно HZ.concat). ===== */
+// наши иероглифы: [знак, пиньинь без тона, тон, перевод]
+const HZ=[['你','ni',3,'ты'],['我','wo',3,'я'],['好','hao',3,'хорошо'],['叫','jiao',4,'звать'],['妈','ma',1,'мама'],['爸','ba',4,'папа'],['他','ta',1,'он'],['她','ta',1,'она'],['们','men',0,'много (людей)'],['吗','ma',0,'вопросительная частица'],['是','shi',4,'являться · да'],['不','bu',4,'не'],
+ ['什','shen',2,'что (в 什么)'],['么','me',0,'в 什么'],['名','ming',2,'имя (в 名字)'],['字','zi',4,'иероглиф (в 名字)'],['谁','shei',2,'кто?'],['哥','ge',1,'старший брат'],['姐','jie',3,'старшая сестра'],['弟','di',4,'младший брат'],['妹','mei',4,'младшая сестра'],
+ ['有','you',3,'есть, иметь'],['没','mei',2,'нет (в 没有)'],['和','he',2,'и']];
+
+/* № 1 krot — бей крота: звучит слог (голос диктанта), на экране не написан. Только j q x + i ie iao in ing (ü не пройдена) */
+const KR_SYL=[['jī','鸡'],['jí','急'],['jǐ','挤'],['jì','记'],['jiē','街'],['jié','洁'],['jiě','姐'],['jiè','借'],['jiāo','交'],['jiǎo','脚'],['jiào','叫'],['jīn','今'],['jǐng','井'],
+ ['qī','七'],['qí','骑'],['qǐ','起'],['qì','气'],['qiē','切'],['qié','茄'],['qiě','且'],['qiāo','敲'],['qiáo','桥'],['qín','琴'],['qǐng','请'],
+ ['xī','西'],['xí','习'],['xǐ','洗'],['xì','细'],['xiē','些'],['xiě','写'],['xiè','谢'],['xiāo','消'],['xiǎo','小'],['xiào','笑'],['xīn','心'],['xīng','星']];
+const KR_LOOK=['jī','jí','jǐ','jì','jiē','jié','jiě','jiè','jiāo','jiáo','jiǎo','jiào','jīn','jǐn','jìn','jīng','jǐng','jìng',
+ 'qī','qí','qǐ','qì','qiē','qié','qiě','qiè','qiāo','qiáo','qiǎo','qiào','qīn','qín','qǐn','qìn','qīng','qíng','qǐng','qìng',
+ 'xī','xí','xǐ','xì','xiē','xié','xiě','xiè','xiāo','xiáo','xiǎo','xiào','xīn','xìn','xīng','xíng','xǐng','xìng'];
+const KR_RULE=[['j','дзь','мягкое «дзь»'],['q','тсь','как русское «тсь», серединку языка прижимаем к нёбу'],['x','сь','как русское «сь», середина языка поднимается к нёбу']];
+const KR_EX={j:[['jī','鸡'],['jiě','姐'],['jiào','叫']],q:[['qī','七'],['qiáo','桥'],['qǐng','请']],x:[['xī','西'],['xiǎo','小'],['xīng','星']]};
+const KR_N=12;
+
+/* № 2 kit — повторение слов: иероглиф + пиньинь + перевод */
+const KIT=[['有','you',3,'есть, иметь'],['没','mei',2,'нет (没有)'],['和','he',2,'и'],['哥','ge',1,'старший брат (哥哥)'],['姐','jie',3,'старшая сестра (姐姐)'],
+ ['弟','di',4,'младший брат (弟弟)'],['妹','mei',4,'младшая сестра (妹妹)'],['谁','shei',2,'кто?'],['叫','jiao',4,'звать'],['妈','ma',1,'мама (妈妈)'],['爸','ba',4,'папа (爸爸)']];
+const KIT_PART=6;  // 11 комплектов двумя экранами: 6 + 5
+const KITWORD={'没':'没有','哥':'哥哥','姐':'姐姐','弟':'弟弟','妹':'妹妹','妈':'妈妈','爸':'爸爸'};
+
+/* № 3 dosye — вопросы для досье (те же, что в уроке 18: там не успели) */
+const DOS={hi:['你好！','nǐ hǎo!'],name:['你叫什么名字？','nǐ jiào shénme míngzi?'],
+ par:['你有妈妈和爸爸吗？','nǐ yǒu māma hé bàba ma?'],ma:['你妈妈叫什么名字？','nǐ māma jiào shénme míngzi?'],
+ ba:['你爸爸叫什么名字？','nǐ bàba jiào shénme míngzi?'],ge:['你有哥哥吗？','nǐ yǒu gēge ma?'],gn:['你哥哥叫什么名字？','nǐ gēge jiào shénme míngzi?']};
+
+/* № 4 propis — новые 也 и 呢 */
+const PR=[['呢','ne','а ты? (частица: 你呢？)'],['也','yě','тоже']];
+
+/* № 5 rakety — разбей ракеты нужного тона */
+const RK=[['妈','mā',1,'мама'],['他','tā',1,'он'],['她','tā',1,'она'],['哥','gē',1,'старший брат (哥哥)'],
+ ['什','shén',2,'что (什么)'],['名','míng',2,'имя (名字)'],['谁','shéi',2,'кто?'],['没','méi',2,'нет (没有)'],['和','hé',2,'и'],
+ ['你','nǐ',3,'ты'],['我','wǒ',3,'я'],['好','hǎo',3,'хорошо'],['姐','jiě',3,'старшая сестра (姐姐)'],['有','yǒu',3,'есть, иметь'],
+ ['叫','jiào',4,'звать'],['爸','bà',4,'папа'],['是','shì',4,'являться'],['字','zì',4,'иероглиф (名字)'],['弟','dì',4,'младший брат (弟弟)'],['妹','mèi',4,'младшая сестра (妹妹)']];
+const RK_ROUNDS=[3,1,4,2];
+const RK_NEED=5;
+const RKWORD={'没':'没有','什':'什么','名':'名字','字':'名字','哥':'哥哥','姐':'姐姐','弟':'弟弟','妹':'妹妹'};
+
+/* № 6 mahjong — маджонг ключей: 1-й раунд цветной, 2-й — другие ключи одного цвета */
+const MJK=[['女','женщина'],['口','рот'],['亻','человек'],['子','ребёнок'],['讠','речь'],['未','ещё не'],['氵','вода'],['禾','колос'],['月','мясо'],['夕','вечер'],['宀','крышка с точкой'],['弓','лук']];
+const MJT={'女':[['女',null],['妈',[0,1,2]],['她',[0,1,2]],['姐',[0,1,2]],['妹',[0,1,2]],['好',[0,1,2]]],
+ '口':[['口',null],['叫',[0,1,2]],['吗',[0,1,2]],['名',[3,4,5]],['和',[5,6,7]]],
+ '亻':[['亻',null],['你',[0,1]],['他',[0,1]],['们',[0,1]],['什',[0,1]]],
+ '子':[['子',null],['好',[3,4,5]],['字',[3,4,5]]],
+ '讠':[['讠',null],['谁',[0,1]]],
+ '未':[['未',null],['妹',[3,4,5,6,7]]],
+ '氵':[['氵',null],['没',[0,1,2]]],
+ '禾':[['禾',null],['和',[0,1,2,3,4]]],
+ '月':[['月',null],['有',[2,3,4,5]]],
+ '夕':[['夕',null],['名',[0,1,2]]],
+ '宀':[['宀',null],['字',[0,1,2]]],
+ '弓':[['弓',null],['弟',[2,3,4]]]};
+const MJI={'妈':['mā','мама'],'她':['tā','она'],'姐':['jiě','старшая сестра'],'妹':['mèi','младшая сестра'],'好':['hǎo','хорошо'],'叫':['jiào','звать'],'吗':['ma','частица вопроса'],
+ '名':['míng','имя (名字)'],'和':['hé','и'],'你':['nǐ','ты'],'他':['tā','он'],'们':['men','много людей'],'什':['shén','что (什么)'],'字':['zì','иероглиф (名字)'],'谁':['shéi','кто?'],
+ '没':['méi','нет (没有)'],'有':['yǒu','есть, иметь'],'弟':['dì','младший брат']};
+const MJ_ROUNDS=[{rads:['女','口','亻','子','讠','未'],color:true},{rads:['氵','禾','月','夕','宀','弓'],color:false}];
+const MJ_RULE=['<b>Пара</b> — две кости с <b>одним ключом</b>: ключ <span class="zh kc">女</span> и <span class="zh">妈</span>, где он живёт.','В <span class="zh">好</span> два ключа: 女 и 子. Смотри, какой <b>выделен цветом</b>.','Бери только <b>свободную</b> кость: сверху пусто и открыт бок. Зажатые темнее.','Застрял — «Подсказка» или «Перемешать».'];
+const MJ_DEMO=[[{c:'女'},0,0,0,1,2],[{c:'叫',s:[0,1,2]},1,0,0,0,3],[{c:'妈',s:[0,1,2]},2,0,0,1,2],[{c:'好',s:[3,4,5]},1,0,1,1,1]];
+const MJKN=Object.fromEntries(MJK);
+
+/* № 7 perevod — переведи пиньинем (из урока 18: там не успели) */
+const PV=[{ru:'У тебя есть младший брат?',py:'nǐ yǒu dì-di ma',zh:'你有弟弟吗？'},
+ {ru:'У меня нет старшей сестры.',py:'wǒ méi-yǒu jiě-jie',zh:'我没有姐姐。'},
+ {ru:'У меня есть мама и папа.',py:'wǒ yǒu mā-ma hé bà-ba',zh:'我有妈妈和爸爸。'},
+ {ru:'У него есть старший брат и младшая сестра.',py:'tā yǒu gē-ge hé mèi-mei',zh:'他有哥哥和妹妹。'},
+ {ru:'Кто она? Она моя старшая сестра.',py:'tā shì shéi tā shì wǒ jiě-jie',zh:'她是谁？她是我姐姐。'},
+ {ru:'Как зовут твою маму?',py:'nǐ mā-ma jiào shén-me míng-zi',zh:'你妈妈叫什么名字？'}];
+const PV_NOTE='Переведи пиньинем: печатай <b>по слогу</b>, выбери тон и нажми «ОК». Тон пиши, как в словаре: <b>3 + 3</b> пишем оба 3-х.';
+
+const UCH={};
+
+UCH.krot={
+ how:p=>`с первого удара ${p.score}/${p.of}, ошибок ${p.errs||0}`,
+ cell:p=>{const e=p.errs||0;return `<td class="${e<=2?'g':e<=5?'m':'b'}">${p.score}/${p.of}<small>ошибок ${e}</small></td>`;},
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: с первого удара ${p.score} из ${p.of}, ошибок ${p.errs||0}, не успел ${p.late||0}</h4>${(p.miss||[]).length?`<div class="bl"><div class="no">путал(а): ${p.miss.map(esc).join(', ')}</div></div>`:''}`,
+ zvuk:n=>({kh:'звучит слог голосом диктанта; на экране он не написан — на кротах таблички со слогами и ловушками',kn:'Правило: '+Object.values(KR_EX).flat().map(x=>esc(x[0])).join(' · ')+'<br>Игра (слоги в случайном порядке, '+KR_N+' из них): '+KR_SYL.map(x=>esc(x[0])).join(' · ')})};
+
+
+UCH.kit={
+ how:p=>`все ${p.of} комплектов собраны, ошибок ${p.errs||0}`,
+ cell:p=>{const e=p.errs||0;return `<td class="${e<=2?'g':e<=6?'m':'b'}">✓<small>ошибок ${e}</small></td>`;},
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: собрано ${p.of} комплектов, ошибок ${p.errs||0}</h4>${(p.conf||[]).length?`<div class="bl">${p.conf.map(r=>`<div class="no">✗ <span class="zh">${esc(r[0])}</span> + ${esc(r[1])}</div>`).join('')}</div>`:''}`,
+ zvuk:n=>({kh:'иероглиф + пиньинь + перевод; после комплекта звучит слово',kn:KIT.map(x=>`<span class="zh">${esc(x[0])}</span> ${esc(toned(x[1],x[2]))} ${esc(x[3])}`).join(' · ')})};
+
+
+const dosHTML=p=>{const d=p.d||{};return `собеседник: <b>${esc(d.n||'—')}</b> · мама: ${d.hm?esc(d.ma||'есть'):'нет'} · папа: ${d.hb?esc(d.ba||'есть'):'нет'} · ст. брат: ${d.hg?esc(d.ge||'есть'):'нет'}`;};
+UCH.dosye={
+ how:p=>`досье на ${(p.d||{}).n||'—'} заполнено`,
+ cell:p=>`<td class="g">✓<small>${esc((p.d||{}).n||'')}</small></td>`,
+ prog:p=>`<td class="m">шаг ${(p.st||0)+1}/5</td>`,
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}</h4><div class="bl"><div>${dosHTML(p)}</div>${p.text?`<div>рассказ: <span class="zh">${esc(p.text)}</span></div>`:''}${p.me&&p.me.n?`<div>о себе записал(а): ${esc([p.me.n,p.me.ma&&'мама '+p.me.ma,p.me.ba&&'папа '+p.me.ba,p.me.ge&&'брат '+p.me.ge].filter(Boolean).join(', '))}</div>`:''}</div>`,
+ zvuk:n=>({kh:'вопросы звучат по кнопке (дети задают их друг другу сами)',kn:Object.values(DOS).map(q=>`<span class="zh">${esc(q[0])}</span> ${esc(q[1])}`).join(' · ')})};
+
+
+UCH.propis={
+ how:p=>`по памяти без ошибок ${p.score} из ${p.of}, ошибок в чертах ${p.errs||0}`,
+ cell:p=>{const k=p.of?p.score/p.of:0;return `<td class="${k>=.8?'g':k>=.5?'m':'b'}">${p.score}/${p.of}<small>ош. ${p.errs||0}</small></td>`;},
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: по памяти без ошибок ${p.score}/${p.of}, ошибок в чертах ${p.errs||0}</h4><div class="bl">${(p.log||[]).map(r=>`<div class="${r[2]?'':'no'}"><span class="zh">${esc(r[0])}</span> — ${r[1]==='показ'?'попросил(а) показать':r[1]?'ошибок: '+r[1]:'без ошибок'}</div>`).join('')}</div>`,
+ zvuk:n=>({kh:'звука нет',kn:PR.map(x=>`<span class="zh">${x[0]}</span> ${esc(x[1])} ${esc(x[2])}`).join(' · ')})};
+
+
+UCH.rakety={
+ how:p=>`4 раунда пройдены, ошибок ${p.errs||0}, улетело ${p.missed||0}`,
+ cell:p=>{const e=p.errs||0;return `<td class="${e<=2?'g':e<=6?'m':'b'}">✓<small>ошибок ${e}</small></td>`;},
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: ошибок ${p.errs||0}, улетело ${p.missed||0}</h4>${(p.miss||[]).length?`<div class="bl"><div class="no">путал(а) тон: <span class="zh">${esc(p.miss.join(' '))}</span></div></div>`:''}`,
+ zvuk:n=>({kh:'после попадания звучит знак (или слово)',kn:[1,2,3,4].map(t=>`${t} тон: `+RK.filter(x=>x[2]===t).map(x=>`<span class="zh">${esc(x[0])}</span> ${esc(x[1])}`).join(' ')).join('<br>')})};
+
+
+UCH.mahjong={
+ how:p=>`оба раунда пройдены за ${Math.floor((p.secs||0)/60)}:${String((p.secs||0)%60).padStart(2,'0')}, подсказок ${p.hints||0}, перемешиваний ${p.mixes||0}, неверных пар ${p.errs||0}`,
+ cell:p=>{const e=(p.errs||0)+(p.hints||0);return `<td class="${e<=3?'g':e<=8?'m':'b'}">✓<small>ош. ${p.errs||0} · подск. ${p.hints||0}</small></td>`;},
+ prog:p=>`<td class="m">идёт<small>раунд ${p.r}</small></td>`,
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: время ${Math.floor((p.secs||0)/60)}:${String((p.secs||0)%60).padStart(2,'0')}, подсказок ${p.hints||0}, перемешиваний ${p.mixes||0}, неверных пар ${p.errs||0}</h4>`,
+ zvuk:n=>({kh:'звука нет (только щелчки)',kn:'Ключи: '+MJK.map(([k,nm])=>`<span class="zh">${k}</span> ${esc(nm)}`).join(' · ')+'. Кости: '+MJK.map(([k])=>(MJT[k]||[]).filter(x=>x[1]).map(x=>`<span class="zh">${x[0]}</span>`).join(' ')).join(' · ')})};
+
+
+UCH.perevod={
+ how:p=>`фраз без ошибок ${p.score} из ${p.of}, ошибок ${p.errs||0}, подсказок ${p.helps||0}`,
+ prog:p=>`<td class="m">фраза ${p.i}/${p.of}</td>`,
+ det:(p,n)=>`<h4>№ ${n} ${T[n-1]}: без ошибок ${p.score}/${p.of}</h4><div class="bl">${(p.log||[]).map(r=>`<div class="${r[1]?'no':''}">${r[1]?'✗':'✓'} <span class="zh">${esc(r[0])}</span>${r[1]?` — ошибок ${r[1]}${r[2]?`, подсказок ${r[2]}`:''}; писал(а): ${esc((r[3]||[]).join(', '))}`:''}</div>`).join('')}</div>`,
+ zvuk:n=>({kh:'после того как фраза написана, звучит вся фраза',kn:PV.map(p=>`${esc(p.ru)} → <span class="zh">${esc(p.zh)}</span> ${esc(p.py.replace(/-/g,''))}`).join('<br>')})};
+const ZVUK_OVR={};
+// «Всё, что звучит и что нужно говорить»: по каждому заданию — из модуля (UCH[id].zvuk) или своё из urok.json (tasks[].zvuk)
+(function(){const box=document.getElementById('zvk');if(!box)return;
+ box.outerHTML=TASKS.slice(1).map((Tk,i)=>{const n=i+1,o=ZVUK_OVR[n],u=UCH[Tk.id]||{};let z=o||(u.zvuk?u.zvuk(n):null);if(!z)return '';
+  return `<div class="kr"><div class="kh"><b>№ ${n} ${esc(Tk.t)}</b><span>${z.kh||''}</span></div><div class="kn">${z.kn||''}</div></div>`;}).join('\n');})();
+
+const API=/workers\.dev$/.test(location.hostname)?'/api/dz/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/dz/';
+const HW=URK.hw;
+const T=TASKS.slice(1).map(x=>x.t);
+const NT=T.length;
+const isTest=n=>/^(учитель|учительница|teacher|тест|проверка)/i.test((n||'').trim());
+const OPEN=new Set();
+const doneN=P=>T.filter((_,i)=>P['t'+(i+1)]).length;
+const leftL=P=>T.map((x,i)=>P['t'+(i+1)]?0:i+1).filter(Boolean);
+const U=n=>UCH[(TASKS[n]||{}).id]||{};
+function how(n,p){const u=U(n);return u.how?u.how(p,n):`с первой попытки ${p.score} из ${p.of}`;}
+function report(s){const P=s.parts||{},L=[];const nm=(s.name||'').split(/\s+/)[0];const d=doneN(P),pc=Math.round(d*100/NT);
+ L.push(`Урок ${URK.n}, задания — ${nm}`);L.push(`Выполнено: ${pc}% (${d} из ${NT} заданий)`);
+ L.push('▓'.repeat(Math.round(pc/10))+'░'.repeat(10-Math.round(pc/10)));L.push('');
+ T.forEach((x,i)=>{const p=P['t'+(i+1)];L.push(`${i+1}. ${x} — ${p?'✅ сделал(а)':'❌ не сделал(а)'}`);});
+ const lf=leftL(P);L.push('');L.push(lf.length?`Нужно доделать: № ${lf.join(', № ')}.`:'Все задания сделаны! 🏆');
+ L.push('');L.push('Как сделано:');T.forEach((x,i)=>{const n=i+1,p=P['t'+n];if(p)L.push(`• № ${n} ${x}: ${how(n,p)}`);});
+ const rep=[];T.forEach((_,j)=>{((P['t'+(j+1)]||{}).miss||[]).forEach(x=>{if(rep.length<8&&!rep.includes(x))rep.push(x);});});
+ if(rep.length)L.push(`Можно повторить для закрепления: ${rep.join(', ')}.`);
+ return L.join('\n');}
+const ok=b=>b?'':'no';
+function details(s){const P=s.parts||{},det=[];
+ T.forEach((x,i)=>{const n=i+1,p=P['t'+n];if(!p)return;const u=U(n);
+  det.push(u.det?u.det(p,n):`<h4>№ ${n} ${x}: с первой попытки ${p.score}/${p.of}</h4>${(p.miss||[]).length?`<div class="bl"><div class="no">ошибки: ${esc(p.miss.join(' · '))}</div></div>`:''}`);});
+ return det;}
+async function load(){const st=document.getElementById('st');
+ try{const r=await fetch(API+'list?hw='+HW+'&_='+Date.now());if(!r.ok)throw r.status;const j=await r.json();
+  const subs=(j.subs||[]).filter(s=>!isTest(s.name)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ru'));
+  st.textContent='· обновлено '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const cell=(p,n,P)=>{const u=U(n);if(!p){const pp=P['t'+n+'p'];return pp&&u.prog?u.prog(pp):'<td class="e">—</td>';}
+   if(u.cell)return u.cell(p);
+   const k=p.of?p.score/p.of:0;return `<td class="${k>=.8?'g':k>=.5?'m':'b'}">${p.score}/${p.of}</td>`;};
+  document.getElementById('tb').innerHTML=`<tr><th class="nm">Ученик</th><th>Готово</th>${T.map((x,i)=>`<th>№ ${i+1}<br>${x}</th>`).join('')}</tr>`+
+   (subs.length?subs.map(s=>{const P=s.parts||{},d=doneN(P),pc=Math.round(d*100/NT);return `<tr><td class="nm" data-open="${esc(s.sid)}" title="Открыть данные ребёнка">${esc(s.name)}</td><td><span class="pc">${pc}%</span><div class="pcb"><i style="width:${pc}%"></i></div></td>${T.map((_,i)=>cell(P['t'+(i+1)],i+1,P)).join('')}</tr>`;}).join(''):`<tr><td colspan="6" style="font-family:Manrope;color:var(--mu);font-weight:600;padding:20px">Пока никто не начал. Как только ребёнок сделает задание, он появится здесь.</td></tr>`);
+  const all=subs.filter(s=>doneN(s.parts||{})===NT).length;
+  document.getElementById('kpi').innerHTML=`<div><b>${subs.length}</b>начали</div><div><b>${all}</b>сделали всё</div><div><b>${subs.length-all}</b>ещё не доделали</div>`;
+  const miss={};subs.forEach(s=>T.forEach((_,j)=>((((s.parts||{})['t'+(j+1)])||{}).miss||[]).forEach(x=>miss[x]=(miss[x]||0)+1)));
+  const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,16);
+  document.getElementById('miss').innerHTML=top.length?'<b style="color:var(--ink)">Чаще всего ошибались:</b> '+top.map(([x,c])=>`<span>${esc(x)} × ${c}</span>`).join(''):'';
+  document.getElementById('dos').innerHTML=subs.map(s=>{const P=s.parts||{},out=[];const d=doneN(P),pc=Math.round(d*100/NT);
+   out.push(`<div class="ccard"><div class="cbar"><b>${pc}%</b><div class="pcb"><i style="width:${pc}%"></i></div><span class="st">${d} из ${NT}</span></div>
+    <div class="tl7">${T.map((x,i)=>{const p=P['t'+(i+1)];return `<div class="${p?'y':'x'}"><span class="nn">${i+1}</span><span>${esc(x)}${p?`<small>${how(i+1,p)}</small>`:''}</span><span class="st7">${p?'✓ сделал(а)':'✗ не сделал(а)'}</span></div>`;}).join('')}</div></div>`);
+   out.push(`<h4>📨 Отчёт для родителей</h4><div class="rep">${esc(report(s))}</div><button class="pbtn" data-cp="${esc(s.sid)}" style="margin-top:6px">📋 Скопировать</button>`);
+   const det=details(s);if(det.length)out.push(`<details class="more"${OPEN.has(s.sid)?' open':''}><summary>Подробно: все ответы по заданиям</summary>${det.join('')}</details>`);
+   return `<div class="dc${OPEN.has(s.sid)?' op':''}" data-sid="${esc(s.sid)}"><button>${esc(s.name)}<small>${pc}% · ${d} из ${NT}</small></button><div class="bd">${out.join('')}</div></div>`;}).join('');
+  document.querySelectorAll('.dc>button').forEach(b=>b.onclick=()=>{const d=b.parentElement;d.classList.toggle('op');d.classList.contains('op')?OPEN.add(d.dataset.sid):OPEN.delete(d.dataset.sid);});
+  document.querySelectorAll('[data-open]').forEach(t=>t.onclick=()=>{const d=document.querySelector(`.dc[data-sid="${t.dataset.open}"]`);if(!d)return;d.classList.add('op');OPEN.add(d.dataset.sid);d.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const s=subs.find(x=>x.sid===b.dataset.cp);const t=report(s);
+   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Скопировано';}).catch(()=>{b.textContent='выделите текст и скопируйте';});});
+ }catch(e){st.textContent='· нет связи с хранилищем, нажмите «Обновить» ещё раз';}}
+const refBtn=document.getElementById('ref');
+refBtn.onclick=async()=>{refBtn.disabled=true;refBtn.textContent='↻ Обновляю…';await load();refBtn.disabled=false;refBtn.textContent='↻ Обновить';};
+</script></body></html>
